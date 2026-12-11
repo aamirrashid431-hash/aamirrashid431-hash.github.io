@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Beyond Trial-and-Error: How Physics-Informed AI Is Changing Metasurface and Antenna Design",
+    "slug": "ai-inverse-design-metasurfaces",
+    "date": "2026-12-11",
+    "pillar": "AI Design in Engineering",
+    "tags": [
+      "Physics-Informed AI",
+      "Metasurfaces",
+      "Computational EM",
+      "Inverse Design",
+      "RIS"
+    ],
+    "summary": "Why pure black-box machine learning struggles on real electromagnetic hardware—and how physics-informed surrogates and inverse-design networks compress weeks of full-wave solver sweeps into minutes.",
+    "readingTime": "5 min read"
+  }
+]

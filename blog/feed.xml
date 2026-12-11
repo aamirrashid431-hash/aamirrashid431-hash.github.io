@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dr. Aamir Rashid — Blog &amp; Engineering Notes</title>
+    <link>https://aamirrashid431-hash.github.io/blog/</link>
+    <description>Weekly technical essays on computational electromagnetics, planar metasurfaces, 5G/mmWave antennas, and AI design in engineering.</description>
+    <language>en-us</language>
+    <atom:link href="https://aamirrashid431-hash.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Beyond Trial-and-Error: How Physics-Informed AI Is Changing Metasurface and Antenna Design</title>
+      <link>https://aamirrashid431-hash.github.io/blog/ai-inverse-design-metasurfaces/</link>
+      <guid isPermaLink="true">https://aamirrashid431-hash.github.io/blog/ai-inverse-design-metasurfaces/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>AI Design in Engineering</category>
+      <description>Why pure black-box machine learning struggles on real electromagnetic hardware—and how physics-informed surrogates and inverse-design networks compress weeks of full-wave solver sweeps into minutes.</description>
+    </item>
+  </channel>
+</rss>

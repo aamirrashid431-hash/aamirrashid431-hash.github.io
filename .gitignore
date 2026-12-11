@@ -1,0 +1,4 @@
+# Keep local private drafts and temporary files out of the public GitHub Pages repo
+drafts/
+*.tmp
+.DS_Store

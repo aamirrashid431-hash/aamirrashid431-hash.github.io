@@ -16,7 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Dr. Aamir Rashid — Blog RSS" href="https://aamirrashid431-hash.github.io/blog/feed.xml" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="blog/blog.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,6 +64,7 @@
           <li><a href="#teaching">Teaching</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#grants">Grants &amp; Service</a></li>
+          <li><a href="blog/">Blog</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -78,6 +81,7 @@
       <a href="#teaching">Teaching</a>
       <a href="#experience">Experience</a>
       <a href="#grants">Grants &amp; Service</a>
+      <a href="blog/">Blog</a>
       <a href="#contact">Contact</a>
     </div>
   </header>
@@ -99,6 +103,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="assets/Dr_Aamir_Rashid_CV.pdf" download="Dr_Aamir_Rashid_CV.pdf">Download CV (PDF) ↓</a>
             <a class="btn btn-outline" href="mailto:aamir.rashid@uettaxila.edu.pk">Contact via Email</a>
+            <a class="btn btn-outline" href="blog/">Blog &amp; Notes →</a>
             <a class="btn btn-outline" href="https://www.linkedin.com/in/dr-aamir-rashid" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="btn btn-outline" href="https://scholar.google.com/citations?user=MOoFZ90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
             <a class="btn btn-outline" href="https://theses.hal.science/tel-00525070/" target="_blank" rel="noopener noreferrer">PhD Thesis (HAL) ↗</a>
@@ -488,12 +493,49 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section section-alt">
+    <!-- Blog & Field Notes -->
+    <section id="writing" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">06 · Inquiries &amp; Collaboration</p>
+            <p class="section-eyebrow">06 · Blog &amp; Field Notes</p>
+            <h2 class="section-title">Latest Writing</h2>
+            <p class="section-intro">
+              Weekly engineering essays exploring computational electromagnetics, planar metasurfaces, RF hardware, and practical advances in AI-driven engineering design.
+            </p>
+          </div>
+          <a class="btn btn-outline" href="blog/">View All Articles →</a>
+        </div>
+
+        <!-- LATEST_WRITING_START -->
+        <div class="blog-grid single-featured">
+          <article class="post-card" data-pillar="AI Design in Engineering" data-search="beyond trial-and-error: how physics-informed ai is changing metasurface and antenna design why pure black-box machine learning struggles on real electromagnetic hardware—and how physics-informed surrogates and inverse-design networks compress weeks of full-wave solver sweeps into minutes. ai design in engineering physics-informed ai metasurfaces computational em inverse design ris">
+          <div class="post-card-meta">
+            <span class="pillar-badge">AI Design in Engineering</span>
+            <span>December 11, 2026</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+          <h3 class="post-card-title">
+            <a href="blog/ai-inverse-design-metasurfaces/">Beyond Trial-and-Error: How Physics-Informed AI Is Changing Metasurface and Antenna Design</a>
+          </h3>
+          <p class="post-card-summary">Why pure black-box machine learning struggles on real electromagnetic hardware—and how physics-informed surrogates and inverse-design networks compress weeks of full-wave solver sweeps into minutes.</p>
+          <div class="post-card-footer">
+            <div class="tag-row"><span class="tag">Physics-Informed AI</span><span class="tag">Metasurfaces</span><span class="tag">Computational EM</span></div>
+            <a class="read-more-link" href="blog/ai-inverse-design-metasurfaces/">Read article →</a>
+          </div>
+        </article>
+        </div>
+        <!-- LATEST_WRITING_END -->
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">07 · Inquiries &amp; Collaboration</p>
             <h2 class="section-title">Contact</h2>
             <p class="section-intro">
               I welcome inquiries regarding international faculty appointments, collaborative research grants, external thesis examination, peer review, and prospective MSc/PhD supervision in electromagnetics, RF systems, and wireless sensing.
