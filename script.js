@@ -3,7 +3,15 @@
    ========================================================================== */
 
 const PUBLICATIONS = [
-  // 18 Peer-Reviewed Journal Articles (ISI / HEC Recognized)
+  // 19 Peer-Reviewed Journal Articles (ISI / HEC Recognized)
+  {
+    type: "journal", year: 2026, topic: "metasurfaces", first: false,
+    title: "Single-layer six-band metasurface absorber for microwave applications",
+    authors: "H. Abutarboush, S. W. Zarin, A. Rashid, Q. Awais, F. A. Tahir",
+    venue: "PLOS ONE, 21(8), e0353606 (Published Aug 10, 2026)",
+    badge: "HEC W-Category · IF 2.8",
+    doi: "https://doi.org/10.1371/journal.pone.0353606"
+  },
   {
     type: "journal", year: 2024, topic: "embedded", first: false,
     title: "Lyapunov-based fractional-order PID controller design for coupled nonlinear system",
