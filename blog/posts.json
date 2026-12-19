@@ -1,5 +1,20 @@
 [
   {
+    "title": "Why Oblique-Incidence Angular Stability Is the Hardest Part of Planar Metasurface Design",
+    "slug": "oblique-incidence-angular-stability-metasurfaces",
+    "date": "2026-12-23",
+    "pillar": "Electromagnetics & RF",
+    "tags": [
+      "Metasurfaces",
+      "Angular Stability",
+      "Electromagnetics",
+      "Polarization Conversion",
+      "RF Absorbers"
+    ],
+    "summary": "Why metasurfaces that look textbook-perfect at normal incidence collapse at 45 degrees—and the Floquet, impedance, and geometry rules that keep hardware stable.",
+    "readingTime": "7 min read"
+  },
+  {
     "title": "Beyond Trial-and-Error: How Physics-Informed AI Is Changing Metasurface and Antenna Design",
     "slug": "ai-inverse-design-metasurfaces",
     "date": "2026-12-11",

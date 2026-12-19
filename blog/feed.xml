@@ -7,6 +7,14 @@
     <language>en-us</language>
     <atom:link href="https://aamirrashid431-hash.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Why Oblique-Incidence Angular Stability Is the Hardest Part of Planar Metasurface Design</title>
+      <link>https://aamirrashid431-hash.github.io/blog/oblique-incidence-angular-stability-metasurfaces/</link>
+      <guid isPermaLink="true">https://aamirrashid431-hash.github.io/blog/oblique-incidence-angular-stability-metasurfaces/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Electromagnetics &amp; RF</category>
+      <description>Why metasurfaces that look textbook-perfect at normal incidence collapse at 45 degrees—and the Floquet, impedance, and geometry rules that keep hardware stable.</description>
+    </item>
+    <item>
       <title>Beyond Trial-and-Error: How Physics-Informed AI Is Changing Metasurface and Antenna Design</title>
       <link>https://aamirrashid431-hash.github.io/blog/ai-inverse-design-metasurfaces/</link>
       <guid isPermaLink="true">https://aamirrashid431-hash.github.io/blog/ai-inverse-design-metasurfaces/</guid>
