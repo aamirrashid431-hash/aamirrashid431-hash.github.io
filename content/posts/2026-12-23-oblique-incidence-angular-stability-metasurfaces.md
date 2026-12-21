@@ -52,6 +52,8 @@ $$
 
 At normal incidence, $p < \lambda_0$ is sufficient to suppress propagating grating lobes. At $\theta = 45^\circ$, the ceiling tightens to $p < 0.586\,\lambda_0$, and at $\theta = 60^\circ$ to $p < 0.536\,\lambda_0$. Worse still, even *before* a grating lobe becomes propagating, strong evanescent higher-order Floquet modes and substrate-guided surface waves begin coupling to the metallic patches—producing the classic mid-band "glitch" or absorption notch that destroys wideband cross-polarization conversion right around $14\text{–}18\text{ GHz}$ when unit cells are oversized.
 
+:::metalab preset="salisbury-foam"
+
 ## Failure Modes vs. Single-Layer Remedies
 
 | Oblique-Incidence Failure Mode | Underlying EM Mechanism | Typical Symptom in S-Parameters | Single-Layer Design Countermeasure |

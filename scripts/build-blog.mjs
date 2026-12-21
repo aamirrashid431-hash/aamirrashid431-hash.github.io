@@ -196,6 +196,21 @@ function renderMarkdown(md) {
       continue;
     }
 
+    // MetaLab interactive embed directive: :::metalab preset="..."
+    const metalabMatch = trimmed.match(/^:::metalab(?:\s+(.*))?$/i);
+    if (metalabMatch) {
+      const attrs = metalabMatch[1] || "";
+      const presetMatch = attrs.match(/preset=["']?([a-z0-9-]+)["']?/i);
+      const preset = presetMatch ? presetMatch[1] : "salisbury-foam";
+      out.push(
+        `<figure class="metalab-embed-frame"><div class="metalab-embed" data-preset="${escapeHtml(
+          preset
+        )}" data-metalab-url="../../metalab/"></div></figure>`
+      );
+      i++;
+      continue;
+    }
+
     // Horizontal rule
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
       out.push("<hr />");
@@ -302,6 +317,7 @@ function renderMarkdown(md) {
       !lines[i].trim().startsWith(">") &&
       !lines[i].trim().startsWith("```") &&
       !lines[i].trim().startsWith("$$") &&
+      !/^:::metalab\b/i.test(lines[i].trim()) &&
       !/^[-*]\s+/.test(lines[i].trim()) &&
       !/^\d+\.\s+/.test(lines[i].trim()) &&
       !/^(-{3,}|\*{3,}|_{3,})$/.test(lines[i].trim())
@@ -331,6 +347,7 @@ function sharedHeader(depthPrefix, activeBlog = true) {
           <li><a href="${depthPrefix}index.html#teaching">Teaching</a></li>
           <li><a href="${depthPrefix}index.html#experience">Experience</a></li>
           <li><a href="${depthPrefix}blog/"${activeBlog ? ' class="active"' : ""}>Blog</a></li>
+          <li><a href="${depthPrefix}metalab/">MetaLab</a></li>
           <li><a href="${depthPrefix}index.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -347,6 +364,7 @@ function sharedHeader(depthPrefix, activeBlog = true) {
       <a href="${depthPrefix}index.html#teaching">Teaching</a>
       <a href="${depthPrefix}index.html#experience">Experience</a>
       <a href="${depthPrefix}blog/">Blog</a>
+      <a href="${depthPrefix}metalab/">MetaLab</a>
       <a href="${depthPrefix}index.html#contact">Contact</a>
     </div>
   </header>`;
@@ -473,6 +491,14 @@ function renderArticlePage(post, prevPost, nextPost) {
         </nav>`
       : "";
 
+  const hasMetaLab = post.html.includes('class="metalab-embed"');
+  const metaLabCss = hasMetaLab
+    ? '\n  <link rel="stylesheet" href="../../metalab/metalab.css" />'
+    : "";
+  const metaLabScript = hasMetaLab
+    ? '\n  <script type="module" src="../../metalab/embed.js"></script>'
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -500,7 +526,7 @@ function renderArticlePage(post, prevPost, nextPost) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="../../styles.css" />
-  <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="../blog.css" />${metaLabCss}
   <script type="application/ld+json">
 ${jsonLd}
   </script>
@@ -596,7 +622,7 @@ ${sharedFooter()}
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-    onload="renderMathInElement(document.querySelector('.article-prose'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>
+    onload="renderMathInElement(document.querySelector('.article-prose'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>${metaLabScript}
 </body>
 </html>
 `;

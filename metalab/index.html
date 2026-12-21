@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaLab — Interactive Metasurface &amp; RF Physics Playground | Dr. Aamir Rashid</title>
+  <meta name="description" content="Interactive oblique-incidence planar metasurface absorber simulator with real-time TE/TM equivalent-circuit modeling, Smith Chart matching trajectories, 2D angular stability heatmaps, and Floquet grating-lobe boundaries." />
+  <link rel="canonical" href="https://aamirrashid431-hash.github.io/metalab/" />
+  <meta property="og:title" content="MetaLab — Interactive Metasurface &amp; RF Physics Playground" />
+  <meta property="og:description" content="Explore TE/TM impedance splitting, dielectric phase blue-shift, Smith Chart impedance loci, and Floquet grating-lobe onset in real time." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aamirrashid431-hash.github.io/metalab/" />
+  <meta property="og:image" content="https://aamirrashid431-hash.github.io/assets/og-card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="metalab.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#overview" class="brand" aria-label="Dr. Aamir Rashid Home">
+        <span class="brand-name">Dr. Aamir Rashid</span>
+        <span class="brand-sub">UET Taxila · Faculty of Electronics and Electrical Engineering</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html#overview">Overview</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#publications">Publications</a></li>
+          <li><a href="../index.html#teaching">Teaching</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="./" class="active">MetaLab</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="../index.html#overview">Overview</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#teaching">Teaching</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../blog/">Blog</a>
+      <a href="./">MetaLab</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="metalab-hero">
+      <div class="container">
+        <div class="metalab-hero-top">
+          <div>
+            <p class="hero-kicker">Interactive Computational Electromagnetics · UET Taxila</p>
+            <h1>MetaLab: Oblique-Incidence Metasurface Playground</h1>
+            <p class="metalab-hero-lead">
+              Explore how oblique TE/TM wave-impedance splitting, dielectric round-trip phase drift, and Floquet grating-lobe boundaries govern planar metasurface absorbers—companion workbench for our research essays and <strong>EN-415 RF Electronics</strong>.
+            </p>
+          </div>
+          <div class="metalab-hero-badges">
+            <span class="ml-badge">TE / TM ECM Solver</span>
+            <span class="ml-badge gold">Smith Chart + 2D Heatmap</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workbench -->
+    <section class="metalab-workspace">
+      <div class="container">
+
+        <!-- Curated Presets Ribbon -->
+        <div class="preset-bar">
+          <div class="preset-bar-label">
+            <span>Curated Research &amp; EN-415 Presets</span>
+            <a href="../blog/oblique-incidence-angular-stability-metasurfaces/">Read Companion Essay →</a>
+          </div>
+          <div id="preset-pills" class="preset-pills" role="group" aria-label="Metasurface Presets"></div>
+        </div>
+
+        <!-- Active Preset Info Card -->
+        <div class="preset-info-card">
+          <div class="preset-info-main">
+            <div class="preset-info-header">
+              <span id="preset-badge" class="ml-badge">EN-415 Lecture Demo</span>
+              <h2 id="preset-title" class="preset-info-title">Salisbury Screen on Air/Foam Spacer</h2>
+            </div>
+            <p id="preset-desc" class="preset-info-desc"></p>
+          </div>
+          <div class="preset-info-actions">
+            <a id="preset-citation" class="ml-btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>Paper DOI ↗</a>
+            <button type="button" id="share-link-btn" class="ml-btn-sm">Copy Link</button>
+            <button type="button" id="reset-preset-btn" class="ml-btn-sm">Reset Preset</button>
+          </div>
+        </div>
+
+        <!-- Two-Column Workbench -->
+        <div class="workbench-grid">
+
+          <!-- Left Parameter Sidebar -->
+          <aside class="control-panel" aria-label="Simulation Controls">
+
+            <!-- Incidence Angle -->
+            <div class="control-section">
+              <h3 class="control-section-title">
+                <span>1. Plane-Wave Incidence</span>
+              </h3>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label class="slider-label" for="theta-slider">Incidence Angle θ</label>
+                  <span id="theta-val" class="slider-val">45°</span>
+                </div>
+                <input id="theta-slider" class="ml-range" type="range" min="0" max="75" step="1" value="45" />
+                <div class="quick-chips" role="group" aria-label="Quick Angle Jumps">
+                  <button type="button" class="quick-chip" data-angle="0">0°</button>
+                  <button type="button" class="quick-chip" data-angle="30">30°</button>
+                  <button type="button" class="quick-chip active" data-angle="45">45°</button>
+                  <button type="button" class="quick-chip" data-angle="60">60°</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dielectric Substrate -->
+            <div class="control-section">
+              <h3 class="control-section-title">
+                <span>2. Grounded Dielectric Slab</span>
+              </h3>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label class="slider-label" for="eps-slider">Relative Permittivity ε<sub>r</sub></label>
+                  <span id="eps-val" class="slider-val">1.05</span>
+                </div>
+                <input id="eps-slider" class="ml-range" type="range" min="1.0" max="12.0" step="0.05" value="1.05" />
+                <div id="substrate-chips" class="quick-chips" role="group" aria-label="Common Substrates"></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label class="slider-label" for="tand-slider">Loss Tangent tan δ</label>
+                  <span id="tand-val" class="slider-val">0.0010</span>
+                </div>
+                <input id="tand-slider" class="ml-range" type="range" min="0" max="0.05" step="0.0005" value="0.001" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label class="slider-label" for="h-slider">Substrate Thickness h</label>
+                  <span id="h-val" class="slider-val">7.31 mm</span>
+                </div>
+                <input id="h-slider" class="ml-range" type="range" min="0.4" max="12.0" step="0.05" value="7.31" />
+              </div>
+            </div>
+
+            <!-- Lattice Periodicity -->
+            <div class="control-section">
+              <h3 class="control-section-title">
+                <span>3. Unit-Cell Periodicity</span>
+              </h3>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label class="slider-label" for="p-slider">Lattice Period p</label>
+                  <span id="p-val" class="slider-val">6.0 mm</span>
+                </div>
+                <input id="p-slider" class="ml-range" type="range" min="3.0" max="25.0" step="0.5" value="6.0" />
+              </div>
+            </div>
+
+            <!-- Metasurface Sheet Topology -->
+            <div class="control-section">
+              <h3 class="control-section-title">
+                <span>4. Surface Impedance Z<sub>s</sub></span>
+                <div class="seg-toggle" role="group" aria-label="Sheet Topology">
+                  <button type="button" class="seg-btn active" data-sheet-mode="salisbury">Salisbury</button>
+                  <button type="button" class="seg-btn" data-sheet-mode="ecm">RLC ECM</button>
+                </div>
+              </h3>
+
+              <div id="salisbury-controls">
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="rs-slider">Sheet Resistance R<sub>s</sub></label>
+                    <span id="rs-val" class="slider-val">377 Ω/□</span>
+                  </div>
+                  <input id="rs-slider" class="ml-range" type="range" min="50" max="1000" step="1" value="377" />
+                </div>
+              </div>
+
+              <div id="ecm-controls" hidden>
+                <div id="branch-list" class="branch-list"></div>
+                <div style="margin-top: 0.6rem;">
+                  <button type="button" id="add-branch-btn" class="ml-btn-sm" style="width: 100%; justify-content: center;">+ Add Resonant Branch (max 6)</button>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+
+          <!-- Right Visualizations Column -->
+          <div class="viz-column">
+
+            <!-- Telemetry Cards -->
+            <div class="telemetry-grid" aria-label="Live Physics Telemetry">
+              <div class="telemetry-card">
+                <div class="telemetry-label">TE / TM Impedance Split</div>
+                <div id="kpi-split-val" class="telemetry-value">2.00 : 1</div>
+                <div id="kpi-split-sub" class="telemetry-sub">TE 533 Ω · TM 266 Ω</div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-label">Round-Trip Phase ρ<sub>φ</sub></div>
+                <div id="kpi-phase-val" class="telemetry-value">72.4%</div>
+                <div id="kpi-phase-sub" class="telemetry-sub">−27.6% cavity phase shift</div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-label">Floquet Grating Onset</div>
+                <div id="kpi-floquet-val" class="telemetry-value">29.3 GHz</div>
+                <div id="kpi-floquet-sub" class="telemetry-sub">p/λ<sub>min</sub> = 0.36</div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-label">Angular Stability (≥ 90%)</div>
+                <div id="kpi-stable-val" class="telemetry-value">≤ 25°</div>
+                <div id="kpi-stable-sub" class="telemetry-sub">TE peak 10.00 GHz</div>
+              </div>
+            </div>
+
+            <!-- Primary Frequency Response Chart -->
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <h3 class="chart-card-title">Oblique-Incidence Frequency Response</h3>
+                </div>
+                <div class="chart-legend" aria-label="Plot Legend">
+                  <span class="legend-item"><span class="legend-swatch te"></span>TE (θ)</span>
+                  <span class="legend-item"><span class="legend-swatch tm"></span>TM (θ)</span>
+                  <span class="legend-item"><span class="legend-swatch norm"></span>Normal (0°)</span>
+                  <span class="legend-item"><span class="legend-swatch danger"></span>Floquet Zone</span>
+                </div>
+                <div class="seg-toggle" role="group" aria-label="Response Metric">
+                  <button type="button" class="seg-btn active" data-metric="absorption">Absorption (%)</button>
+                  <button type="button" class="seg-btn" data-metric="s11">|S₁₁| (dB)</button>
+                </div>
+              </div>
+              <div class="spectrum-canvas-wrap">
+                <canvas id="spectrum-canvas" aria-label="Absorption and S11 frequency spectrum plot"></canvas>
+              </div>
+            </div>
+
+            <!-- Secondary Analysis Row: Smith Chart + 2D Heatmap -->
+            <div class="secondary-viz-grid">
+
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h3 class="chart-card-title">Normalized Smith Chart (Z<sub>in</sub> / η<sub>pol</sub>)</h3>
+                </div>
+                <div class="smith-canvas-wrap">
+                  <canvas id="smith-canvas" aria-label="Interactive Smith Chart of TE and TM input impedance"></canvas>
+                </div>
+                <div id="smith-readout" class="smith-readout">
+                  Hover the frequency plot above to trace z<sub>TE</sub> and z<sub>TM</sub>.
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h3 class="chart-card-title">2D Angular Stability Map A(f, θ)</h3>
+                  <div class="seg-toggle" role="group" aria-label="Heatmap Polarization">
+                    <button type="button" class="seg-btn active" data-heatmap-pol="min">Min(TE,TM)</button>
+                    <button type="button" class="seg-btn" data-heatmap-pol="te">TE</button>
+                    <button type="button" class="seg-btn" data-heatmap-pol="tm">TM</button>
+                  </div>
+                </div>
+                <div class="heatmap-canvas-wrap">
+                  <canvas id="heatmap-canvas" aria-label="2D angle versus frequency absorption stability heatmap"></canvas>
+                </div>
+                <div class="heatmap-caption">
+                  Vertical bright gold ridges indicate angularly locked absorption bands; rightward bend indicates blue-shift. Click or drag anywhere on the map to jump θ.
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Collapsible Governing Equations & Model Notes -->
+        <details class="equations-panel" id="equations-panel">
+          <summary>Governing Equations &amp; Analytical ECM Assumptions</summary>
+          <div class="equations-body">
+            <div class="equations-grid">
+              <div class="eq-card">
+                <h4>1. Oblique TE &amp; TM Wave Impedances</h4>
+                $$ \eta_{\text{TE}}(\theta) = \frac{\eta_0}{\cos\theta}, \qquad \eta_{\text{TM}}(\theta) = \eta_0 \cos\theta $$
+                <p>Free-space tangential impedance splits by $1/\cos^2\theta$ (a 2:1 split at $45^\circ$ and 4:1 at $60^\circ$).</p>
+              </div>
+
+              <div class="eq-card">
+                <h4>2. Grounded Lossy Dielectric Slab</h4>
+                $$ k_{z,d} = k_0 \sqrt{\tilde{\varepsilon}_r - \sin^2\theta}, \qquad Z_{d,\text{pol}} = j\,\eta_{d,\text{pol}} \tan(k_{z,d} h) $$
+                <p>With $\tilde{\varepsilon}_r = \varepsilon_r(1 - j\tan\delta)$, $\eta_{d,\text{TE}} = \eta_0 / \sqrt{\tilde{\varepsilon}_r - \sin^2\theta}$, and $\eta_{d,\text{TM}} = \eta_0 \sqrt{\tilde{\varepsilon}_r - \sin^2\theta} / \tilde{\varepsilon}_r$.</p>
+              </div>
+
+              <div class="eq-card">
+                <h4>3. Multi-Resonant Sheet &amp; Absorption</h4>
+                $$ Y_s(\omega) = \sum_{m=1}^{M} \frac{1}{R_m + j\omega L_m + (j\omega C_m)^{-1}}, \qquad A_{\text{pol}} = 1 - \left|\frac{Z_{\text{in,pol}} - \eta_{\text{pol}}}{Z_{\text{in,pol}} + \eta_{\text{pol}}}\right|^2 $$
+                <p>PEC ground plane guarantees zero transmission ($T = 0$), with $Z_{\text{in,pol}} = (Y_s + Z_{d,\text{pol}}^{-1})^{-1}$.</p>
+              </div>
+
+              <div class="eq-card">
+                <h4>4. Floquet Grating-Lobe Ceiling</h4>
+                $$ f_{\text{grating}}(\theta) = \frac{c_0}{p\,(1 + \sin\theta)}, \qquad \rho_\phi(\theta) = \frac{\sqrt{\varepsilon_r - \sin^2\theta}}{\sqrt{\varepsilon_r}} $$
+                <p>Above $f_{\text{grating}}(\theta)$, higher-order propagating Floquet harmonics scatter energy away from the specular reflection channel.</p>
+              </div>
+            </div>
+
+            <div class="model-disclaimer">
+              <strong>Modeling Scope:</strong> MetaLab evaluates an exact analytical transmission-line cavity in parallel with a non-dispersive lumped-element ECM sheet impedance $Z_s(\omega)$. While it accurately captures impedance mismatch, substrate refraction, and multi-band matching dynamics, full-wave phenomena such as evanescent higher-order Floquet mode coupling, spatial dispersion, and finite-array edge diffraction require full-wave solvers (CST/HFSS/SCT) and are flagged by the overlaid Floquet boundary.
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Dr. Aamir Rashid · Faculty of Electronics and Electrical Engineering, UET Taxila</span>
+      <span>Taxila &amp; Sargodha, Pakistan · <a href="https://aamirrashid431-hash.github.io/blog/feed.xml">RSS Feed</a></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var nav = document.getElementById("mobile-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.getElementById('equations-panel'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>
+</body>
+</html>
