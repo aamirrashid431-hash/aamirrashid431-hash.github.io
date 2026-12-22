@@ -17,6 +17,8 @@ import {
   sweepFrequency,
   floquetGratingFreqGHz,
   phaseRetentionRatio,
+  rozanovMinimumThicknessMm,
+  rozanovIntegralFromSweep,
 } from "../metalab/em-physics.js";
 import { PRESETS, clonePresetState } from "../metalab/presets.js";
 
@@ -150,8 +152,33 @@ for (const preset of PRESETS) {
   }
 }
 
+// 8. Verify Rozanov causal thickness-bandwidth bound (algebraic + numerical integral <= hMm)
+{
+  const uwb = rozanovMinimumThicknessMm(2.0, 18.0, -10, 1.0);
+  const expectedMm = ((Math.LN10 / 2) * ((C0 / 2e9 - C0 / 18e9) * 1e3)) / (2 * Math.PI * Math.PI);
+  assert.ok(Math.abs(uwb.dMinMm - expectedMm) < 1e-12, `Rozanov formula mismatch: ${uwb.dMinMm}`);
+  assert.ok(Math.abs(uwb.dMinMm - 7.7713) < 0.01, `Expected ~7.77 mm for 2-18 GHz -10 dB, got ${uwb.dMinMm}`);
+
+  // Linearity with |S11_dB| and 1/mu_s
+  const uwb20 = rozanovMinimumThicknessMm(2.0, 18.0, -20, 1.0);
+  assert.ok(Math.abs(uwb20.dMinMm - 2 * uwb.dMinMm) < 1e-12);
+  const uwbMag = rozanovMinimumThicknessMm(2.0, 18.0, -10, 2.5);
+  assert.ok(Math.abs(uwbMag.dMinMm - uwb.dMinMm / 2.5) < 1e-12);
+
+  // Every causal passive preset must satisfy 0 < d_eff <= hMm (utilization <= 100%)
+  for (const preset of PRESETS) {
+    const cfg = clonePresetState(preset);
+    const sw = sweepFrequency(cfg, 0, 1001);
+    const roz = rozanovIntegralFromSweep(sw, cfg.hMm, 1.0);
+    assert.ok(
+      roz.dEffMm > 0 && roz.dEffMm <= cfg.hMm + 1e-6,
+      `Rozanov causality violated for ${preset.id}: dEff=${roz.dEffMm}, h=${cfg.hMm}`
+    );
+  }
+}
+
 if (emitJson) {
   console.log(JSON.stringify(samples));
 } else {
-  console.log(`PASS: All MetaLab physics invariants & 6 preset calibrations verified (${samples.length} sample points).`);
+  console.log(`PASS: All MetaLab physics invariants, Rozanov causal bounds & 6 preset calibrations verified (${samples.length} sample points).`);
 }

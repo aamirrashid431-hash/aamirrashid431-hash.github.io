@@ -436,6 +436,8 @@ export function computeTelemetry(config, thetaDeg, sweep) {
     floquetStatus = "caution";
   }
 
+  const rozanov = rozanovIntegralFromSweep(sweep, config.hMm, 1.0);
+
   return {
     etaTE,
     etaTM,
@@ -454,5 +456,99 @@ export function computeTelemetry(config, thetaDeg, sweep) {
     peakTMFreq,
     peakDriftPct,
     maxStableTheta,
+    rozanov,
   };
 }
+
+/* ==========================================================================
+   Rozanov Causal Thickness-Bandwidth Bound (IEEE TAP, 2000)
+   ========================================================================== */
+
+/**
+ * Minimum physical thickness d_min (mm) required by Rozanov's causal bound
+ * for a PEC-backed planar absorber achieving |S11| <= -|targetS11dB|
+ * continuously across [fLowGHz, fHighGHz], with static relative permeability muStatic.
+ *
+ * Formula: d_min = |ln(Gamma_0)| * (lambda_max - lambda_min) / (2 * pi^2 * mu_s)
+ */
+export function rozanovMinimumThicknessMm(
+  fLowGHz,
+  fHighGHz,
+  targetS11dB = -10,
+  muStatic = 1.0
+) {
+  const f1 = Math.max(0.1, Math.min(fLowGHz, fHighGHz));
+  const f2 = Math.max(f1 + 0.05, Math.max(fLowGHz, fHighGHz));
+  const lambdaMaxMm = (C0 / (f1 * 1e9)) * 1e3;
+  const lambdaMinMm = (C0 / (f2 * 1e9)) * 1e3;
+  const deltaLambdaMm = lambdaMaxMm - lambdaMinMm;
+
+  const rDb = Math.abs(targetS11dB);
+  const absLnGamma = (Math.LN10 / 20) * rDb;
+  const muS = Math.max(1.0, muStatic);
+  const dMinMm = (absLnGamma * deltaLambdaMm) / (2 * Math.PI * Math.PI * muS);
+
+  const gammaMag = Math.pow(10, -rDb / 20);
+  const targetAbsPct = (1 - gammaMag * gammaMag) * 100;
+  const fCenter = 0.5 * (f1 + f2);
+  const fbwPct = ((f2 - f1) / fCenter) * 100;
+
+  return {
+    fLowGHz: f1,
+    fHighGHz: f2,
+    lambdaMaxMm,
+    lambdaMinMm,
+    deltaLambdaMm,
+    rDb,
+    targetAbsPct,
+    fbwPct,
+    muStatic: muS,
+    dMinMm,
+  };
+}
+
+/**
+ * Numerically evaluates the Rozanov integral over the simulated normal-incidence band:
+ *   I_band = integral_{fMin}^{fMax} ln(1 / |Gamma_0(f)|) * (c0 / f^2) df   [mm]
+ *   d_eff  = I_band / (2 * pi^2 * mu_s)                                     [mm]
+ * For any passive, causal, PEC-backed absorber: d_eff <= hMm (utilization <= 100%).
+ */
+export function rozanovIntegralFromSweep(sweep, hMm, muStatic = 1.0) {
+  const freqs = sweep.freqs;
+  const absNorm = sweep.absNormal;
+  const n = freqs.length;
+  const muS = Math.max(1.0, muStatic);
+
+  // Convert f (GHz) -> lambda (mm) = (C0 / 1e6) / fGHz
+  const c0MmGHz = C0 / 1e6; // ~299.792458 mm*GHz
+  let integralMm = 0;
+
+  const integrandAt = (i) => {
+    const a = Math.min(1 - 1e-12, Math.max(0, absNorm[i]));
+    const gammaMag = Math.sqrt(Math.max(1e-12, 1 - a));
+    return -Math.log(gammaMag); // ln(1 / |Gamma|) >= 0
+  };
+
+  let prevLam = c0MmGHz / freqs[0];
+  let prevVal = integrandAt(0);
+
+  for (let i = 1; i < n; i++) {
+    const lam = c0MmGHz / freqs[i];
+    const val = integrandAt(i);
+    const dLam = Math.abs(prevLam - lam);
+    integralMm += 0.5 * (prevVal + val) * dLam;
+    prevLam = lam;
+    prevVal = val;
+  }
+
+  const dEffMm = integralMm / (2 * Math.PI * Math.PI * muS);
+  const utilizationPct = hMm > 0 ? (dEffMm / hMm) * 100 : 0;
+
+  return {
+    integralMm,
+    dEffMm,
+    hMm,
+    utilizationPct,
+  };
+}
+

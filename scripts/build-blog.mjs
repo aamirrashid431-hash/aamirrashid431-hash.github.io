@@ -196,16 +196,18 @@ function renderMarkdown(md) {
       continue;
     }
 
-    // MetaLab interactive embed directive: :::metalab preset="..."
+    // MetaLab interactive embed directive: :::metalab preset="..." [mode="rozanov"]
     const metalabMatch = trimmed.match(/^:::metalab(?:\s+(.*))?$/i);
     if (metalabMatch) {
       const attrs = metalabMatch[1] || "";
       const presetMatch = attrs.match(/preset=["']?([a-z0-9-]+)["']?/i);
+      const modeMatch = attrs.match(/mode=["']?([a-z0-9-]+)["']?/i);
       const preset = presetMatch ? presetMatch[1] : "salisbury-foam";
+      const modeAttr = modeMatch ? ` data-mode="${escapeHtml(modeMatch[1])}"` : "";
       out.push(
         `<figure class="metalab-embed-frame"><div class="metalab-embed" data-preset="${escapeHtml(
           preset
-        )}" data-metalab-url="../../metalab/"></div></figure>`
+        )}"${modeAttr} data-metalab-url="../../metalab/"></div></figure>`
       );
       i++;
       continue;

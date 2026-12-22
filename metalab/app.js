@@ -311,6 +311,18 @@ function initMetaLab() {
     kpiStableVal.textContent = `≤ ${telemetry.maxStableTheta}°`;
     const driftSign = telemetry.peakDriftPct >= 0 ? "+" : "−";
     kpiStableSub.textContent = `TE peak ${telemetry.peakTEFreq.toFixed(2)} GHz (${driftSign}${Math.abs(telemetry.peakDriftPct).toFixed(1)}%)`;
+
+    const rozMetaEl = document.getElementById("rozanov-meta-text");
+    const rozFillEl = document.getElementById("rozanov-bar-fill");
+    const rozPctEl = document.getElementById("rozanov-bar-pct");
+    if (rozMetaEl && rozFillEl && rozPctEl && telemetry.rozanov) {
+      const r = telemetry.rozanov;
+      rozMetaEl.innerHTML = `Band d<sub>eff</sub> = <strong>${r.dEffMm.toFixed(2)} mm</strong> / Actual h = ${r.hMm.toFixed(2)} mm`;
+      const clampedPct = Math.max(0, Math.min(100, r.utilizationPct));
+      rozFillEl.style.width = `${clampedPct.toFixed(1)}%`;
+      rozFillEl.classList.toggle("violation", r.utilizationPct > 100);
+      rozPctEl.textContent = `${r.utilizationPct.toFixed(1)}%`;
+    }
   }
 
   function renderAll(recomputeHeatmap = false) {

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rozanov Limit: How Thin Can a Broadband Metasurface Absorber Physically Be? — Dr. Aamir Rashid</title>
+  <meta name="description" content="Before launching a week-long CST sweep or training an AI inverse-design network for an 'ultra-thin broadband absorber,' audit your target against Rozanov's causal thickness–bandwidth bound." />
+  <link rel="canonical" href="https://aamirrashid431-hash.github.io/blog/rozanov-limit-broadband-metasurface-absorbers/" />
+  <meta property="og:title" content="The Rozanov Limit: How Thin Can a Broadband Metasurface Absorber Physically Be?" />
+  <meta property="og:description" content="Before launching a week-long CST sweep or training an AI inverse-design network for an 'ultra-thin broadband absorber,' audit your target against Rozanov's causal thickness–bandwidth bound." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://aamirrashid431-hash.github.io/blog/rozanov-limit-broadband-metasurface-absorbers/" />
+  <meta property="og:image" content="https://aamirrashid431-hash.github.io/blog/assets/og-rozanov-limit-broadband-metasurface-absorbers.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="article:published_time" content="2026-12-30" />
+  <meta property="article:author" content="Dr. Aamir Rashid" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Rozanov Limit: How Thin Can a Broadband Metasurface Absorber Physically Be?" />
+  <meta name="twitter:description" content="Before launching a week-long CST sweep or training an AI inverse-design network for an 'ultra-thin broadband absorber,' audit your target against Rozanov's causal thickness–bandwidth bound." />
+  <meta name="twitter:image" content="https://aamirrashid431-hash.github.io/blog/assets/og-rozanov-limit-broadband-metasurface-absorbers.png" />
+  <link rel="alternate" type="application/rss+xml" title="Dr. Aamir Rashid — Blog RSS" href="https://aamirrashid431-hash.github.io/blog/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="../../metalab/metalab.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Rozanov Limit: How Thin Can a Broadband Metasurface Absorber Physically Be?",
+  "description": "Before launching a week-long CST sweep or training an AI inverse-design network for an 'ultra-thin broadband absorber,' audit your target against Rozanov's causal thickness–bandwidth bound.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "image": "https://aamirrashid431-hash.github.io/blog/assets/og-rozanov-limit-broadband-metasurface-absorbers.png",
+  "url": "https://aamirrashid431-hash.github.io/blog/rozanov-limit-broadband-metasurface-absorbers/",
+  "author": {
+    "@type": "Person",
+    "name": "Dr. Aamir Rashid",
+    "url": "https://aamirrashid431-hash.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Dr. Aamir Rashid"
+  },
+  "keywords": "Metasurfaces, Rozanov Limit, Broadband Absorbers, Electromagnetics, RF Engineering"
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html#overview" class="brand" aria-label="Dr. Aamir Rashid Home">
+        <span class="brand-name">Dr. Aamir Rashid</span>
+        <span class="brand-sub">UET Taxila · Faculty of Electronics and Electrical Engineering</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../../index.html#overview">Overview</a></li>
+          <li><a href="../../index.html#research">Research</a></li>
+          <li><a href="../../index.html#publications">Publications</a></li>
+          <li><a href="../../index.html#teaching">Teaching</a></li>
+          <li><a href="../../index.html#experience">Experience</a></li>
+          <li><a href="../../blog/" class="active">Blog</a></li>
+          <li><a href="../../metalab/">MetaLab</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="../../index.html#overview">Overview</a>
+      <a href="../../index.html#research">Research</a>
+      <a href="../../index.html#publications">Publications</a>
+      <a href="../../index.html#teaching">Teaching</a>
+      <a href="../../index.html#experience">Experience</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../metalab/">MetaLab</a>
+      <a href="../../index.html#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <header class="article-header">
+      <div class="article-container">
+        <div class="article-breadcrumb">
+          <a href="../">← Blog</a>
+          <span>/</span>
+          <span>Electromagnetics &amp; RF</span>
+        </div>
+
+        <div class="article-meta-bar">
+          <span class="pillar-badge gold">Electromagnetics &amp; RF</span>
+          <time datetime="2026-12-30">December 30, 2026</time>
+          <span>·</span>
+          <span>7 min read</span>
+        </div>
+
+        <h1>The Rozanov Limit: How Thin Can a Broadband Metasurface Absorber Physically Be?</h1>
+        <p class="article-summary">Before launching a week-long CST sweep or training an AI inverse-design network for an 'ultra-thin broadband absorber,' audit your target against Rozanov's causal thickness–bandwidth bound.</p>
+
+        <div class="tag-row"><span class="tag">Metasurfaces</span><span class="tag">Rozanov Limit</span><span class="tag">Broadband Absorbers</span><span class="tag">Electromagnetics</span><span class="tag">RF Engineering</span></div>
+      </div>
+    </header>
+
+    <article class="article-body-wrap">
+      <div class="article-container">
+        <div class="article-prose">
+<p>Every few weeks, a paper or graduate thesis draft arrives promising the holy grail of microwave stealth: a single-layer, non-magnetic FR-4 metasurface absorber just $1.6\text{ mm}$ thick delivering continuous $&gt;90\%$ absorption from $2\text{ GHz}$ to $18\text{ GHz}$. On a quick skim, the copper pattern looks clever and the simulated curve looks spotless.</p>
+
+<p>Yet you do not need to run a single full-wave simulation to know something is wrong. Causality alone forbids it.</p>
+
+<p>In 2000, Konstantin Rozanov published a five-page theorem in <em>IEEE Transactions on Antennas and Propagation</em> (<a href="https://doi.org/10.1109/8.884491" target="_blank" rel="noopener noreferrer">DOI: 10.1109/8.884491</a>) that places an unbreakable physical ceiling on how much reflection-loss bandwidth any passive, linear, time-invariant, metal-backed absorber can pack into a given thickness. More than two decades later—highlighted again as the central design ruler in major reviews of broadband metamaterial absorbers (<a href="https://doi.org/10.1002/adfm.202213818" target="_blank" rel="noopener noreferrer">Wang et al., <em>Advanced Functional Materials</em>, 2023</a>) and microwave stealth metasurfaces (<a href="https://doi.org/10.1016/j.cja.2025.103711" target="_blank" rel="noopener noreferrer">Yang et al., <em>Chinese Journal of Aeronautics</em>, 2025</a>)—the <strong>Rozanov limit</strong> remains the single most valuable sanity check in RF absorber engineering.</p>
+
+<h2 id="the-causal-thickness-bandwidth-integral">The Causal Thickness–Bandwidth Integral</h2>
+
+<p>Consider any planar, passive, causal, time-invariant absorber of total thickness $d$ backed by a perfect electric conductor (PEC) ground plane and illuminated at normal incidence. By applying the Kramers–Kronig dispersion relations and Cauchy's integral theorem to the complex reflection coefficient $\Gamma(\lambda)$ in the upper half-plane, Rozanov proved that the integrated logarithmic reflection across all wavelengths is strictly bounded by the total thickness and static magnetic permeability $\mu_{s,i}$ of its constituent layers:</p>
+
+<div class="math-block">$$
+\int_{0}^{\infty} \ln\!\left|\frac{1}{\Gamma(\lambda)}\right|\, d\lambda \le 2\pi^2 \sum_{i} \mu_{s,i}\, d_i
+$$</div>
+
+<p>For a standard non-magnetic PCB metasurface ($\mu_s = 1$, such as FR-4, Rogers, or foam spacers) achieving a reflection magnitude $|\Gamma(\lambda)| \le \Gamma_0$ continuously across an operating wavelength window $[\lambda_{\min}, \lambda_{\max}]$, the integral immediately collapses into an algebraic floor on physical thickness:</p>
+
+<div class="math-block">$$
+d_{\min} = \frac{|\ln \Gamma_0|\,(\lambda_{\max} - \lambda_{\min})}{2\pi^2} \approx \frac{|S_{11,\text{dB}}|\,(\lambda_{\max} - \lambda_{\min})}{171.45}
+$$</div>
+
+<p>Look closely at what that denominator—roughly <strong>$172$</strong> when $|S_{11}|$ is expressed in decibels—tells you immediately on the back of an envelope:</p>
+
+<ul><li><strong>Continuous $2\text{–}18\text{ GHz}$ at $-10\text{ dB}$ ($90\%$ absorption) on non-magnetic FR-4 ($\mu_s = 1$):</strong> Here $\lambda_{\max} = 149.9\text{ mm}$ and $\lambda_{\min} = 16.7\text{ mm}$, giving $\Delta\lambda = 133.2\text{ mm}$. Plugging into Rozanov's floor yields <strong>$d_{\min} = 7.77\text{ mm}$</strong>. No clever fractal patch, split-ring topology, or AI optimizer on earth can achieve continuous $-10\text{ dB}$ reflection across $2\text{–}18\text{ GHz}$ in a $3\text{ mm}$ non-magnetic metal-backed slab.</li><li><strong>Continuous X-band ($8\text{–}12\text{ GHz}$) at $-10\text{ dB}$:</strong> Here $\Delta\lambda = 12.5\text{ mm}$, so <strong>$d_{\min} = 0.73\text{ mm}$</strong>. A $1.6\text{ mm}$ FR-4 board clears the Rozanov floor comfortably (requiring ~46% theoretical thickness efficiency).</li><li><strong>Deep stealth ($-20\text{ dB}$, i.e., $99\%$ absorption) doubles the minimum thickness:</strong> Because the bound scales linearly with $|S_{11,\text{dB}}|$, demanding $-20\text{ dB}$ instead of $-10\text{ dB}$ across the same band requires exactly <strong>$2\times$ the physical thickness</strong>.</li></ul>
+
+<figure class="metalab-embed-frame"><div class="metalab-embed" data-preset="salisbury-fr4" data-mode="rozanov" data-metalab-url="../../metalab/"></div></figure>
+
+<h2 id="the-classic-misconception-why-high-permittivity-varepsilon-r-does-not-beat-rozanov">The Classic Misconception: Why High Permittivity $\varepsilon_r$ Does Not Beat Rozanov</h2>
+
+<p>In <strong>EN-415 (RF Electronics)</strong> and graduate seminars, students almost always ask the same sharp question: <em>&quot;Wait—in Week 2 we saw that raising the substrate permittivity from foam ($\varepsilon_r \approx 1$) to FR-4 ($\varepsilon_r = 4.4$) shrank our quarter-wave Salisbury thickness from $7.31\text{ mm}$ down to $3.57\text{ mm}$. Doesn't high $\varepsilon_r$ let us beat the Rozanov thickness limit?&quot;</em></p>
+
+<p>The answer is <strong>no</strong>—and understanding why reveals deep electromagnetic physics:</p>
+
+<ol><li><strong>Higher $\varepsilon_r$ shrinks resonant thickness, but narrows bandwidth by the exact same factor.</strong> Inside a high-$\varepsilon_r$ grounded slab, the electrical length changes faster with frequency and the wave impedance $\eta_d = \eta_0 / \sqrt{\varepsilon_r}$ drops, increasing the cavity's quality factor $Q$. The absorption peak becomes taller and narrower—so the <em>area under</em> $\ln(1/|\Gamma(\lambda)|)$ shrinks in lockstep with the reduced thickness.</li><li><strong>You can watch this directly in <a href="../../metalab/?preset=salisbury-fr4">MetaLab</a>.</strong> Compare the <strong>Salisbury · Foam</strong> ($h = 7.31\text{ mm}$) and <strong>Salisbury · FR-4</strong> ($h = 3.57\text{ mm}$) presets: both sit strictly below $100\%$ on the live <strong>Rozanov Causal Bound Audit</strong> bar, and FR-4's narrower fractional bandwidth gives it a smaller effective band integral $d_{\text{eff}}$.</li><li><strong>Why $\mu_s$ appears in Rozanov's bound while $\varepsilon_r$ does not:</strong> At the PEC ground plane, the tangential electric field is zero ($E_\parallel = 0$) while the tangential magnetic field is maximized ($H_\parallel \ne 0$). In the quasi-static ($\lambda \to \infty$) limit that anchors the Cauchy integral, the input impedance of a thin grounded slab depends exclusively on magnetic flux storage ($\mu_s d$), not electric permittivity $\varepsilon_r$.</li></ol>
+
+<blockquote><p>Increasing $\varepsilon_r$ buys you <strong>miniaturization at a fixed resonance</strong> and <strong>oblique-incidence angular stability</strong> (by Snell's law refraction), but it never buys you free broadband thickness reduction past the Rozanov limit.</p></blockquote>
+
+<h2 id="why-multi-band-absorbers-fit-easily-inside-thin-fr-4">Why Multi-Band Absorbers Fit Easily Inside Thin FR-4</h2>
+
+<p>This also clarifies an apparent paradox in our own recent work: how does a single-layer, $2.4\text{ mm}$ FR-4 metasurface (<a href="https://doi.org/10.1371/journal.pone.0353606" target="_blank" rel="noopener noreferrer">PLOS ONE, 2026</a>) achieve <strong>six absorption bands</strong> above $90\%$ spanning from $2.28\text{ GHz}$ to $18.70\text{ GHz}$ when continuous $-10\text{ dB}$ coverage across that span would require at least <strong>$6.73\text{ mm}$</strong>?</p>
+
+<p>Because Rozanov bounds the <strong>integral</strong>, not the outer frequency envelope!</p>
+
+<p>A multi-band absorber concentrates $\ln(1/|\Gamma(\lambda)|)$ selectively inside six discrete target channels—leaving high reflection ($|\Gamma| \approx 1 \implies \ln(1/|\Gamma|) \approx 0$) in the unused gaps between bands. When you inspect the <strong>Six-Band $C_4$ (2026)</strong> preset in <a href="../../metalab/?preset=sixband-2026">MetaLab</a>, the live numerical integral over $1\text{–}20\text{ GHz}$ confirms that its total effective thickness $d_{\text{eff}}$ fits cleanly inside $h = 2.40\text{ mm}$. Multi-band design is, mathematically, <strong>budgeting a scarce causal integral exclusively onto the frequencies that matter</strong>.</p>
+
+<h2 id="four-legitimate-engineering-ways-to-approach-or-sidestep-the-bound">Four Legitimate Engineering Ways to Approach (or Sidestep) the Bound</h2>
+
+<p>As reviewed across modern broadband absorber and microwave stealth literature (<a href="https://doi.org/10.1002/adfm.202213818" target="_blank" rel="noopener noreferrer">Wang et al., 2023</a>; <a href="https://doi.org/10.1016/j.cja.2025.103711" target="_blank" rel="noopener noreferrer">Yang et al., 2025</a>), engineers have four physically valid levers when pushing thickness efficiency toward the Rozanov ceiling:</p>
+
+<div class="article-table-wrap"><table><thead><tr><th>Strategy</th><th>Physical Mechanism</th><th>Typical Rozanov Efficiency ($\eta = d_{\text{eff}}/d$)</th><th>Key Engineering Trade-Off</th></tr></thead><tbody><tr><td><strong>Single-layer resonant ECM (FR-4)</strong></td><td>High-$Q$ copper unit cells backed by PEC</td><td>$10\%\text{–}35\%$</td><td>Lowest cost &amp; easiest fabrication; best for single- or multi-band targets rather than multi-octave UWB</td></tr><tr><td><strong>Resistive-sheet / Circuit Analog (CA) &amp; Jaumann stacks</strong></td><td>Lossy ITO, carbon ink, or chip-resistor-loaded FSS over multi-layer spacers</td><td>$55\%\text{–}85\%$</td><td>Approaches Rozanov closely across $2\text{–}18\text{ GHz}$, but adds spacer thickness ($7\text{–}12\text{ mm}$) and assembly layers</td></tr><tr><td><strong>Magnetic / Ferrite-composite loading ($\mu_s &gt; 1$)</strong></td><td>Raises the right-hand side of Rozanov's bound linearly by $\mu_s$</td><td>Raises physical ceiling by $\mu_s\times$</td><td>Heavy, costly, and constrained at high GHz by Snoek's permeability–frequency roll-off</td></tr><tr><td><strong>Chessboard diffusion / Phase-cancellation surfaces</strong></td><td>Redirects energy away from specular direction instead of dissipating it as heat</td><td>Not bound by specular absorption Rozanov</td><td>Reduces monostatic RCS in thinner profiles, but scatters bistatic lobes into off-normal angles</td></tr></tbody></table></div>
+
+<p><em>Note:</em> Active <strong>non-Foster circuits</strong> and <strong>time-modulated absorbers</strong> can also sidestep Rozanov's passive time-invariant assumptions, though at the cost of DC power, stability margins, and circuit complexity.</p>
+
+<h2 id="a-four-step-audit-checklist-for-researchers-reviewers-and-ai-pipelines">A Four-Step Audit Checklist for Researchers, Reviewers, and AI Pipelines</h2>
+
+<p>Whenever you evaluate a new broadband absorber concept—or set loss targets for an AI inverse-design model—run four checks before opening CST or HFSS:</p>
+
+<ol><li><strong>Compute $d_{\min}$ first.</strong> Plug your desired $[f_{\text{low}}, f_{\text{high}}]$ and $|S_{11,\text{dB}}|$ into the calculator above. Aim for a realistic thickness budget of at least <strong>$1.25\times\text{ to }1.5\times d_{\min}$</strong> for non-magnetic circuit-analog absorbers so you leave room for oblique-incidence margin.</li><li><strong>Audit &quot;impossible&quot; claims for hidden transmission or scattering.</strong> If a published PEC-backed non-magnetic design appears to beat Rozanov, check whether the ground plane is slotted (allowing transmission $T &gt; 0$), whether power is actually being cross-polarized or diffracted into higher-order Floquet grating lobes rather than absorbed, or whether the effective band is discrete rather than continuous.</li><li><strong>Evaluate the numerical Rozanov integral, not just peak absorption.</strong> Two absorbers with identical $10\text{ GHz}$ peaks can differ by $3\times$ in Rozanov thickness utilization. Use the live audit strip in <a href="../../metalab/">MetaLab</a> to measure how efficiently your substrate thickness is being converted into absorption bandwidth.</li><li><strong>Never feed unphysical targets to an AI inverse-design network.</strong> Asking a neural network or topology optimizer to synthesize a $2\text{ mm}$ non-magnetic $2\text{–}18\text{ GHz}$ absorber forces the optimizer to chase an impossible objective—wasting thousands of full-wave calls and triggering mode collapse. Encoding Rozanov's bound as a pre-optimization feasibility gate saves days of compute.</li></ol>
+
+<h2 id="closing-thought">Closing Thought</h2>
+
+<p>Electromagnetic engineering gets dramatically faster—and far more honest—the moment you start from fundamental physical bounds instead of brute-force parameter sweeps. Together with oblique-incidence TE/TM stability and Floquet periodicity ceilings, the Rozanov limit defines the true feasible design space of every planar metasurface absorber. Respect it early, and your simulations, prototypes, and AI surrogates will spend their time discovering hardware that Maxwell actually allows.</p>
+
+<hr />
+
+<p><em>Have you ever audited a broadband absorber design against Rozanov's bound and discovered how close—or how far—it sat from causality? Join the discussion on <a href="https://www.linkedin.com/in/dr-aamir-rashid" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</em></p>
+        </div>
+
+        <div class="article-share-bar">
+          <div class="article-share-label">
+            <strong>Continue the discussion</strong>
+            Share this essay or join the conversation on LinkedIn.
+          </div>
+          <div class="article-share-actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faamirrashid431-hash.github.io%2Fblog%2Frozanov-limit-broadband-metasurface-absorbers%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn ↗</a>
+            <button type="button" class="btn btn-outline" id="copy-link-btn" data-url="https://aamirrashid431-hash.github.io/blog/rozanov-limit-broadband-metasurface-absorbers/">Copy Article Link</button>
+          </div>
+        </div>
+
+        <aside class="author-card" aria-label="About the Author">
+          <img class="author-avatar" src="../../assets/profile.jpg" alt="Dr. Aamir Rashid" width="76" height="76" />
+          <div class="author-info">
+            <h3>Dr. Aamir Rashid</h3>
+            <p>
+              Associate Professor (Tenured), Faculty of Electronics and Electrical Engineering, UET Taxila. PhD from INP Toulouse (LAAS-CNRS), France. Writing weekly on computational electromagnetics, metasurfaces, RF systems, and physics-informed AI in engineering.
+            </p>
+            <div class="author-links">
+              <a href="https://www.linkedin.com/in/dr-aamir-rashid" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://scholar.google.com/citations?user=MOoFZ90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+              <a href="../../index.html">Academic Homepage →</a>
+            </div>
+          </div>
+        </aside>
+
+        <nav class="article-nav" aria-label="Adjacent articles">
+          <a class="article-nav-card" href="../oblique-incidence-angular-stability-metasurfaces/">
+                   <span class="article-nav-dir">← Previous Article</span>
+                   <span class="article-nav-title">Why Oblique-Incidence Angular Stability Is the Hardest Part of Planar Metasurface Design</span>
+                 </a>
+          <a class="article-nav-card" href="../">
+                   <span class="article-nav-dir">All Writing →</span>
+                   <span class="article-nav-title">Back to Blog Index</span>
+                 </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Dr. Aamir Rashid · Faculty of Electronics and Electrical Engineering, UET Taxila</span>
+      <span>Taxila &amp; Sargodha, Pakistan · <a href="https://aamirrashid431-hash.github.io/blog/feed.xml">RSS Feed</a></span>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var nav = document.getElementById("mobile-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var copyBtn = document.getElementById("copy-link-btn");
+      var toast = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        setTimeout(function () { toast.classList.remove("visible"); }, 2400);
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var url = copyBtn.getAttribute("data-url") || window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              showToast("Article link copied to clipboard");
+            });
+          }
+        });
+      }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.querySelector('.article-prose'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>
+  <script type="module" src="../../metalab/embed.js"></script>
+</body>
+</html>

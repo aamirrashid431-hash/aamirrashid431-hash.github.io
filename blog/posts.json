@@ -1,5 +1,20 @@
 [
   {
+    "title": "The Rozanov Limit: How Thin Can a Broadband Metasurface Absorber Physically Be?",
+    "slug": "rozanov-limit-broadband-metasurface-absorbers",
+    "date": "2026-12-30",
+    "pillar": "Electromagnetics & RF",
+    "tags": [
+      "Metasurfaces",
+      "Rozanov Limit",
+      "Broadband Absorbers",
+      "Electromagnetics",
+      "RF Engineering"
+    ],
+    "summary": "Before launching a week-long CST sweep or training an AI inverse-design network for an 'ultra-thin broadband absorber,' audit your target against Rozanov's causal thickness–bandwidth bound.",
+    "readingTime": "7 min read"
+  },
+  {
     "title": "Why Oblique-Incidence Angular Stability Is the Hardest Part of Planar Metasurface Design",
     "slug": "oblique-incidence-angular-stability-metasurfaces",
     "date": "2026-12-23",

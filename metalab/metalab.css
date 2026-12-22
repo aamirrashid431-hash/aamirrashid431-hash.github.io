@@ -846,6 +846,171 @@
 }
 
 /* ==========================================================================
+   Rozanov Causal Thickness-Bound Audit Bar & Interactive Calculator
+   ========================================================================== */
+
+.rozanov-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--gold-muted);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.rozanov-strip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.rozanov-strip-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  color: var(--navy);
+}
+
+.rozanov-bar-wrap {
+  flex: 1 1 200px;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rozanov-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.rozanov-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--slate-blue) 0%, var(--gold-muted) 100%);
+  border-radius: 99px;
+  transition: width 160ms ease;
+}
+
+.rozanov-bar-fill.violation {
+  background: #B93030;
+}
+
+.rozanov-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+  min-width: 44px;
+  text-align: right;
+}
+
+/* Rozanov Blog Embed Calculator */
+.rozanov-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.15rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.9rem;
+}
+
+.rozanov-verdict-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #C1E0CD;
+  background: #EEF7F1;
+  margin-bottom: 0.9rem;
+}
+
+.rozanov-verdict-box.violation {
+  border-color: #EBC3C3;
+  background: #FDF1F1;
+}
+
+.rozanov-verdict-headline {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1B4D32;
+  margin: 0 0 0.2rem;
+}
+
+.rozanov-verdict-box.violation .rozanov-verdict-headline {
+  color: #9E2424;
+}
+
+.rozanov-verdict-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.rozanov-bars-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.rozanov-compare-row {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.rozanov-compare-track {
+  height: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.rozanov-compare-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 160ms ease;
+}
+
+.rozanov-compare-fill.bound {
+  background: var(--navy);
+}
+
+.rozanov-compare-fill.claim-ok {
+  background: #2E7D52;
+}
+
+.rozanov-compare-fill.claim-bad {
+  background: #C53030;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
