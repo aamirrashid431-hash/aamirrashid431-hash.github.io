@@ -1,0 +1,25 @@
+{
+  "hubTitle": "Courses & Open Courseware",
+  "hubSubtitle": "Structured short courses, graduate seminars, and modular engineering curricula developed at UET Taxila — pairing rigorous electromagnetic theory with interactive browser labs, Python/Colab notebooks, and downloadable lecture kits.",
+  "taxonomy": [
+    {
+      "prefix": "SC-XX",
+      "label": "Short Courses",
+      "description": "Intensive professional and research-oriented tracks (typically 12–18 core hours plus an optional M0 prerequisite primer and hands-on computational labs)."
+    },
+    {
+      "prefix": "GS-XX",
+      "label": "Graduate Seminars",
+      "description": "Focused MSc and PhD seminar modules aligned with ongoing research in computational electromagnetics, RF hardware, and physics-informed AI design."
+    },
+    {
+      "prefix": "UG-XX",
+      "label": "Undergraduate Modules",
+      "description": "Outcome-Based Education (OBE) lecture kits, problem sets, and simulation laboratories supporting BSc Electrical & Electronics Engineering courses."
+    }
+  ],
+  "numberingStandard": "Every course uses a consistent identifier (<Series>-<Number>), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/limits (Fxx foundations, Lxx physical bounds).",
+  "courses": [
+    "sc-01-metasurfaces-theory.json"
+  ]
+}

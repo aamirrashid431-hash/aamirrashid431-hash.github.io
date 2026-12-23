@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses &amp; Open Courseware — Dr. Aamir Rashid | UET Taxila</title>
+  <meta name="description" content="Structured short courses, graduate seminars, and modular engineering curricula developed at UET Taxila — pairing rigorous electromagnetic theory with interactive browser labs, Python/Colab notebooks, and downloadable lecture kits." />
+  <link rel="canonical" href="https://aamirrashid431-hash.github.io/courses/" />
+  <meta property="og:title" content="Courses &amp; Open Courseware — Dr. Aamir Rashid" />
+  <meta property="og:description" content="Structured short courses, graduate seminars, and modular engineering curricula developed at UET Taxila — pairing rigorous electromagnetic theory with interactive browser labs, Python/Colab notebooks, and downloadable lecture kits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aamirrashid431-hash.github.io/courses/" />
+  <meta property="og:image" content="https://aamirrashid431-hash.github.io/courses/assets/og-courses.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="courses.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Courses & Open Courseware",
+  "url": "https://aamirrashid431-hash.github.io/courses/",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Course",
+        "courseCode": "SC-01",
+        "name": "Theory & Design of Modern Electromagnetic Metasurfaces",
+        "description": "A self-contained, physics-first short course covering Generalized Sheet Transition Conditions (GSTCs), Floquet & Generalized Snell bounds, oblique-incidence absorbers and the Rozanov limit, 6G digital RIS and space-time coding, physics-gated AI inverse design, and free-space VNA validation.",
+        "url": "https://aamirrashid431-hash.github.io/courses/metasurfaces-theory/",
+        "provider": {
+          "@type": "Organization",
+          "name": "University of Engineering and Technology (UET) Taxila"
+        }
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#overview" class="brand" aria-label="Dr. Aamir Rashid Home">
+        <span class="brand-name">Dr. Aamir Rashid</span>
+        <span class="brand-sub">UET Taxila · Faculty of Electronics and Electrical Engineering</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html#overview">Overview</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#publications">Publications</a></li>
+          <li><a href="../index.html#teaching">Teaching</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../courses/" class="active">Courses</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../metalab/">MetaLab</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="../index.html#overview">Overview</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#teaching">Teaching</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../courses/">Courses</a>
+      <a href="../blog/">Blog</a>
+      <a href="../metalab/">MetaLab</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="courses-hero">
+      <div class="container">
+        <p class="hero-kicker">Open Engineering Courseware · Faculty of Electronics &amp; Electrical Engineering, UET Taxila</p>
+        <h1>Courses &amp; Open Courseware</h1>
+        <p class="courses-hero-lead">Structured short courses, graduate seminars, and modular engineering curricula developed at UET Taxila — pairing rigorous electromagnetic theory with interactive browser labs, Python/Colab notebooks, and downloadable lecture kits.</p>
+        <div class="courses-hero-meta">
+          <span class="course-series-pill">1 Active Course</span>
+          <span class="course-status-pill">Student Materials Openly Accessible</span>
+          <a class="read-more-link" href="../metalab/">Open MetaLab Workbench →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="courses-controls" role="region" aria-label="Filter courses">
+          <div class="courses-filters" role="group" aria-label="Course Series Filter">
+            <button type="button" class="courses-filter-btn active" data-filter="all">All Courses (1)</button>
+            <button type="button" class="courses-filter-btn" data-filter="SC">Short Courses (1)</button>
+            <button type="button" class="courses-filter-btn" data-filter="GS">Graduate Seminars (0)</button>
+            <button type="button" class="courses-filter-btn" data-filter="UG">Undergraduate Modules (0)</button>
+          </div>
+          <input type="search" id="course-search" class="courses-search" placeholder="Search code, topic, or module…" aria-label="Search courses" />
+        </div>
+
+        <div id="courses-grid" class="courses-grid">
+        <article class="course-catalog-card" data-series="SC" data-search="sc-01 theory &amp; design of modern electromagnetic metasurfaces track b · 15-hour intensive short course (modules m1–m5) + prerequisite em primer (module m0) a self-contained, physics-first short course covering generalized sheet transition conditions (gstcs), floquet &amp; generalized snell bounds, oblique-incidence absorbers and the rozanov limit, 6g digital ris and space-time coding, physics-gated ai inverse design, and free-space vna validation. short course metasurfaces electromagnetics gstcs rozanov limit 6g ris physics-informed ai">
+          <div class="course-card-badges">
+            <span class="course-code-badge">SC-01</span>
+            <span class="course-series-pill">Short Course</span>
+            <span class="course-status-pill">Available · Open Courseware</span>
+            <span class="course-card-year">2026</span>
+          </div>
+          <h2 class="course-catalog-title">
+            <a href="metasurfaces-theory/">Theory &amp; Design of Modern Electromagnetic Metasurfaces</a>
+          </h2>
+          <p class="course-catalog-subtitle">Track B · 15-Hour Intensive Short Course (Modules M1–M5) + Prerequisite EM Primer (Module M0)</p>
+          <p class="course-catalog-summary">A self-contained, physics-first short course covering Generalized Sheet Transition Conditions (GSTCs), Floquet &amp; Generalized Snell bounds, oblique-incidence absorbers and the Rozanov limit, 6G digital RIS and space-time coding, physics-gated AI inverse design, and free-space VNA validation.</p>
+          <div class="course-mini-stats" aria-label="Course contents summary">
+            <div class="course-mini-stat">
+              <span class="course-mini-stat-val">6</span>
+              <span class="course-mini-stat-lbl">Modules (M0–M5)</span>
+            </div>
+            <div class="course-mini-stat">
+              <span class="course-mini-stat-val">6</span>
+              <span class="course-mini-stat-lbl">Labs (0–5)</span>
+            </div>
+            <div class="course-mini-stat">
+              <span class="course-mini-stat-val">14</span>
+              <span class="course-mini-stat-lbl">Laws &amp; Limits</span>
+            </div>
+            <div class="course-mini-stat">
+              <span class="course-mini-stat-val">21</span>
+              <span class="course-mini-stat-lbl">Open Downloads</span>
+            </div>
+          </div>
+          <div class="course-catalog-footer">
+            <div class="tag-row"><span class="tag">Metasurfaces</span><span class="tag">Electromagnetics</span><span class="tag">GSTCs</span><span class="tag">Rozanov Limit</span></div>
+            <div class="course-cta-group">
+              <a class="btn btn-primary" href="metasurfaces-theory/">Open Course Page →</a>
+              <a class="btn btn-outline" href="../metalab/">Launch MetaLab →</a>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div id="courses-empty" class="courses-empty-state" hidden>
+          No courses match the current filter. Try selecting <strong>All Courses</strong> or clearing your search query.
+        </div>
+
+        <section class="taxonomy-strip" aria-labelledby="taxonomy-heading">
+          <div class="taxonomy-head">
+            <h2 id="taxonomy-heading">Catalog Structure &amp; Numbering Standard</h2>
+            <span>Extensible Multi-Course Architecture</span>
+          </div>
+          <div class="taxonomy-grid">
+          <div class="taxonomy-item">
+            <div class="taxonomy-prefix">SC-XX</div>
+            <div class="taxonomy-label">Short Courses</div>
+            <p class="taxonomy-desc">Intensive professional and research-oriented tracks (typically 12–18 core hours plus an optional M0 prerequisite primer and hands-on computational labs).</p>
+          </div>
+          <div class="taxonomy-item">
+            <div class="taxonomy-prefix">GS-XX</div>
+            <div class="taxonomy-label">Graduate Seminars</div>
+            <p class="taxonomy-desc">Focused MSc and PhD seminar modules aligned with ongoing research in computational electromagnetics, RF hardware, and physics-informed AI design.</p>
+          </div>
+          <div class="taxonomy-item">
+            <div class="taxonomy-prefix">UG-XX</div>
+            <div class="taxonomy-label">Undergraduate Modules</div>
+            <p class="taxonomy-desc">Outcome-Based Education (OBE) lecture kits, problem sets, and simulation laboratories supporting BSc Electrical &amp; Electronics Engineering courses.</p>
+          </div>
+          </div>
+          <p class="taxonomy-note">Every course uses a consistent identifier (&lt;Series&gt;-&lt;Number&gt;), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/limits (Fxx foundations, Lxx physical bounds).</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Dr. Aamir Rashid · Faculty of Electronics and Electrical Engineering, UET Taxila</span>
+      <span>Open Courseware &amp; Research Notes · <a href="https://aamirrashid431-hash.github.io/blog/feed.xml">RSS Feed</a></span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var nav = document.getElementById("mobile-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var btns = Array.prototype.slice.call(document.querySelectorAll(".courses-filter-btn"));
+      var search = document.getElementById("course-search");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".course-catalog-card"));
+      var empty = document.getElementById("courses-empty");
+      var activeFilter = "all";
+
+      function apply() {
+        var q = (search && search.value || "").trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var series = card.getAttribute("data-series");
+          var hay = card.getAttribute("data-search") || "";
+          var okSeries = activeFilter === "all" || series === activeFilter;
+          var okQuery = !q || hay.indexOf(q) !== -1;
+          var show = okSeries && okQuery;
+          card.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          btns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          apply();
+        });
+      });
+
+      if (search) search.addEventListener("input", apply);
+    })();
+  </script>
+</body>
+</html>

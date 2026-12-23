@@ -1,0 +1,470 @@
+{
+  "code": "SC-01",
+  "slug": "metasurfaces-theory",
+  "series": "Short Course",
+  "seriesCode": "SC",
+  "status": "Available",
+  "year": "2026",
+  "title": "Theory & Design of Modern Electromagnetic Metasurfaces",
+  "subtitle": "Track B · 15-Hour Intensive Short Course (Modules M1–M5) + Prerequisite EM Primer (Module M0)",
+  "summary": "A self-contained, physics-first short course covering Generalized Sheet Transition Conditions (GSTCs), Floquet & Generalized Snell bounds, oblique-incidence absorbers and the Rozanov limit, 6G digital RIS and space-time coding, physics-gated AI inverse design, and free-space VNA validation.",
+  "instructor": "Dr. Aamir Rashid, PhD (INP Toulouse / LAAS-CNRS)",
+  "affiliation": "Faculty of Electronics and Electrical Engineering, UET Taxila",
+  "duration": "15 Hours Core + 2–3h M0 Primer",
+  "level": "Senior Undergraduate, MSc/PhD & RF/Antenna Engineers",
+  "scheduleNote": "Self-paced open courseware · Modular 5 × 3 h intensive delivery (2 h theory + 1 h hands-on lab)",
+  "primaryWorkbench": {
+    "label": "Launch MetaLab Workbench",
+    "href": "../../metalab/"
+  },
+  "tags": [
+    "Metasurfaces",
+    "Electromagnetics",
+    "GSTCs",
+    "Rozanov Limit",
+    "6G RIS",
+    "Physics-Informed AI"
+  ],
+  "clos": [
+    {
+      "code": "CLO-0a",
+      "bloom": "Understand / Apply",
+      "module": "M0",
+      "statement": "Formulate time-harmonic fields, wave propagation, oblique Fresnel boundary conditions, and transmission-line impedance transformations under the IEEE e^(+jωt) convention."
+    },
+    {
+      "code": "CLO-0b",
+      "bloom": "Analyze",
+      "module": "M0",
+      "statement": "Analyze RLC/TCMT resonance, quality factor Q, critical vs. over-coupling, waveguide/cavity eigenmodes, array factors, and causal Drude–Lorentz dispersion as direct precursors to metasurface synthesis."
+    },
+    {
+      "code": "CLO-1",
+      "bloom": "Apply",
+      "module": "M1",
+      "statement": "Formulate planar metasurface wave interactions via surface equivalence, scalar Impedance Boundary Conditions (IBCs), and tensor Generalized Sheet Transition Conditions (GSTCs)."
+    },
+    {
+      "code": "CLO-2",
+      "bloom": "Analyze",
+      "module": "M2–M3",
+      "statement": "Analyze periodic Floquet diffraction channels, Wood–Rayleigh anomalies, phase-gradient synthesis, Jones polarization matrices, and oblique TE/TM cavity models."
+    },
+    {
+      "code": "CLO-3",
+      "bloom": "Evaluate",
+      "module": "M1–M5",
+      "statement": "Audit unit cells, beam steerers, absorbers, RIS arrays, and AI-synthesized designs against fundamental physical bounds (Chu–Harrington, Floquet, local power, Rozanov, Bode–Fano, Snoek, Lorentz, quantization, loss Q, EIT, and finite-array limits)."
+    },
+    {
+      "code": "CLO-4",
+      "bloom": "Create",
+      "module": "M4",
+      "statement": "Design 1-bit/2-bit RIS apertures, space-time-coding (STC) sequences, and Characteristic Mode Analysis (CMA)-guided low-profile antennas."
+    },
+    {
+      "code": "CLO-5",
+      "bloom": "Evaluate / Create",
+      "module": "M5",
+      "statement": "Select full-wave solvers, build physics-gated tandem AI inverse-design loops, perform Monte-Carlo PCB tolerance audits, and validate prototypes via free-space time-gated VNA measurements."
+    }
+  ],
+  "downloads": [
+    {
+      "title": "Master Compiled Course Book",
+      "badge": "43 pp · PDF",
+      "path": "materials/book/Track_B_Master_Course_Book.pdf",
+      "description": "Complete compiled reader covering Chapters 0–5, 13 custom 300-DPI electromagnetic figures, worked derivations, and unified references."
+    },
+    {
+      "title": "Student Lab Manual & Printable Worksheets",
+      "badge": "11 pp · PDF",
+      "path": "materials/manuals/Track_B_Student_Lab_Manual_and_Worksheets.pdf",
+      "description": "Step-by-step protocols for graded Labs 1–5 (20 pts each = 100 pts) with printable data tables and PEC/OBE grading rubric. Lab 0 is an ungraded diagnostic warm-up."
+    },
+    {
+      "title": "2-Page Quick-Reference Formula & Limits Cheat Sheet",
+      "badge": "2 pp · PDF",
+      "path": "materials/manuals/Track_B_2Page_Formula_and_Limits_Cheat_Sheet.pdf",
+      "description": "Front: governing equations for Modules M0–M5 and RF substrate benchmarks. Back: all 12 core metasurface limits (L01–L15) and 60-second sanity-check protocol."
+    }
+  ],
+  "modules": [
+    {
+      "code": "M0",
+      "num": 0,
+      "kind": "primer",
+      "kindLabel": "Prerequisite Primer",
+      "title": "Electromagnetics Foundations: Maxwell's Equations, Waves, Resonance & Cavity Modes",
+      "duration": "Pre-Course Primer · 2–3h Self-Paced",
+      "abstract": "Every metasurface equation—from Generalized Sheet Transition Conditions (GSTCs) and Floquet grating bounds to Rozanov's absorber thickness limit and 6G digital RIS link budgets—rests directly on classical electromagnetic wave theory and circuit resonance. This self-contained Module 0 reviews every essential prerequisite in an intuitive yet mathematically rigorous progression under the IEEE e^(+jωt) phasor convention.",
+      "sections": [
+        "0.1 Maxwell's Equations, Constitutive Relations & Time-Harmonic Phasors (P01)",
+        "0.2 Wave Equation, Wave Parameters, Skin Depth & Poynting Power Flow (P02)",
+        "0.3 Boundary Conditions, Oblique Fresnel Reflection/Refraction & Polarization States (P03)",
+        "0.4 Transmission-Line Analogy, Grounded Slabs, S-Parameters & The Smith Chart (P04)",
+        "0.5 Electromagnetic Resonance, RLC Models, Quality Factor Q & Critical Coupling (P05)",
+        "0.6 Cavity Modes, Waveguides, Fabry–Pérot Interferometers & Light-Cone Dispersion (P06)",
+        "0.7 Dipole Radiation, Array Factor, Material Dispersion & Kramers–Kronig Causality (P07)"
+      ],
+      "limits": [
+        { "id": "F01", "label": "Poynting Power Conservation & Passivity (S†S ≤ I)" },
+        { "id": "F02", "label": "Causality, Kramers–Kronig & Foster's Reactance Theorem" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_00_EM_Prerequisites_Maxwell_Waves_and_Resonance.pdf",
+        "slidesPptx": "materials/slides/Module_00_EM_Prerequisites_Maxwell_Waves_and_Resonance_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_00_EM_Prerequisites_Waves_Resonance_and_Cavities.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/metasurfaces-theory/materials/notebooks/Lab_00_EM_Prerequisites_Waves_Resonance_and_Cavities.ipynb"
+      },
+      "lab": {
+        "code": "Lab 0",
+        "badge": "Ungraded Diagnostic · 30 min",
+        "graded": false,
+        "title": "Grounded-Slab Pole, Oblique Split & Resonance Coupling",
+        "metalabLinks": [
+          {
+            "label": "MetaLab · Salisbury FR-4 (θ = 0°)",
+            "href": "../../metalab/?preset=salisbury-fr4&theta=0"
+          }
+        ],
+        "steps": [
+          "Open MetaLab in 'Salisbury · FR-4' mode at θ = 0° and sweep thickness h from 1.0 mm to 6.0 mm. Confirm peak absorption hits 10 GHz at the exact quarter-wave Fabry–Pérot / AMC pole h = λ_d / 4 = 3.57 mm, and observe z_in passing through the center of the Smith Chart.",
+          "Increase incidence angle θ from 0° → 45° → 60° while toggling TE and TM traces. Verify the growing TE/TM impedance split (2:1 at 45°, 4:1 at 60°) and note how the high-ε_r FR-4 substrate moderates frequency shift via Snell's law.",
+          "Run companion notebook Lab_00_EM_Prerequisites_Waves_Resonance_and_Cavities.ipynb to reproduce copper skin depth δ_s(f), Air → FR-4 Brewster's angle (64.51°), all three TCMT coupling regimes (under/critical/over-coupled), and the WR-90 TE₁₀ dispersion curve."
+        ]
+      }
+    },
+    {
+      "code": "M1",
+      "num": 1,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Surface Electromagnetics, Boundary Formalisms & Resonant Physics",
+      "duration": "Hours 1–3 · 2h Theory + 1h Lab",
+      "abstract": "Modern metasurfaces replace bulky three-dimensional metamaterials with electrically thin (h ≪ λ₀) planar arrays of sub-wavelength scatterers capable of engineering arbitrary discontinuities in amplitude, phase, and polarization. This opening core module establishes Love's Surface Equivalence Principle, scalar IBCs, tensor GSTCs, Artificial Magnetic Conductors (AMCs), Kerker/Huygens' dipoles, and resonator miniaturization limits.",
+      "sections": [
+        "1.1 From Volumetric Metamaterials to Zero-Thickness Surface Equivalence (C01)",
+        "1.2 Sheet Impedance Boundary Conditions & Homogenization Validity (C02, C07)",
+        "1.3 Generalized Sheet Transition Conditions (GSTCs) & Surface Susceptibilities (C04, C05)",
+        "1.4 Artificial Magnetic Conductors (AMC) & High-Impedance Surfaces (C10)",
+        "1.5 Dipole Resonances, 1st Kerker Condition & Huygens' Meta-Atoms (C12, C14)"
+      ],
+      "limits": [
+        { "id": "L03", "label": "Chu–Harrington–Gustafsson Small Resonator Q Limit" },
+        { "id": "L13", "label": "Total Q & Ohmic/Dielectric Loss Ceiling" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_01_EM_Foundations_GSTCs_and_Resonators.pdf",
+        "slidesPptx": "materials/slides/Module_01_EM_Foundations_GSTCs_and_Resonators_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_01_GSTCs_Kerker_AMC_and_Smith_Chart.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/metasurfaces-theory/materials/notebooks/Lab_01_GSTCs_Kerker_AMC_and_Smith_Chart.ipynb"
+      },
+      "lab": {
+        "code": "Lab 1",
+        "badge": "Graded Lab · 60 min · 20 pts",
+        "graded": true,
+        "title": "Grounded Slabs, AMC Phase & Smith Chart Matching",
+        "metalabLinks": [
+          {
+            "label": "MetaLab · X-Band ECM (θ = 0°)",
+            "href": "../../metalab/?preset=xband-fr4&theta=0"
+          },
+          {
+            "label": "MetaLab · Kerker / Huygens Explorer",
+            "href": "../../metalab/?tab=wavefront"
+          }
+        ],
+        "steps": [
+          "Open MetaLab in 'X-Band ECM' mode (θ = 0°, 1.6 mm FR-4). Hover across 6–14 GHz on the spectrum plot and trace how the normalized impedance z_in = r + jx loops into the shaded 90% absorption (|Γ| ≤ 0.316) circle on the Smith Chart.",
+          "Switch to 'Salisbury · FR-4' and vary substrate thickness h from 1.0 mm to 6.0 mm. Locate the exact quarter-wave AMC thickness where the bare slab presents an open circuit at 10 GHz (h = λ₀ / (4√4.4) = 3.57 mm).",
+          "Return to 'X-Band ECM' and compare tan δ = 0.0009 (Rogers 5880) vs. tan δ = 0.020 (FR-4) while keeping R, L, C fixed. Record the change in peak absorption and −10 dB fractional bandwidth, connecting your observation to Limit L13."
+        ]
+      }
+    },
+    {
+      "code": "M2",
+      "num": 2,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Periodic Arrays, Wavefront Shaping & Power-Conserving Synthesis",
+      "duration": "Hours 4–6 · 2h Theory + 1h Lab",
+      "abstract": "Periodic metasurfaces and spatially graded phase apertures form the backbone of flat lenses, beam steerers, reflectarrays, and transmitarrays. This module develops Floquet–Bloch modal expansion, Wood–Rayleigh anomalies, resonant vs. Pancharatnam–Berry geometric phase, Local Periodic Approximation (LPA) breakdown, and the power-conserving remedies—omega-bianisotropy and metagratings.",
+      "sections": [
+        "2.1 Floquet–Bloch Modal Expansion & Wood–Rayleigh Anomalies (C17, C18)",
+        "2.2 Generalized Snell's Law & Phase-Control Mechanisms (C23, C24, C25)",
+        "2.3 Breakdown of the Local Periodic Approximation (LPA) (C28)",
+        "2.4 Why Naive Generalized Snell Fails at Steep Angles: Omega-Bianisotropy & Metagratings (C29, C31)"
+      ],
+      "limits": [
+        { "id": "L04", "label": "Floquet Grating-Lobe & Spatial Nyquist Limit" },
+        { "id": "L05", "label": "Local Power-Conservation Bound for Steep Deflection" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_02_Floquet_Wavefront_Shaping_and_Power_Bounds.pdf",
+        "slidesPptx": "materials/slides/Module_02_Floquet_Wavefront_Shaping_and_Power_Bounds_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_02_Floquet_Grating_Lobes_and_Generalized_Snell.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/metasurfaces-theory/materials/notebooks/Lab_02_Floquet_Grating_Lobes_and_Generalized_Snell.ipynb"
+      },
+      "lab": {
+        "code": "Lab 2",
+        "badge": "Graded Lab · 60 min · 20 pts",
+        "graded": true,
+        "title": "Diagnosing Floquet Glitches & Periodicity Budgets",
+        "metalabLinks": [
+          {
+            "label": "MetaLab · Oversized Cell (p = 15 mm)",
+            "href": "../../metalab/?preset=oversized-cell&theta=0"
+          },
+          {
+            "label": "MetaLab · Generalized Snell Explorer",
+            "href": "../../metalab/?tab=wavefront"
+          }
+        ],
+        "steps": [
+          "Open MetaLab with the 'Oversized Cell · Failure' preset (p = 15.0 mm) at θ = 0°. Confirm both 10 GHz and 15 GHz peaks sit cleanly below f_grating(0°) = 20.0 GHz.",
+          "Sweep θ smoothly from 0° → 30° → 45° → 60°. Watch the red hatched Floquet Grating-Lobe Danger Zone march leftward across the 15 GHz band (f_grating = 11.7 GHz at 45°, 10.7 GHz at 60°; status flips to 'IN-BAND GLITCH').",
+          "Use the Lattice Period slider p to determine the largest period that keeps the entire 6–20 GHz window grating-lobe-free at θ = 60° (verify analytically: p < 15 mm / 1.866 = 8.04 mm), then check the p = λ/4 marker."
+        ]
+      }
+    },
+    {
+      "code": "M3",
+      "num": 3,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Polarization Algebra, Absorbers, Oblique Stability & Causal Limits",
+      "duration": "Hours 7–9 · 2h Theory + 1h Lab",
+      "abstract": "Electromagnetic absorbers, polarization converters, and RCS-reduction stealth surfaces are the most widely deployed RF metasurface applications—and where physical bounds are most often misunderstood. This module unifies Jones calculus and C₄ symmetry selection rules with multi-branch RLC ECM synthesis, oblique TE/TM modeling, chessboard 180° RCS diffusion, and the Rozanov, Bode–Fano, 50% sheet, and Snoek ceilings.",
+      "sections": [
+        "3.1 Jones Matrix Calculus, PCR & Point-Group Symmetry Algebra (C34, C36, C37)",
+        "3.2 From 50% Free-Standing Sheets to Multi-Resonant PEC Absorbers (C19, C43, C44, C46)",
+        "3.3 Oblique-Incidence TE/TM Splitting & Snell Refraction Stabilization (C48)",
+        "3.4 The Rozanov Limit & Chessboard 180° RCS Diffusion (C50, L01, L11)"
+      ],
+      "limits": [
+        { "id": "L01", "label": "Rozanov Causal Thickness–Bandwidth Limit" },
+        { "id": "L02", "label": "Bode–Fano Matching Limit" },
+        { "id": "L06", "label": "Free-Standing 50% Electric Sheet Limit" },
+        { "id": "L11", "label": "Snoek Ferromagnetic Roll-Off Limit" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_03_Polarization_Absorbers_Oblique_and_Rozanov.pdf",
+        "slidesPptx": "materials/slides/Module_03_Polarization_Absorbers_Oblique_and_Rozanov_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_03_Oblique_Stability_MultiBranch_ECM_and_Rozanov.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/metasurfaces-theory/materials/notebooks/Lab_03_Oblique_Stability_MultiBranch_ECM_and_Rozanov.ipynb"
+      },
+      "lab": {
+        "code": "Lab 3",
+        "badge": "Graded Lab · 60 min · 20 pts",
+        "graded": true,
+        "title": "Oblique Stability & Rozanov Causality Audit",
+        "metalabLinks": [
+          {
+            "label": "MetaLab · Salisbury Foam (θ = 45°)",
+            "href": "../../metalab/?preset=salisbury-foam&theta=45"
+          },
+          {
+            "label": "Week 3 Rozanov Calculator",
+            "href": "../../blog/rozanov-limit-broadband-metasurface-absorbers/"
+          }
+        ],
+        "steps": [
+          "Open MetaLab and compare 'Salisbury · Foam' vs. 'Salisbury · FR-4' on the 2D Angular Stability Map (Min(TE,TM) mode). Click directly on the heatmap at θ = 0°, 45°, and 60° to record the TE peak drift % and phase retention ρ_φ.",
+          "Load 'Six-Band C₄ (2026)' in MetaLab and read the live Rozanov Causal Bound Audit bar (confirming d_eff = 1.80 mm vs. h = 2.40 mm, i.e., 75.2% ≤ 100%).",
+          "Open the Week 3 Rozanov Limit Calculator, test the 'Impossible Claim (2–18 GHz, 3 mm FR-4)' preset, then adjust μ_s to find the minimum magnetic permeability needed to make a 3 mm UWB absorber causally possible (verify μ_s ≥ 2.6)."
+        ]
+      }
+    },
+    {
+      "code": "M4",
+      "num": 4,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Reconfigurable Surfaces, 6G RIS, Space-Time & Metasurface Antennas",
+      "duration": "Hours 10–12 · 2h Theory + 1h Lab",
+      "abstract": "This module shifts from static sheets to software-defined electromagnetic hardware: Reconfigurable Intelligent Surfaces (RIS) for 6G smart radio environments, space-time-coding (STC) arrays that break reciprocity without magnets, and low-profile metasurface antennas engineered via Characteristic Mode Analysis (CMA)—linking PIN/varactor parasitics, phase quantization, and cascaded link budgets.",
+      "sections": [
+        "4.1 Characteristic Mode Analysis (CMA) & MIMO Decoupling Metasurfaces (C21, C59)",
+        "4.2 Digital Coding Metasurfaces & Phase-Quantization Theory (C61, C62)",
+        "4.3 Active RF Tuning Hardware & Cascaded RIS Link Budgets (C63, C66)",
+        "4.4 Lorentz Reciprocity & Space-Time-Coding (STC) Nonreciprocity (C41, C68)"
+      ],
+      "limits": [
+        { "id": "L09", "label": "Lorentz Reciprocity & Unitarity Constraints" },
+        { "id": "L10", "label": "Digital Phase-Quantization Efficiency & Mirror-Lobe Bound" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_04_RIS_Coding_SpaceTime_and_CMA_Antennas.pdf",
+        "slidesPptx": "materials/slides/Module_04_RIS_Coding_SpaceTime_and_CMA_Antennas_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_04_Digital_RIS_Array_Factor_Focal_Horn_and_6G_Link.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/metasurfaces-theory/materials/notebooks/Lab_04_Digital_RIS_Array_Factor_Focal_Horn_and_6G_Link.ipynb"
+      },
+      "lab": {
+        "code": "Lab 4",
+        "badge": "Graded Lab · 60 min · 20 pts",
+        "graded": true,
+        "title": "1-Bit vs. 2-Bit RIS Array Factor & 6G Link Budget",
+        "metalabLinks": [
+          {
+            "label": "MetaLab · Lab 4 RIS Studio",
+            "href": "../../metalab/?tab=lab4"
+          }
+        ],
+        "steps": [
+          "Open MetaLab's Lab 4 tab with '28 GHz 16×16 · Plane Wave' (θ₀ = +35°). Verify the exact peak gain drops of −3.92 dB (1-bit) and −0.91 dB (2-bit), inspect the periodic 0°/180° stripe coding map, and note the 0 dB symmetric mirror lobe at −35°.",
+          "Switch Feed Illumination to 'Focal Horn Feed' (F / D = 0.80) or load the 'Focal Horn' preset. Watch the 2D coding map curve into Fresnel zones and confirm the −35° mirror lobe drops by >18 dB.",
+          "Drag the RIS position d₁ directly on the 6G Cascaded Link Budget plot along a 100 m corridor and compare the live Rayleigh near-field boundary d_Rayleigh = 2D²/λ₀ across 16×16, 32×32, and 64×64 apertures."
+        ]
+      }
+    },
+    {
+      "code": "M5",
+      "num": 5,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Full-Wave Workflows, Physics-Informed AI Inverse Design & VNA Validation",
+      "duration": "Hours 13–15 · 2h Theory + 1h Lab",
+      "abstract": "Turning theory into verified hardware requires disciplined full-wave simulation (solver selection, Floquet port de-embedding, parameter retrieval), physics-informed inverse design (adjoint gradients, tandem networks, avoiding one-to-many collapse), and rigorous fabrication-to-measurement validation (Monte-Carlo PCB tolerances, cos θ foreshortening, and free-space VNA time-domain gating).",
+      "sections": [
+        "5.1 Full-Wave Solver Selection, Floquet Ports & Parameter Retrieval (C73, C74, C75)",
+        "5.2 Adjoint Topology Optimization vs. Physics-Informed AI Inverse Design (C77, C78, C80)",
+        "5.3 Designing for Manufacturing Tolerance & Experimental VNA Validation (C82, C83, C84)"
+      ],
+      "limits": [
+        { "id": "L14", "label": "EIT Spatial DoF & Rayleigh Distance Bound" },
+        { "id": "L15", "label": "Finite-Aperture Foreshortening & Robustness Pareto Front" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_05_Solvers_AI_Inverse_Design_and_VNA_Validation.pdf",
+        "slidesPptx": "materials/slides/Module_05_Solvers_AI_Inverse_Design_and_VNA_Validation_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_05_Physics_Gated_Tandem_Inverse_Design_and_MC_VNA.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/metasurfaces-theory/materials/notebooks/Lab_05_Physics_Gated_Tandem_Inverse_Design_and_MC_VNA.ipynb"
+      },
+      "lab": {
+        "code": "Lab 5",
+        "badge": "Graded Lab · 60 min · 20 pts",
+        "graded": true,
+        "title": "Physics-Gated Inverse Design & Monte-Carlo PCB/VNA Audit",
+        "metalabLinks": [
+          {
+            "label": "MetaLab · Lab 5 Inverse Studio",
+            "href": "../../metalab/?tab=lab5"
+          }
+        ],
+        "steps": [
+          "Open MetaLab's Lab 5 tab ('Valid X-Band 1.6 mm FR-4'). Inspect the 2D (L, C) non-uniqueness contour map and compare the Physics-Gated Tandem optimum (< 1% MAE) against the dashed crimson Naive Direct Inverse averaging trap.",
+          "Test the Pre-Inference Physics Gate by clicking 'Impossible UWB (L01 Reject)' (2–18 GHz, 3.0 mm FR-4) and 'Oversized Pitch (L04 Reject)' (p = 15 mm at 45°), verifying both unphysical specs are blocked before synthesis.",
+          "Return to the feasible FR-4 and Rogers 5880 presets, sweep PCB tolerances (±Δε_r, ±Δh, ±ΔRLC) with 'Re-Run 200 MC Trials' to record 90%-absorption manufacturing yield, check VNA foreshortening L_min(θ), and click 'Copy VNA Plan'."
+        ]
+      }
+    }
+  ],
+  "limitsNote": "Foundation tags F01–F02 belong to Module M0. The 12 core metasurface limits (L01–L06, L09–L11, L13–L15) retain their canonical IDs from the master Track B Limits Registry so every citation matches across the Master Book, Slides, 2-Page Formula Sheet, Colab Notebooks, and MetaLab.",
+  "limitsRegistry": [
+    {
+      "id": "F01",
+      "name": "Poynting Passivity & Power Conservation",
+      "module": "M0",
+      "formula": "S† S ≤ I  (passive multi-port network; A + R + T = 1)",
+      "benchmark": "Energy cannot be created without active gain; baseline check for every full-wave export."
+    },
+    {
+      "id": "F02",
+      "name": "Causality, Kramers–Kronig & Foster's Theorem",
+      "module": "M0",
+      "formula": "dX/dω > 0  (lossless reactance);  χ'(ω) ↔ χ''(ω) via Hilbert transform",
+      "benchmark": "Passive lossless surfaces cannot achieve negative group delay or dispersion-free broad phase."
+    },
+    {
+      "id": "L01",
+      "name": "Rozanov Causal Bound",
+      "module": "M3",
+      "formula": "∫₀^∞ ln(1/|Γ(λ)|) dλ ≤ 2π² Σ μ_s,i d_i  ⇒  d_min ≈ |S_11,dB| Δλ / (171.45 μ_s)",
+      "benchmark": "2–18 GHz (−10 dB, μ_s = 1) needs h ≥ 7.77 mm; higher ε_r does NOT lower d_min."
+    },
+    {
+      "id": "L02",
+      "name": "Bode–Fano Matching Limit",
+      "module": "M3",
+      "formula": "∫₀^∞ ln(1/|Γ(ω)|) dω ≤ π / (R C)",
+      "benchmark": "Deeper reflection suppression (−20 vs. −10 dB) always trades off fractional bandwidth."
+    },
+    {
+      "id": "L03",
+      "name": "Chu–Harrington Q Limit",
+      "module": "M1",
+      "formula": "Q_min = 1/(ka)³ + 1/(ka)  [single];  0.5× [dual TE+TM]",
+      "benchmark": "At ka = 0.25, Q_min ≥ 68 (single mode); forces ultra-narrow BW or elevated loss."
+    },
+    {
+      "id": "L04",
+      "name": "Floquet Grating Purity",
+      "module": "M2",
+      "formula": "p < λ_min / (1 + sin θ_max)  [hemisphere: p < λ_min / 2]",
+      "benchmark": "At 20 GHz & 60°, require p < 8.04 mm to prevent parasitic diffraction glitches."
+    },
+    {
+      "id": "L05",
+      "name": "Local Power Efficiency",
+      "module": "M2",
+      "formula": "η_max(θ_i → θ_r) = 4 cos θ_i cos θ_r / (cos θ_i + cos θ_r)²",
+      "benchmark": "0° → 75° caps local passive gradient surfaces at 65.4%; use metagratings or bianisotropy."
+    },
+    {
+      "id": "L06",
+      "name": "50% Free-Standing Sheet",
+      "module": "M3",
+      "formula": "A_max = 4(R_s/η₀) / (1 + 2 R_s/η₀)² ≤ 0.50",
+      "benchmark": "Unbacked ultrathin electric sheet absorbs at most 50% (peaking at R_s = 188.4 Ω/□)."
+    },
+    {
+      "id": "L09",
+      "name": "Lorentz Reciprocity",
+      "module": "M4",
+      "formula": "S = S^T  (LTI symmetric ε, μ);  S† S ≤ I  (passive)",
+      "benchmark": "No passive LTI non-magnetic isolator; break via space-time modulation or ferrite/active bias."
+    },
+    {
+      "id": "L10",
+      "name": "Digital Quantization Loss",
+      "module": "M4",
+      "formula": "η_q(b) = sinc²(1/2^b)  ⇒  1b: −3.92 dB, 2b: −0.91 dB, 3b: −0.22 dB",
+      "benchmark": "1-bit plane-wave RIS spawns an equal −θ₀ mirror lobe; mitigate via 2-bit or F/D = 0.8 horn."
+    },
+    {
+      "id": "L11",
+      "name": "Snoek's Ferrite Limit",
+      "module": "M3",
+      "formula": "(μ_s − 1) · f_r = (2/3) γ M_s",
+      "benchmark": "Isotropic ferrite μ_s rolls off above a few GHz; X/Ku/mmWave relies mainly on μ_s = 1."
+    },
+    {
+      "id": "L13",
+      "name": "Dielectric / Ohmic Q Ceiling",
+      "module": "M1",
+      "formula": "1/Q_tot = 1/Q_rad + 1/Q_abs,  Q_abs ≈ 1/tan δ,  η_rad = Q_tot/Q_rad",
+      "benchmark": "FR-4 (Q_abs ≈ 50) severely degrades high-Q antennas/lenses when Q_rad > 20."
+    },
+    {
+      "id": "L14",
+      "name": "EIT DoF & Rayleigh Bound",
+      "module": "M5",
+      "formula": "d_Rayleigh = 2 D² / λ₀,   N_DoF ≈ A_tx A_rx / (λ₀ R)²",
+      "benchmark": "28 GHz 64×64 RIS (D = 34.3 cm) reaches d_Rayleigh = 21.9 m (radiative near-field)."
+    },
+    {
+      "id": "L15",
+      "name": "Finite-Array Foreshortening",
+      "module": "M5",
+      "formula": "L_panel ≥ 8 λ_max / cos θ_max;  min_g max_{δ ∈ Δ_fab} Loss(g + δ)",
+      "benchmark": "10 GHz at 45° needs ≥ 34 cm PCB; target the robustness Pareto knee over fragile cliffs."
+    }
+  ],
+  "facultyPolicy": {
+    "heading": "Public Open Courseware & Faculty Examination Policy",
+    "body": "All student-facing learning resources for SC-01—including the Master Compiled Course Book, Module 0–5 Lecture Notes (PDF), Slide Decks (PPTX), Student Lab Manual & Printable Worksheets, 2-Page Quick-Reference Formula Sheet, interactive MetaLab studios, and runnable Google Colab notebooks—are openly shared here for students, researchers, and self-learners.",
+    "restrictedNote": "To preserve academic integrity for university instruction, worked answer keys, grading solutions, and formal assessment banks are intentionally withheld from public release. Verified academic faculty wishing to adopt SC-01 for a formal course may inquire via institutional email.",
+    "contactEmail": "aamir.rashid@uettaxila.edu.pk"
+  }
+}

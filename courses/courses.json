@@ -1,0 +1,49 @@
+{
+  "hubTitle": "Courses & Open Courseware",
+  "taxonomy": [
+    {
+      "prefix": "SC-XX",
+      "label": "Short Courses",
+      "description": "Intensive professional and research-oriented tracks (typically 12–18 core hours plus an optional M0 prerequisite primer and hands-on computational labs)."
+    },
+    {
+      "prefix": "GS-XX",
+      "label": "Graduate Seminars",
+      "description": "Focused MSc and PhD seminar modules aligned with ongoing research in computational electromagnetics, RF hardware, and physics-informed AI design."
+    },
+    {
+      "prefix": "UG-XX",
+      "label": "Undergraduate Modules",
+      "description": "Outcome-Based Education (OBE) lecture kits, problem sets, and simulation laboratories supporting BSc Electrical & Electronics Engineering courses."
+    }
+  ],
+  "numberingStandard": "Every course uses a consistent identifier (<Series>-<Number>), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/limits (Fxx foundations, Lxx physical bounds).",
+  "courses": [
+    {
+      "code": "SC-01",
+      "slug": "metasurfaces-theory",
+      "series": "Short Course",
+      "seriesCode": "SC",
+      "status": "Available",
+      "year": "2026",
+      "title": "Theory & Design of Modern Electromagnetic Metasurfaces",
+      "subtitle": "Track B · 15-Hour Intensive Short Course (Modules M1–M5) + Prerequisite EM Primer (Module M0)",
+      "summary": "A self-contained, physics-first short course covering Generalized Sheet Transition Conditions (GSTCs), Floquet & Generalized Snell bounds, oblique-incidence absorbers and the Rozanov limit, 6G digital RIS and space-time coding, physics-gated AI inverse design, and free-space VNA validation.",
+      "url": "https://aamirrashid431-hash.github.io/courses/metasurfaces-theory/",
+      "tags": [
+        "Metasurfaces",
+        "Electromagnetics",
+        "GSTCs",
+        "Rozanov Limit",
+        "6G RIS",
+        "Physics-Informed AI"
+      ],
+      "stats": {
+        "moduleCount": 6,
+        "labCount": 6,
+        "limitCount": 14,
+        "fileCount": 21
+      }
+    }
+  ]
+}
