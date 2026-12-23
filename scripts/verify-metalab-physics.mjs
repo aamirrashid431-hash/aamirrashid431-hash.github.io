@@ -32,6 +32,11 @@ import {
   runMonteCarloAudit,
   computeVnaValidationPlan,
 } from "../metalab/inverse-mc-physics.js";
+import {
+  evaluateHuygensSpectrum,
+  evaluateChuAndLossBounds,
+  evaluateGeneralizedSnell,
+} from "../metalab/wavefront-physics.js";
 
 const emitJson = process.argv.includes("--json");
 
@@ -265,8 +270,29 @@ for (const preset of PRESETS) {
   assert.equal(vna.panelPass, false); // 30 cm < 33.94 cm
 }
 
+// 11. Mod 1-2 Kerker Huygens, Chu-Harrington Q (L03), Loss Ceiling (L13) & Generalized Snell (L05)
+{
+  // Lossless balanced 1st Kerker: R === 0 and |T| === 1 everywhere, phase span > 300 deg
+  const huyg = evaluateHuygensSpectrum({ feGHz: 10, fmGHz: 10, gammaEGHz: 0.75, gammaMGHz: 0.75, lossRatio: 0 });
+  assert.ok(huyg.metrics.maxReflInBand < 1e-12, `Expected exact zero reflection at 1st Kerker, got ${huyg.metrics.maxReflInBand}`);
+  assert.ok(Math.abs(huyg.metrics.minTransInBand - 1.0) < 1e-12);
+  assert.ok(huyg.metrics.phaseSpanDeg > 310);
+
+  // Chu Q (L03) at ka = 0.5: Q_min = 1/0.125 + 1/0.5 = 10.0
+  const chu = evaluateChuAndLossBounds(0.5, 0.02);
+  assert.ok(Math.abs(chu.qMinSingle - 10.0) < 1e-12);
+  assert.ok(Math.abs(chu.qMinDual - 5.0) < 1e-12);
+  assert.ok(Math.abs(chu.qAbs - 50.0) < 1e-12);
+
+  // Generalized Snell Local-Power Bound (L05) at 0 -> 75 deg: 4*cos(75)/(1+cos(75))^2 = 65.41%
+  const snell = evaluateGeneralizedSnell({ fGHz: 10, thetaIDeg: 0, thetaRDeg: 75 });
+  const c75 = Math.cos((75 * Math.PI) / 180);
+  const expEta = ((4 * c75) / ((1 + c75) * (1 + c75))) * 100;
+  assert.ok(Math.abs(snell.etaMaxPct - expEta) < 1e-9);
+}
+
 if (emitJson) {
   console.log(JSON.stringify(samples));
 } else {
-  console.log(`PASS: All MetaLab v2.0 physics invariants (Labs 1-3 ECM/Rozanov, Lab 4 RIS/6G, Lab 5 Inverse/MC/VNA) verified (${samples.length} ECM sample points).`);
+  console.log(`PASS: All MetaLab v2.1 physics invariants (Labs 1-3 ECM/Rozanov, Mod 1-2 Kerker/Snell, Lab 4 RIS/6G, Lab 5 Inverse/MC/VNA) verified (${samples.length} ECM sample points).`);
 }

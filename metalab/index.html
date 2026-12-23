@@ -83,18 +83,22 @@
     <section class="metalab-workspace">
       <div class="container">
 
-        <!-- Studio Mode Switcher (Labs 1-3 | Lab 4 | Lab 5) -->
+        <!-- Studio Mode Switcher (Labs 1-3 | Mod 1-2 Wavefront | Lab 4 | Lab 5) -->
         <nav class="studio-tabs" role="tablist" aria-label="MetaLab Studio Modules">
           <button type="button" class="studio-tab active" role="tab" aria-selected="true" aria-controls="panel-ecm" data-studio-tab="ecm">
             <span class="studio-tab-kicker">Labs 1–3</span>
             <span class="studio-tab-title">Oblique ECM, Floquet &amp; Rozanov</span>
           </button>
+          <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-wavefront" data-studio-tab="wavefront">
+            <span class="studio-tab-kicker">Mod 1–2 · Explorer</span>
+            <span class="studio-tab-title">Kerker Huygens &amp; Snell (L03, L05)</span>
+          </button>
           <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-lab4" data-studio-tab="lab4">
-            <span class="studio-tab-kicker">Lab 4 · New</span>
+            <span class="studio-tab-kicker">Lab 4</span>
             <span class="studio-tab-title">RIS Array Factor &amp; 6G Link Budget</span>
           </button>
           <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-lab5" data-studio-tab="lab5">
-            <span class="studio-tab-kicker">Lab 5 · New</span>
+            <span class="studio-tab-kicker">Lab 5</span>
             <span class="studio-tab-title">Physics-Gated Inverse &amp; Monte-Carlo VNA</span>
           </button>
         </nav>
@@ -328,6 +332,172 @@
           </div>
         </div>
         </div><!-- /#panel-ecm -->
+
+        <!-- ==================== STUDIO PANEL 1B: MOD 1–2 (KERKER, HUYGENS & SNELL) ==================== -->
+        <div id="panel-wavefront" class="studio-panel" role="tabpanel" hidden>
+          <div class="preset-bar">
+            <div class="preset-bar-label">
+              <span>Modules 1–2 Explorer (1st Kerker Condition, Chu–Harrington Q &amp; Generalized Snell Power Ceiling)</span>
+              <span>Limits L03, L05 &amp; L13</span>
+            </div>
+            <div id="wf-preset-pills" class="preset-pills" role="group" aria-label="Wavefront Explorer Presets"></div>
+          </div>
+
+          <div class="preset-info-card">
+            <div class="preset-info-main">
+              <div class="preset-info-header">
+                <span id="wf-preset-badge" class="ml-badge safe">Module 1 · 1st Kerker</span>
+                <h2 id="wf-preset-title" class="preset-info-title">Balanced Huygens' Meta-Atom</h2>
+              </div>
+              <p id="wf-preset-desc" class="preset-info-desc"></p>
+            </div>
+            <div class="preset-info-actions">
+              <button type="button" id="wf-share-btn" class="ml-btn-sm">Copy Explorer Link</button>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <aside class="control-panel" aria-label="Kerker and Generalized Snell Controls">
+              <div class="control-section">
+                <h3 class="control-section-title"><span>1. Coupled Electric &amp; Magnetic Dipoles</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-fe-slider">Electric Dipole f<sub>e</sub></label>
+                    <span id="wf-fe-val" class="slider-val">10.00 GHz</span>
+                  </div>
+                  <input id="wf-fe-slider" class="ml-range" type="range" min="8.0" max="12.0" step="0.05" value="10.0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-fm-slider">Magnetic Dipole f<sub>m</sub></label>
+                    <span id="wf-fm-val" class="slider-val">10.00 GHz</span>
+                  </div>
+                  <input id="wf-fm-slider" class="ml-range" type="range" min="8.0" max="12.0" step="0.05" value="10.0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-ge-slider">Radiation Damping γ</label>
+                    <span id="wf-ge-val" class="slider-val">0.75 GHz</span>
+                  </div>
+                  <input id="wf-ge-slider" class="ml-range" type="range" min="0.25" max="1.60" step="0.05" value="0.75" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-loss-slider">Non-Radiative Loss γ<sub>loss</sub> / γ</label>
+                    <span id="wf-loss-val" class="slider-val">2%</span>
+                  </div>
+                  <input id="wf-loss-slider" class="ml-range" type="range" min="0" max="0.4" step="0.01" value="0.02" />
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-section-title"><span>2. Chu Q &amp; Loss Ceiling (L03, L13)</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-ka-slider">Electrical Size ka = 2πa/λ₀</label>
+                    <span id="wf-ka-val" class="slider-val">ka = 0.45</span>
+                  </div>
+                  <input id="wf-ka-slider" class="ml-range" type="range" min="0.18" max="1.35" step="0.01" value="0.45" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-tand-slider">Substrate Loss tan δ</label>
+                    <span id="wf-tand-val" class="slider-val">0.0009</span>
+                  </div>
+                  <input id="wf-tand-slider" class="ml-range" type="range" min="0.0005" max="0.04" step="0.0005" value="0.0009" />
+                  <div class="quick-chips">
+                    <button type="button" class="quick-chip" data-wf-tand="0.0009">Rogers 5880</button>
+                    <button type="button" class="quick-chip" data-wf-tand="0.0037">RO4350B</button>
+                    <button type="button" class="quick-chip" data-wf-tand="0.02">FR-4</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-section-title"><span>3. Generalized Snell Bound (L05)</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-ti-slider">Incidence Angle θ<sub>i</sub></label>
+                    <span id="wf-ti-val" class="slider-val">0°</span>
+                  </div>
+                  <input id="wf-ti-slider" class="ml-range" type="range" min="0" max="60" step="1" value="0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="wf-tr-slider">Target Deflection θ<sub>r</sub></label>
+                    <span id="wf-tr-val" class="slider-val">45°</span>
+                  </div>
+                  <input id="wf-tr-slider" class="ml-range" type="range" min="0" max="82" step="1" value="45" />
+                </div>
+              </div>
+            </aside>
+
+            <div class="viz-column">
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Mid-Band Transmission</div>
+                  <div id="wf-kpi-kerker-val" class="telemetry-value">|T| = 96.1%</div>
+                  <div id="wf-kpi-kerker-sub" class="telemetry-sub">1st Kerker Met</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Transmission Phase Span</div>
+                  <div id="wf-kpi-phase-val" class="telemetry-value">335°</div>
+                  <div id="wf-kpi-phase-sub" class="telemetry-sub">Full 0–2π Huygens sweep</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Local Power Bound (L05)</div>
+                  <div id="wf-kpi-snell-val" class="telemetry-value">97.1%</div>
+                  <div id="wf-kpi-snell-sub" class="telemetry-sub">Λ = 42.4 mm</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Chu Q<sub>min</sub> (L03 / L13)</div>
+                  <div id="wf-kpi-chu-val" class="telemetry-value">Q = 13.2</div>
+                  <div id="wf-kpi-chu-sub" class="telemetry-sub">η_rad = 99%</div>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h3 class="chart-card-title">Huygens' Meta-Atom Scattering: |T(f)|, |R(f)| &amp; 360° Phase Ramp</h3>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-swatch te"></span>|T(f)|</span>
+                    <span class="legend-item"><span class="legend-swatch danger"></span>|R(f)|</span>
+                    <span class="legend-item"><span class="legend-swatch tm"></span>∠T(f) Phase</span>
+                  </div>
+                </div>
+                <div class="spectrum-canvas-wrap">
+                  <canvas id="wf-huygens-canvas" aria-label="Huygens meta-atom transmission, reflection and phase"></canvas>
+                </div>
+              </div>
+
+              <div class="secondary-viz-grid">
+                <div class="chart-card">
+                  <div class="chart-card-head">
+                    <h3 class="chart-card-title">Generalized Snell Power Bound (L05)</h3>
+                  </div>
+                  <div class="smith-canvas-wrap">
+                    <canvas id="wf-snell-canvas" aria-label="Local power conservation efficiency ceiling vs deflection angle"></canvas>
+                  </div>
+                  <div class="heatmap-caption">
+                    Purely local passive phase-gradient surfaces hit η_max = 4 cos θᵢ cos θᵣ / (cos θᵢ + cos θᵣ)² due to wave-impedance mismatch between incident and steered channels.
+                  </div>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-card-head">
+                    <h3 class="chart-card-title">Chu–Harrington Q (L03) &amp; Loss Ceiling (L13)</h3>
+                  </div>
+                  <div class="heatmap-canvas-wrap">
+                    <canvas id="wf-chu-canvas" aria-label="Chu-Harrington minimum Q vs electrical size and dielectric loss ceiling"></canvas>
+                  </div>
+                  <div class="heatmap-caption">
+                    Shrinking ka below 0.3 drives Q_min ∝ (ka)⁻³ rapidly upward; once Q_rad approaches Q_abs ≈ 1/tan δ (gold line), efficiency collapses into substrate heat.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /#panel-wavefront -->
 
         <!-- ==================== STUDIO PANEL 2: LAB 4 (RIS & 6G LINK BUDGET) ==================== -->
         <div id="panel-lab4" class="studio-panel" role="tabpanel" hidden>

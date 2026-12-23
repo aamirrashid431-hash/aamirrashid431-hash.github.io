@@ -14,6 +14,7 @@ import { SmithChart } from "./smith-chart.js";
 import { StabilityHeatmap } from "./heatmap.js";
 import { initLab4Studio } from "./lab4-ris.js";
 import { initLab5Studio } from "./lab5-inverse-mc.js";
+import { initWavefrontStudio } from "./lab12-wavefront.js";
 
 const SUBSTRATE_SHORTCUTS = [
   { label: "Foam", epsR: 1.05, tanD: 0.001 },
@@ -498,13 +499,15 @@ function initMetaLab() {
   renderBranchEditor();
   renderAll(true);
 
-  // Initialize Lab 4 (RIS & 6G Link) and Lab 5 (Inverse Design & Monte-Carlo VNA) Studios
+  // Initialize Wavefront (Mod 1-2), Lab 4 (RIS & 6G Link), and Lab 5 (Inverse & MC/VNA) Studios
+  const wavefrontStudio = initWavefrontStudio({ showToast });
   const lab4Studio = initLab4Studio({ showToast });
   const lab5Studio = initLab5Studio({ showToast });
 
   const tabBtns = document.querySelectorAll("[data-studio-tab]");
   const panels = {
     ecm: document.getElementById("panel-ecm"),
+    wavefront: document.getElementById("panel-wavefront"),
     lab4: document.getElementById("panel-lab4"),
     lab5: document.getElementById("panel-lab5"),
   };
@@ -523,6 +526,7 @@ function initMetaLab() {
     // Re-render newly visible canvases cleanly on next animation frame
     requestAnimationFrame(() => {
       if (key === "ecm") renderAll(false);
+      else if (key === "wavefront") wavefrontStudio?.render();
       else if (key === "lab4") lab4Studio?.render();
       else if (key === "lab5") lab5Studio?.render();
     });
