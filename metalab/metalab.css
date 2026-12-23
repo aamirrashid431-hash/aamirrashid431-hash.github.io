@@ -1011,10 +1011,169 @@
 }
 
 /* ==========================================================================
+   MetaLab v2.0 Studio Tabs, Lab 4 Rayleigh Chips & Lab 5 Physics Gate
+   ========================================================================== */
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.studio-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.78rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-soft);
+}
+
+.studio-tab:hover {
+  border-color: var(--slate-blue);
+  border-top-color: var(--slate-blue);
+  background: var(--bg-accent-soft);
+}
+
+.studio-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  border-top-color: #B07A2A;
+  color: #FFFFFF;
+}
+
+.studio-tab-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8C6D3F;
+  margin-bottom: 0.18rem;
+}
+
+.studio-tab.active .studio-tab-kicker {
+  color: #E8D5B5;
+}
+
+.studio-tab-title {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+  line-height: 1.25;
+}
+
+.studio-tab.active .studio-tab-title {
+  color: #FFFFFF;
+}
+
+.ray-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ray-chip {
+  flex: 1 1 200px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.7rem;
+}
+
+.ray-chip.active {
+  border-color: var(--navy);
+  background: var(--bg-accent-soft);
+  color: var(--navy-deep);
+}
+
+.physics-gate-banner {
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #C1E0CD;
+  border-left: 4px solid #1E6F3D;
+  background: #EEF7F1;
+}
+
+.physics-gate-banner.reject {
+  border-color: #EBC3C3;
+  border-left-color: #B93030;
+  background: #FDF1F1;
+}
+
+.physics-gate-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #1E6F3D;
+  margin-bottom: 0.25rem;
+}
+
+.physics-gate-banner.reject .physics-gate-title {
+  color: #9E2424;
+}
+
+.physics-gate-detail {
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  line-height: 1.48;
+}
+
+.legend-swatch.mc-band {
+  background: rgba(42, 84, 128, 0.28);
+  border: 1px solid #2A5480;
+  height: 8px;
+}
+
+.synth-readout-bar {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.vna-summary-box {
+  margin-top: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--slate-blue);
+  border-radius: var(--radius-sm);
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.vna-summary-box code {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--navy);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
 @media (max-width: 980px) {
+  .studio-tabs {
+    grid-template-columns: 1fr;
+  }
   .workbench-grid {
     grid-template-columns: 1fr;
   }

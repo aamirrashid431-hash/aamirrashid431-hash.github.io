@@ -64,15 +64,16 @@
       <div class="container">
         <div class="metalab-hero-top">
           <div>
-            <p class="hero-kicker">Interactive Computational Electromagnetics · UET Taxila</p>
-            <h1>MetaLab: Oblique-Incidence Metasurface Playground</h1>
+            <p class="hero-kicker">Interactive Computational Electromagnetics · UET Taxila · Track B Short Course Workbench</p>
+            <h1>MetaLab: Interactive Metasurface &amp; RIS Physics Studio</h1>
             <p class="metalab-hero-lead">
-              Explore how oblique TE/TM wave-impedance splitting, dielectric round-trip phase drift, and Floquet grating-lobe boundaries govern planar metasurface absorbers—companion workbench for our research essays and <strong>EN-415 RF Electronics</strong>.
+              All five hands-on labs in one zero-install browser workbench: oblique TE/TM ECM absorbers, Floquet &amp; Rozanov bounds (Labs 1–3), digital RIS array factor &amp; 6G cascaded link budgets (Lab 4), and physics-gated inverse design with Monte-Carlo PCB/VNA validation (Lab 5).
             </p>
           </div>
           <div class="metalab-hero-badges">
-            <span class="ml-badge">TE / TM ECM Solver</span>
-            <span class="ml-badge gold">Smith Chart + 2D Heatmap</span>
+            <span class="ml-badge">Labs 1–3: ECM + Rozanov</span>
+            <span class="ml-badge gold">Lab 4: Digital RIS &amp; 6G</span>
+            <span class="ml-badge safe">Lab 5: Inverse + MC/VNA</span>
           </div>
         </div>
       </div>
@@ -81,6 +82,25 @@
     <!-- Main Interactive Workbench -->
     <section class="metalab-workspace">
       <div class="container">
+
+        <!-- Studio Mode Switcher (Labs 1-3 | Lab 4 | Lab 5) -->
+        <nav class="studio-tabs" role="tablist" aria-label="MetaLab Studio Modules">
+          <button type="button" class="studio-tab active" role="tab" aria-selected="true" aria-controls="panel-ecm" data-studio-tab="ecm">
+            <span class="studio-tab-kicker">Labs 1–3</span>
+            <span class="studio-tab-title">Oblique ECM, Floquet &amp; Rozanov</span>
+          </button>
+          <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-lab4" data-studio-tab="lab4">
+            <span class="studio-tab-kicker">Lab 4 · New</span>
+            <span class="studio-tab-title">RIS Array Factor &amp; 6G Link Budget</span>
+          </button>
+          <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-lab5" data-studio-tab="lab5">
+            <span class="studio-tab-kicker">Lab 5 · New</span>
+            <span class="studio-tab-title">Physics-Gated Inverse &amp; Monte-Carlo VNA</span>
+          </button>
+        </nav>
+
+        <!-- ==================== STUDIO PANEL 1: LABS 1–3 (ECM / FLOQUET / ROZANOV) ==================== -->
+        <div id="panel-ecm" class="studio-panel" role="tabpanel">
 
         <!-- Curated Presets Ribbon -->
         <div class="preset-bar">
@@ -307,39 +327,430 @@
 
           </div>
         </div>
+        </div><!-- /#panel-ecm -->
+
+        <!-- ==================== STUDIO PANEL 2: LAB 4 (RIS & 6G LINK BUDGET) ==================== -->
+        <div id="panel-lab4" class="studio-panel" role="tabpanel" hidden>
+
+          <div class="preset-bar">
+            <div class="preset-bar-label">
+              <span>Module 4 Hands-On Lab Presets (1-Bit / 2-Bit Quantization &amp; 6G Near-Field)</span>
+              <span>Limits L09, L10 &amp; L14</span>
+            </div>
+            <div id="l4-preset-pills" class="preset-pills" role="group" aria-label="Lab 4 RIS Presets"></div>
+          </div>
+
+          <div class="preset-info-card">
+            <div class="preset-info-main">
+              <div class="preset-info-header">
+                <span id="l4-preset-badge" class="ml-badge danger">Module 4 · Mirror-Lobe Demo</span>
+                <h2 id="l4-preset-title" class="preset-info-title">28 GHz 16×16 Digital RIS under Plane-Wave Illumination</h2>
+              </div>
+              <p id="l4-preset-desc" class="preset-info-desc"></p>
+            </div>
+            <div class="preset-info-actions">
+              <button type="button" id="l4-share-btn" class="ml-btn-sm">Copy Lab 4 Link</button>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <aside class="control-panel" aria-label="Lab 4 RIS Controls">
+              <div class="control-section">
+                <h3 class="control-section-title"><span>1. RIS Aperture &amp; Frequency</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l4-freq-slider">Carrier Frequency f<sub>0</sub></label>
+                    <span id="l4-freq-val" class="slider-val">28.0 GHz</span>
+                  </div>
+                  <input id="l4-freq-slider" class="ml-range" type="range" min="3.5" max="60" step="0.5" value="28" />
+                  <div class="quick-chips">
+                    <button type="button" class="quick-chip" data-l4-freq="10">10 GHz</button>
+                    <button type="button" class="quick-chip" data-l4-freq="28">28 GHz</button>
+                    <button type="button" class="quick-chip" data-l4-freq="39">39 GHz</button>
+                  </div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label">Aperture Size N × N</span>
+                  </div>
+                  <div class="quick-chips" role="group" aria-label="Array Size">
+                    <button type="button" class="quick-chip" data-l4-n="8">8×8</button>
+                    <button type="button" class="quick-chip active" data-l4-n="16">16×16</button>
+                    <button type="button" class="quick-chip" data-l4-n="32">32×32</button>
+                    <button type="button" class="quick-chip" data-l4-n="64">64×64</button>
+                  </div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l4-pitch-slider">Element Pitch d / λ<sub>0</sub></label>
+                    <span id="l4-pitch-val" class="slider-val">0.50 λ₀</span>
+                  </div>
+                  <input id="l4-pitch-slider" class="ml-range" type="range" min="0.35" max="0.65" step="0.01" value="0.5" />
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-section-title"><span>2. Steering &amp; Quantization (L10)</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l4-theta0-slider">Target Steering Angle θ<sub>0</sub></label>
+                    <span id="l4-theta0-val" class="slider-val">+35°</span>
+                  </div>
+                  <input id="l4-theta0-slider" class="ml-range" type="range" min="-60" max="60" step="1" value="35" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header"><span class="slider-label">Active Coding Bit Depth</span></div>
+                  <div class="seg-toggle" style="width:100%; justify-content:space-between;">
+                    <button type="button" class="seg-btn active" data-l4-bits="1">1-Bit</button>
+                    <button type="button" class="seg-btn" data-l4-bits="2">2-Bit</button>
+                    <button type="button" class="seg-btn" data-l4-bits="3">3-Bit</button>
+                    <button type="button" class="seg-btn" data-l4-bits="0">∞-Bit</button>
+                  </div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header"><span class="slider-label">Feed Illumination (Mirror Fix)</span></div>
+                  <div class="seg-toggle" style="width:100%; justify-content:space-between;">
+                    <button type="button" class="seg-btn active" data-l4-feed="plane" style="flex:1;">Plane Wave</button>
+                    <button type="button" class="seg-btn" data-l4-feed="horn" style="flex:1;">Focal Horn Feed</button>
+                  </div>
+                </div>
+
+                <div id="l4-fod-wrap" class="slider-group" hidden>
+                  <div class="slider-header">
+                    <label class="slider-label" for="l4-fod-slider">Focal Ratio F / D</label>
+                    <span id="l4-fod-val" class="slider-val">0.80</span>
+                  </div>
+                  <input id="l4-fod-slider" class="ml-range" type="range" min="0.4" max="2.0" step="0.05" value="0.8" />
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-section-title"><span>3. 6G Cascaded Link Geometry</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l4-link-slider">Total Link Span d₁ + d₂</label>
+                    <span id="l4-link-val" class="slider-val">100 m</span>
+                  </div>
+                  <input id="l4-link-slider" class="ml-range" type="range" min="20" max="200" step="5" value="100" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l4-d1-slider">RIS Distance d₁</label>
+                    <span id="l4-d1-val" class="slider-val">12 m</span>
+                  </div>
+                  <input id="l4-d1-slider" class="ml-range" type="range" min="2" max="98" step="1" value="12" />
+                </div>
+              </div>
+            </aside>
+
+            <div class="viz-column">
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Peak Quantization Gain</div>
+                  <div id="l4-kpi-quant-val" class="telemetry-value">−3.92 dB</div>
+                  <div id="l4-kpi-quant-sub" class="telemetry-sub">1-bit L10 theory: −3.92 dB</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Mirror-Lobe Suppression</div>
+                  <div id="l4-kpi-mirror-val" class="telemetry-value">0.0 dB</div>
+                  <div id="l4-kpi-mirror-sub" class="telemetry-sub">Symmetric Mirror Lobe</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Rayleigh Bound (L14)</div>
+                  <div id="l4-kpi-ray-val" class="telemetry-value">1.37 m</div>
+                  <div id="l4-kpi-ray-sub" class="telemetry-sub">Far-Field</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Cascaded Link P<sub>r</sub>/P<sub>t</sub></div>
+                  <div id="l4-kpi-link-val" class="telemetry-value">−105.4 dB</div>
+                  <div id="l4-kpi-link-sub" class="telemetry-sub">+10.2 dB vs. midpoint</div>
+                </div>
+              </div>
+
+              <div class="ray-chip-row" id="l4-rayleigh-table" aria-label="Rayleigh Distance Comparison Across Aperture Sizes"></div>
+
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h3 class="chart-card-title">Normalized RIS Array Factor AF(θ) — Quantization &amp; Mirror Lobe</h3>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-swatch te"></span>1-Bit</span>
+                    <span class="legend-item"><span class="legend-swatch tm"></span>2-Bit</span>
+                    <span class="legend-item"><span class="legend-swatch norm"></span>Continuous</span>
+                    <span class="legend-item"><span class="legend-swatch danger"></span>−θ₀ Mirror Zone</span>
+                  </div>
+                </div>
+                <div class="spectrum-canvas-wrap">
+                  <canvas id="l4-af-canvas" aria-label="RIS 1D Array Factor radiation pattern"></canvas>
+                </div>
+              </div>
+
+              <div class="secondary-viz-grid">
+                <div class="chart-card">
+                  <div class="chart-card-head">
+                    <h3 class="chart-card-title">2D Quantized Element Phase Coding Map</h3>
+                  </div>
+                  <div class="smith-canvas-wrap">
+                    <canvas id="l4-phase-canvas" aria-label="2D RIS quantized phase coding grid"></canvas>
+                  </div>
+                  <div class="heatmap-caption">
+                    Plane-wave 1-bit coding yields periodic stripes (symmetric mirror lobe); Focal Horn feed curves the code into Fresnel zones to break grating symmetry.
+                  </div>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-card-head">
+                    <h3 class="chart-card-title">6G Cascaded Link Budget P<sub>r</sub>/P<sub>t</sub> vs. d<sub>1</sub></h3>
+                  </div>
+                  <div class="heatmap-canvas-wrap">
+                    <canvas id="l4-link-canvas" aria-label="6G cascaded link gain versus RIS placement distance"></canvas>
+                  </div>
+                  <div class="heatmap-caption">
+                    Product path loss scales as (d₁·d₂)⁻²: placing the RIS near TX or RX beats midpoint deployment by 10–20 dB. Red shading marks the Rayleigh near-field zone.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /#panel-lab4 -->
+
+        <!-- ==================== STUDIO PANEL 3: LAB 5 (INVERSE DESIGN & MONTE-CARLO VNA) ==================== -->
+        <div id="panel-lab5" class="studio-panel" role="tabpanel" hidden>
+
+          <div class="preset-bar">
+            <div class="preset-bar-label">
+              <span>Module 5 Hands-On Lab Presets (Physics Gate, Non-Uniqueness, Monte-Carlo PCB &amp; VNA)</span>
+              <span>Limits L01, L04, L14 &amp; L15</span>
+            </div>
+            <div id="l5-preset-pills" class="preset-pills" role="group" aria-label="Lab 5 Inverse Design Presets"></div>
+          </div>
+
+          <div class="preset-info-card">
+            <div class="preset-info-main">
+              <div class="preset-info-header">
+                <span id="l5-preset-badge" class="ml-badge safe">Physics Gate: PASS</span>
+                <h2 id="l5-preset-title" class="preset-info-title">Feasible X-Band 10 GHz Absorber Synthesis &amp; PCB Yield</h2>
+              </div>
+              <p id="l5-preset-desc" class="preset-info-desc"></p>
+            </div>
+            <div class="preset-info-actions">
+              <button type="button" id="l5-rerun-mc-btn" class="ml-btn-sm">Re-Run 200 MC Trials</button>
+              <button type="button" id="l5-copy-vna-btn" class="ml-btn-sm">Copy VNA Plan</button>
+              <button type="button" id="l5-share-btn" class="ml-btn-sm">Copy Lab 5 Link</button>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <aside class="control-panel" aria-label="Lab 5 Inverse and Monte-Carlo Controls">
+              <div class="control-section">
+                <h3 class="control-section-title"><span>1. Target Spec &amp; Physics Gate</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-f0-slider">Target Center f<sub>0</sub></label>
+                    <span id="l5-f0-val" class="slider-val">10.0 GHz</span>
+                  </div>
+                  <input id="l5-f0-slider" class="ml-range" type="range" min="4.0" max="18.0" step="0.2" value="10.0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-bw-slider">Target −10 dB Bandwidth Δf</label>
+                    <span id="l5-bw-val" class="slider-val">1.4 GHz</span>
+                  </div>
+                  <input id="l5-bw-slider" class="ml-range" type="range" min="0.4" max="16.0" step="0.2" value="1.4" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-h-slider">Available Thickness h</label>
+                    <span id="l5-h-val" class="slider-val">1.60 mm</span>
+                  </div>
+                  <input id="l5-h-slider" class="ml-range" type="range" min="0.6" max="9.0" step="0.1" value="1.6" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-eps-slider">Substrate ε<sub>r</sub></label>
+                    <span id="l5-eps-val" class="slider-val">4.40</span>
+                  </div>
+                  <input id="l5-eps-slider" class="ml-range" type="range" min="1.05" max="10.2" step="0.05" value="4.4" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-p-slider">Unit-Cell Pitch p (L04 Gate)</label>
+                    <span id="l5-p-val" class="slider-val">8.0 mm</span>
+                  </div>
+                  <input id="l5-p-slider" class="ml-range" type="range" min="4.0" max="20.0" step="0.5" value="8.0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-theta-slider">Max Scan Angle θ<sub>max</sub></label>
+                    <span id="l5-theta-val" class="slider-val">45°</span>
+                  </div>
+                  <input id="l5-theta-slider" class="ml-range" type="range" min="0" max="60" step="5" value="45" />
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-section-title"><span>2. PCB Fabrication Tolerances</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-toleps-slider">Permittivity Tolerance Δε<sub>r</sub></label>
+                    <span id="l5-toleps-val" class="slider-val">±3.0%</span>
+                  </div>
+                  <input id="l5-toleps-slider" class="ml-range" type="range" min="0" max="8" step="0.5" value="3.0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-tolh-slider">Thickness Tolerance Δh</label>
+                    <span id="l5-tolh-val" class="slider-val">±2.5%</span>
+                  </div>
+                  <input id="l5-tolh-slider" class="ml-range" type="range" min="0" max="8" step="0.5" value="2.5" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-tolrlc-slider">Copper Etch ΔR, L, C</label>
+                    <span id="l5-tolrlc-val" class="slider-val">±4.0%</span>
+                  </div>
+                  <input id="l5-tolrlc-slider" class="ml-range" type="range" min="0" max="10" step="0.5" value="4.0" />
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-section-title"><span>3. VNA Panel &amp; Comparison</span></h3>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="slider-label" for="l5-panel-slider">Fabricated PCB Width L<sub>panel</sub></label>
+                    <span id="l5-panel-val" class="slider-val">30 cm</span>
+                  </div>
+                  <input id="l5-panel-slider" class="ml-range" type="range" min="15" max="100" step="5" value="30" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header"><span class="slider-label">Naive Inverse Trap Overlay</span></div>
+                  <div class="seg-toggle" style="width:100%;">
+                    <button type="button" class="seg-btn active" data-l5-naive="show" style="flex:1;">Show Trap</button>
+                    <button type="button" class="seg-btn" data-l5-naive="hide" style="flex:1;">Hide Trap</button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="viz-column">
+              <!-- Live Pre-Inference Physics Gate Verdict -->
+              <div id="l5-gate-banner" class="physics-gate-banner pass" role="status">
+                <div id="l5-gate-title" class="physics-gate-title">PRE-INFERENCE PHYSICS GATE: PASSED</div>
+                <div id="l5-gate-detail" class="physics-gate-detail"></div>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <div class="telemetry-label">Tandem Surrogate MAE</div>
+                  <div id="l5-kpi-mae-val" class="telemetry-value">0.43%</div>
+                  <div id="l5-kpi-mae-sub" class="telemetry-sub">vs. Naive Inverse Trap</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">200-Trial PCB Yield</div>
+                  <div id="l5-kpi-yield-val" class="telemetry-value">96.5%</div>
+                  <div id="l5-kpi-yield-sub" class="telemetry-sub">≥ 90% A at f₀</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">VNA Min. Panel (L15)</div>
+                  <div id="l5-kpi-panel-val" class="telemetry-value">33.9 cm</div>
+                  <div id="l5-kpi-panel-sub" class="telemetry-sub">8λ₀ / cos θₘₐₓ</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-label">VNA Horn Distance (L14)</div>
+                  <div id="l5-kpi-ray-val" class="telemetry-value">6.00 m</div>
+                  <div id="l5-kpi-ray-sub" class="telemetry-sub">Time-gate Δt</div>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h3 class="chart-card-title">Physics-Gated Inverse Synthesis &amp; 200-Trial Monte-Carlo Envelope</h3>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-swatch te"></span>Tandem Nominal</span>
+                    <span class="legend-item"><span class="legend-swatch danger"></span>Naive Avg Trap</span>
+                    <span class="legend-item"><span class="legend-swatch mc-band"></span>5th–95th MC Band</span>
+                  </div>
+                </div>
+                <div class="spectrum-canvas-wrap">
+                  <canvas id="l5-mc-canvas" aria-label="Inverse synthesis spectrum and 200-trial Monte-Carlo tolerance envelope"></canvas>
+                </div>
+                <div id="l5-synth-readout" class="synth-readout-bar"></div>
+              </div>
+
+              <div class="secondary-viz-grid">
+                <div class="chart-card">
+                  <div class="chart-card-head">
+                    <h3 class="chart-card-title">One-to-Many (L, C) Non-Uniqueness Ridge</h3>
+                  </div>
+                  <div class="smith-canvas-wrap">
+                    <canvas id="l5-landscape-canvas" aria-label="2D inductance-capacitance non-uniqueness absorption contour"></canvas>
+                  </div>
+                  <div class="heatmap-caption">
+                    Gold ridge shows infinite degenerate (L, C) solutions achieving 100% absorption at f₀. Naive direct inverse averages Branch A &amp; B off the curved ridge; Tandem locks onto the manifold.
+                  </div>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-card-head">
+                    <h3 class="chart-card-title">VNA Finite-Array Foreshortening (L15)</h3>
+                  </div>
+                  <div class="heatmap-canvas-wrap">
+                    <canvas id="l5-vna-canvas" aria-label="Minimum VNA panel width versus oblique incidence angle"></canvas>
+                  </div>
+                  <div id="l5-vna-summary" class="vna-summary-box"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /#panel-lab5 -->
 
         <!-- Collapsible Governing Equations & Model Notes -->
         <details class="equations-panel" id="equations-panel">
-          <summary>Governing Equations &amp; Analytical ECM Assumptions</summary>
+          <summary>Governing Equations &amp; Analytical Physics Assumptions (Labs 1–5)</summary>
           <div class="equations-body">
             <div class="equations-grid">
               <div class="eq-card">
-                <h4>1. Oblique TE &amp; TM Wave Impedances</h4>
+                <h4>1. Oblique TE &amp; TM Wave Impedances (Labs 1–3)</h4>
                 $$ \eta_{\text{TE}}(\theta) = \frac{\eta_0}{\cos\theta}, \qquad \eta_{\text{TM}}(\theta) = \eta_0 \cos\theta $$
                 <p>Free-space tangential impedance splits by $1/\cos^2\theta$ (a 2:1 split at $45^\circ$ and 4:1 at $60^\circ$).</p>
               </div>
 
               <div class="eq-card">
-                <h4>2. Grounded Lossy Dielectric Slab</h4>
+                <h4>2. Grounded Lossy Dielectric Slab (Labs 1–3)</h4>
                 $$ k_{z,d} = k_0 \sqrt{\tilde{\varepsilon}_r - \sin^2\theta}, \qquad Z_{d,\text{pol}} = j\,\eta_{d,\text{pol}} \tan(k_{z,d} h) $$
                 <p>With $\tilde{\varepsilon}_r = \varepsilon_r(1 - j\tan\delta)$, $\eta_{d,\text{TE}} = \eta_0 / \sqrt{\tilde{\varepsilon}_r - \sin^2\theta}$, and $\eta_{d,\text{TM}} = \eta_0 \sqrt{\tilde{\varepsilon}_r - \sin^2\theta} / \tilde{\varepsilon}_r$.</p>
               </div>
 
               <div class="eq-card">
-                <h4>3. Multi-Resonant Sheet &amp; Absorption</h4>
-                $$ Y_s(\omega) = \sum_{m=1}^{M} \frac{1}{R_m + j\omega L_m + (j\omega C_m)^{-1}}, \qquad A_{\text{pol}} = 1 - \left|\frac{Z_{\text{in,pol}} - \eta_{\text{pol}}}{Z_{\text{in,pol}} + \eta_{\text{pol}}}\right|^2 $$
+                <h4>3. Multi-Resonant Sheet &amp; Rozanov Bound (Labs 1–3)</h4>
+                $$ Y_s(\omega) = \sum_{m=1}^{M} \frac{1}{R_m + j\omega L_m + (j\omega C_m)^{-1}}, \qquad d_{\min} \approx \frac{|S_{11,\text{dB}}|\,\Delta\lambda}{171.45\,\mu_s} $$
                 <p>PEC ground plane guarantees zero transmission ($T = 0$), with $Z_{\text{in,pol}} = (Y_s + Z_{d,\text{pol}}^{-1})^{-1}$.</p>
               </div>
 
               <div class="eq-card">
-                <h4>4. Floquet Grating-Lobe Ceiling</h4>
+                <h4>4. Floquet Grating-Lobe Ceiling (Lab 2 &amp; Lab 5 Gate)</h4>
                 $$ f_{\text{grating}}(\theta) = \frac{c_0}{p\,(1 + \sin\theta)}, \qquad \rho_\phi(\theta) = \frac{\sqrt{\varepsilon_r - \sin^2\theta}}{\sqrt{\varepsilon_r}} $$
                 <p>Above $f_{\text{grating}}(\theta)$, higher-order propagating Floquet harmonics scatter energy away from the specular reflection channel.</p>
+              </div>
+
+              <div class="eq-card">
+                <h4>5. RIS Quantization Loss &amp; Cascaded 6G Link (Lab 4 · L10, L14)</h4>
+                $$ \eta_q(b) = \operatorname{sinc}^2\!\left(\frac{1}{2^b}\right), \qquad \frac{P_r}{P_t} = \frac{G_t G_r (N^2 d^2)^2 \lambda_0^2 |\Gamma_{\text{eff}}|^2 \eta_q \cos\theta_i \cos\theta_r}{(4\pi)^3 d_1^2 d_2^2} $$
+                <p>1-bit quantization costs $-3.92\text{ dB}$ ($2$-bit: $-0.91\text{ dB}$). Far-field scaling requires $d_1, d_2 \ge d_{\text{Rayleigh}} = 2D^2/\lambda_0$.</p>
+              </div>
+
+              <div class="eq-card">
+                <h4>6. Physics-Gated Inverse &amp; VNA Foreshortening (Lab 5 · L15)</h4>
+                $$ L_{\text{panel}} \ge \frac{8\lambda_0}{\cos\theta_{\max}}, \qquad S_{11,\text{cal}}(f) = -\frac{S_{11,\text{MUT}}(f)}{S_{11,\text{PEC}}(f)} $$
+                <p>Pre-inference L01 + L04 gating rejects unphysical specs before synthesis; 200-trial Monte-Carlo audits PCB yield under $\pm\Delta\varepsilon_r, \Delta h, \Delta\text{RLC}$.</p>
               </div>
             </div>
 
             <div class="model-disclaimer">
-              <strong>Modeling Scope:</strong> MetaLab evaluates an exact analytical transmission-line cavity in parallel with a non-dispersive lumped-element ECM sheet impedance $Z_s(\omega)$. While it accurately captures impedance mismatch, substrate refraction, and multi-band matching dynamics, full-wave phenomena such as evanescent higher-order Floquet mode coupling, spatial dispersion, and finite-array edge diffraction require full-wave solvers (CST/HFSS/SCT) and are flagged by the overlaid Floquet boundary.
+              <strong>Modeling Scope:</strong> MetaLab evaluates exact analytical transmission-line cavities, lumped-element ECM sheets, discrete 2D RIS array factors, and far-field cascaded link budgets directly in your browser. Full-wave effects such as evanescent mutual coupling, spatial dispersion, and finite-array edge diffraction require full-wave solvers (CST/HFSS) and are flagged by the Floquet, Rayleigh, and foreshortening bounds.
             </div>
           </div>
         </details>

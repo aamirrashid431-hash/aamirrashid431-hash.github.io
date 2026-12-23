@@ -21,6 +21,17 @@ import {
   rozanovIntegralFromSweep,
 } from "../metalab/em-physics.js";
 import { PRESETS, clonePresetState } from "../metalab/presets.js";
+import {
+  theoreticalQuantizationEfficiency,
+  computeRisArrayFactor1D,
+  computeRisLinkBudget,
+} from "../metalab/ris-physics.js";
+import {
+  evaluatePhysicsGate,
+  synthesizeEcmInverse,
+  runMonteCarloAudit,
+  computeVnaValidationPlan,
+} from "../metalab/inverse-mc-physics.js";
 
 const emitJson = process.argv.includes("--json");
 
@@ -177,8 +188,85 @@ for (const preset of PRESETS) {
   }
 }
 
+// 9. Lab 4 RIS Quantization Limit (L10), Focal Horn Mirror Suppression & 6G Link Budget (L14)
+{
+  const q1 = theoreticalQuantizationEfficiency(1);
+  const q2 = theoreticalQuantizationEfficiency(2);
+  const q3 = theoreticalQuantizationEfficiency(3);
+  assert.ok(Math.abs(q1.lossDb - -3.9224) < 0.01, `1-bit L10 mismatch: ${q1.lossDb}`);
+  assert.ok(Math.abs(q2.lossDb - -0.9121) < 0.01, `2-bit L10 mismatch: ${q2.lossDb}`);
+  assert.ok(Math.abs(q3.lossDb - -0.2244) < 0.01, `3-bit L10 mismatch: ${q3.lossDb}`);
+
+  // 16x16 28 GHz plane-wave 1-bit at +35 deg: symmetric mirror lobe at -35 deg (~0 dB suppression)
+  const afPlane = computeRisArrayFactor1D({
+    N: 16,
+    fGHz: 28,
+    pitchLambda: 0.5,
+    theta0Deg: 35,
+    feedMode: "plane",
+    fOverD: 0.8,
+    bits: 1,
+  });
+  assert.ok(afPlane.metrics.mirrorSuppressionDb < 0.5, `Expected symmetric 1-bit mirror lobe, got ${afPlane.metrics.mirrorSuppressionDb} dB`);
+  assert.ok(Math.abs(afPlane.metrics.simLoss1BitDb - -3.92) < 0.7, `Simulated 1-bit gain loss out of range: ${afPlane.metrics.simLoss1BitDb}`);
+  assert.ok(Math.abs(afPlane.metrics.simLoss2BitDb - -0.91) < 0.4, `Simulated 2-bit gain loss out of range: ${afPlane.metrics.simLoss2BitDb}`);
+
+  // Focal horn F/D = 0.8 must crush the 1-bit mirror lobe by > 10 dB!
+  const afHorn = computeRisArrayFactor1D({
+    N: 16,
+    fGHz: 28,
+    pitchLambda: 0.5,
+    theta0Deg: 35,
+    feedMode: "horn",
+    fOverD: 0.8,
+    bits: 1,
+  });
+  assert.ok(afHorn.metrics.mirrorSuppressionDb > 10.0, `Expected >10 dB mirror suppression with focal horn, got ${afHorn.metrics.mirrorSuppressionDb} dB`);
+
+  // Rayleigh distance & U-shaped link budget check (d1 = 10 m beats midpoint 50 m by > 10 dB)
+  const link = computeRisLinkBudget({ N: 64, fGHz: 28, pitchLambda: 0.5, linkLengthM: 100, d1M: 10, bits: 2 });
+  const lambdaM = C0 / 28e9;
+  const D = 64 * 0.5 * lambdaM;
+  const expectedRayleigh = (2 * D * D) / lambdaM;
+  assert.ok(Math.abs(link.rayleighM - expectedRayleigh) < 1e-9);
+  assert.ok(link.gainOverMidDb > 8.0, `Expected near-TX placement to beat midpoint, got ${link.gainOverMidDb} dB`);
+}
+
+// 10. Lab 5 Physics Gate (L01 + L04), Tandem vs Naive Inverse, Monte-Carlo Yield & VNA L15
+{
+  // Impossible 2-18 GHz on 3.0 mm FR-4 must be rejected by Rozanov L01
+  const gRejectRoz = evaluatePhysicsGate({ f0GHz: 10.0, bwGHz: 16.0, hMm: 3.0, epsR: 4.4, pMm: 7.0, thetaMaxDeg: 45 });
+  assert.equal(gRejectRoz.feasible, false);
+  assert.equal(gRejectRoz.rozanovPass, false);
+
+  // Oversized p = 15 mm at 14.5 +/- 0.75 GHz, 45 deg must be rejected by Floquet L04
+  const gRejectFloq = evaluatePhysicsGate({ f0GHz: 14.5, bwGHz: 1.5, hMm: 1.6, epsR: 4.4, pMm: 15.0, thetaMaxDeg: 45 });
+  assert.equal(gRejectFloq.feasible, false);
+  assert.equal(gRejectFloq.floquetPass, false);
+
+  // Valid X-Band 10 GHz 1.6 mm FR-4 synthesis
+  const syn = synthesizeEcmInverse({ f0GHz: 10.0, bwGHz: 1.4, hMm: 1.6, epsR: 4.4, tanD: 0.02, pMm: 8.0, thetaMaxDeg: 45 });
+  assert.equal(syn.gate.feasible, true);
+  assert.ok(syn.tandem.peakAtF0 > 0.995, `Tandem peak at f0 should be ~100%, got ${syn.tandem.peakAtF0}`);
+  assert.ok(syn.naive.peakAtF0 < syn.tandem.peakAtF0 - 0.05, `Expected Naive averaging trap degradation, got naive=${syn.naive.peakAtF0}`);
+
+  // 200-trial Monte-Carlo yield & percentile ordering (p05 <= p50 <= p95)
+  const mc = runMonteCarloAudit({ config: syn.tandem.config, f0GHz: 10.0, nTrials: 200, tolEpsPct: 3.0, tolHPct: 2.5, tolRlcPct: 4.0 });
+  assert.equal(mc.nTrials, 200);
+  assert.ok(mc.yieldPct >= 0 && mc.yieldPct <= 100);
+  for (let i = 0; i < mc.freqs.length; i++) {
+    assert.ok(mc.p05[i] <= mc.p50[i] + 1e-9 && mc.p50[i] <= mc.p95[i] + 1e-9);
+  }
+
+  // VNA finite-array foreshortening check (L15): at 10 GHz (lambda = 3.0 cm), 45 deg -> L_min = 24 / 0.7071 = 33.94 cm
+  const vna = computeVnaValidationPlan({ f0GHz: 10.0, bwGHz: 1.4, panelCm: 30, thetaMaxDeg: 45 });
+  const expectedLmin = (8 * (C0 / 10e9) * 100) / Math.cos((45 * Math.PI) / 180);
+  assert.ok(Math.abs(vna.minPanelCmAtThetaMax - expectedLmin) < 1e-6);
+  assert.equal(vna.panelPass, false); // 30 cm < 33.94 cm
+}
+
 if (emitJson) {
   console.log(JSON.stringify(samples));
 } else {
-  console.log(`PASS: All MetaLab physics invariants, Rozanov causal bounds & 6 preset calibrations verified (${samples.length} sample points).`);
+  console.log(`PASS: All MetaLab v2.0 physics invariants (Labs 1-3 ECM/Rozanov, Lab 4 RIS/6G, Lab 5 Inverse/MC/VNA) verified (${samples.length} ECM sample points).`);
 }

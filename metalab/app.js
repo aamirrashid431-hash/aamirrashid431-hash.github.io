@@ -12,6 +12,8 @@ import { PRESETS, getPresetById, clonePresetState } from "./presets.js";
 import { SpectrumChart } from "./charts.js";
 import { SmithChart } from "./smith-chart.js";
 import { StabilityHeatmap } from "./heatmap.js";
+import { initLab4Studio } from "./lab4-ris.js";
+import { initLab5Studio } from "./lab5-inverse-mc.js";
 
 const SUBSTRATE_SHORTCUTS = [
   { label: "Foam", epsR: 1.05, tanD: 0.001 },
@@ -490,11 +492,58 @@ function initMetaLab() {
     resizeTimer = setTimeout(() => renderAll(false), 120);
   });
 
-  // Initial render
+  // Initial render of Labs 1-3 panel
   syncControlsFromState();
   renderPresetInfo();
   renderBranchEditor();
   renderAll(true);
+
+  // Initialize Lab 4 (RIS & 6G Link) and Lab 5 (Inverse Design & Monte-Carlo VNA) Studios
+  const lab4Studio = initLab4Studio({ showToast });
+  const lab5Studio = initLab5Studio({ showToast });
+
+  const tabBtns = document.querySelectorAll("[data-studio-tab]");
+  const panels = {
+    ecm: document.getElementById("panel-ecm"),
+    lab4: document.getElementById("panel-lab4"),
+    lab5: document.getElementById("panel-lab5"),
+  };
+
+  function activateTab(tabKey, updateUrl = false) {
+    const key = panels[tabKey] ? tabKey : "ecm";
+    tabBtns.forEach((b) => {
+      const isActive = b.dataset.studioTab === key;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+    Object.entries(panels).forEach(([k, el]) => {
+      if (el) el.hidden = k !== key;
+    });
+
+    // Re-render newly visible canvases cleanly on next animation frame
+    requestAnimationFrame(() => {
+      if (key === "ecm") renderAll(false);
+      else if (key === "lab4") lab4Studio?.render();
+      else if (key === "lab5") lab5Studio?.render();
+    });
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (key === "ecm") url.searchParams.delete("tab");
+      else url.searchParams.set("tab", key);
+      window.history.replaceState(null, "", url.toString());
+    }
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.studioTab, true));
+  });
+
+  // Activate tab from ?tab=lab4 or ?tab=lab5 URL query parameter
+  const initialTab = new URLSearchParams(window.location.search).get("tab");
+  if (initialTab && panels[initialTab]) {
+    activateTab(initialTab, false);
+  }
 }
 
 if (document.readyState === "loading") {
