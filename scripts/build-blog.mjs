@@ -351,6 +351,7 @@ function sharedHeader(depthPrefix, activeBlog = true) {
           <li><a href="${depthPrefix}courses/">Courses</a></li>
           <li><a href="${depthPrefix}blog/"${activeBlog ? ' class="active"' : ""}>Blog</a></li>
           <li><a href="${depthPrefix}metalab/">MetaLab</a></li>
+          <li><a href="${SITE_URL}/metapedia/">MetaPedia</a></li>
           <li><a href="${depthPrefix}index.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -369,6 +370,7 @@ function sharedHeader(depthPrefix, activeBlog = true) {
       <a href="${depthPrefix}courses/">Courses</a>
       <a href="${depthPrefix}blog/">Blog</a>
       <a href="${depthPrefix}metalab/">MetaLab</a>
+      <a href="${SITE_URL}/metapedia/">MetaPedia</a>
       <a href="${depthPrefix}index.html#contact">Contact</a>
     </div>
   </header>`;
