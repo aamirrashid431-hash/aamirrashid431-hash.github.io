@@ -25,7 +25,7 @@ export const PRESETS = [
     fMax: 18.0,
     defaultTheta: 45,
     summary:
-      "Classic quarter-wave resistive absorber (Rs = 377 Ω/□) on a low-permittivity foam spacer (εr = 1.05, h = 7.31 mm) matched at 10 GHz at normal incidence. Drag θ from 0° to 60° to watch the cavity resonance blue-shift dramatically as round-trip phase drops by cos(θ).",
+      "Classic quarter-wave resistive absorber (Rs = 377 Ω/sq) on a low-permittivity foam spacer (εr = 1.05, h = 7.31 mm) matched at 10 GHz at normal incidence. Drag θ from 0° to 60° to watch the cavity resonance blue-shift dramatically as round-trip phase drops by cos(θ).",
     citation: null,
   },
   {

@@ -213,7 +213,7 @@ function initMetaLab() {
     pSlider.value = String(state.pMm);
     pValEl.textContent = `${state.pMm.toFixed(1)} mm`;
     rsSlider.value = String(state.rs);
-    rsValEl.textContent = `${Math.round(state.rs)} Ω/□`;
+    rsValEl.textContent = `${Math.round(state.rs)} Ω/sq`;
 
     modeBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.sheetMode === state.mode);
