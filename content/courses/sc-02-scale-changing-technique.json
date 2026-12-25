@@ -1,0 +1,466 @@
+{
+  "code": "SC-02",
+  "slug": "scale-changing-technique",
+  "series": "Short Course",
+  "seriesCode": "SC",
+  "status": "Available",
+  "year": "2026",
+  "workloadIso": "PT21H",
+  "title": "Computational Electromagnetics & the Scale-Changing Technique (SCT)",
+  "subtitle": "18-Hour Intensive Short Course (Modules M1–M6) + Mathematical Physics Primer (Module M0)",
+  "summary": "A mathematically rigorous computational electromagnetics short course progressing from Hilbert/Sobolev spaces, dyadic Green's functions, and MoM-GEC to the Scale-Changing Technique (SCT)—covering 1D pre-fractals, oblique slotted-patch & 2^K RF-MEMS reflectarrays, O(log₂ N) 1D bifurcation mutual coupling, 2D quadtree horn-fed finite arrays, and 6G Neural-SCT.",
+  "instructor": "Dr. Aamir Rashid, PhD (INP Toulouse / LAAS-CNRS)",
+  "affiliation": "Faculty of Electronics and Electrical Engineering, UET Taxila",
+  "duration": "18 Hours Core (6 × 3 h) + 3 h M0 Primer",
+  "level": "Graduate (MSc / PhD), Senior Undergraduate & CEM / Antenna Engineers",
+  "scheduleNote": "Self-paced open courseware · Modular 6 × 3 h intensive delivery (2 h theory & derivations + 1 h Python/Colab lab)",
+  "boundsRangeLabel": "F01–F03 & N01–N10",
+  "limitsNavLabel": "05 Laws & Bounds",
+  "limitsHeading": "Foundational EM Laws & Numerical Bounds Registry",
+  "modulesIntro": "Begin with <strong>Module M0</strong> for Hilbert-space bra–ket algebra, IEEE e<sup>+jωt</sup> branch cuts, and the four virtual waveguides, then progress through core Modules <strong>M1–M6</strong>. Every module includes vector-math PDF lecture notes, 400-DPI KaTeX PPTX slide decks, and 1-click self-contained Google Colab notebooks.",
+  "labsIntro": "All seven 60-minute labs pair pre-lab analytical derivations with self-contained <strong>Python / Google Colab</strong> notebooks verified against analytical Marcuvitz formulas, Ansys HFSS, Altair FEKO, and Dr. Rashid's INP Toulouse PhD dissertation. Printable worksheets and the unified 100-point PEC/OBE rubric are included in the Student Lab Manual.",
+  "primaryWorkbench": {
+    "label": "Launch Capstone Lab 6 in Colab",
+    "href": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb",
+    "external": true
+  },
+  "hubSecondaryCta": {
+    "label": "Master Book (57 pp) ↓",
+    "href": "scale-changing-technique/materials/book/SC-02_Master_Course_Book.pdf",
+    "download": true
+  },
+  "homeSecondaryCta": {
+    "label": "Master Book ↓",
+    "href": "courses/scale-changing-technique/materials/book/SC-02_Master_Course_Book.pdf"
+  },
+  "tags": [
+    "Scale-Changing Technique",
+    "Computational EM",
+    "MoM-GEC",
+    "Reflectarrays",
+    "RF-MEMS",
+    "6G Neural-SCT"
+  ],
+  "clos": [
+    {
+      "code": "CLO-0",
+      "bloom": "Apply (C3)",
+      "module": "M0",
+      "statement": "Manipulate tangential EM fields in Hilbert/Sobolev bra–ket notation, enforce IEEE e^(+jωt) passivity and reciprocity (F01–F02), construct all four canonical virtual-waveguide bases (memm, meme, mmmm, pppp), and apply Kurokawa power waves and Schur-complement reductions."
+    },
+    {
+      "code": "CLO-1",
+      "bloom": "Analyze (C4)",
+      "module": "M1",
+      "statement": "Formulate spatial and spectral EFIE/MFIE/CFIE operators via surface equivalence and dyadic Green's functions, apply Rumsey's variational stationarity (F03), and prove the multi-scale mesh & CFL breakdown of classical CEM solvers (N01)."
+    },
+    {
+      "code": "CLO-2",
+      "bloom": "Apply / Analyze (C4)",
+      "module": "M2",
+      "statement": "Construct MoM-GEC virtual-source circuits with Complementary Domain Orthogonality (N03), derive singularity-free analytical sinc overlap integrals, and eliminate Relative Convergence via the Lee–Jones–Campbell law (N04)."
+    },
+    {
+      "code": "CLO-3",
+      "bloom": "Derive / Evaluate (C5)",
+      "module": "M3–M4",
+      "statement": "Derive the universal hybrid Scale-Changing Network [M_{s,s−1}], prove 2-SCN local-edit invariance and oblique Kurokawa cross-pol phase decoupling (N05, N08), and execute millisecond 2^K RF-MEMS combinatorial sweeps."
+    },
+    {
+      "code": "CLO-4",
+      "bloom": "Design / Create (C6)",
+      "module": "M5–M6",
+      "statement": "Synthesize O(log₂ N) 1D binary-tree and 2D quadtree finite non-uniform arrays with inversion-free Schur stabilization (N06–N07), compute reciprocal spectral [Z_g] integrals (N09), model offset pyramidal horn scattering, and architect 6G Neural-SCT workflows (N10)."
+    }
+  ],
+  "downloads": [
+    {
+      "title": "Master Compiled Course Book",
+      "badge": "57 pp · PDF",
+      "path": "materials/book/SC-02_Master_Course_Book.pdf",
+      "description": "Complete compiled monograph covering Chapters 0–6, 13 high-resolution 300-DPI schematics & solver plots, worked derivations, Thesis/HFSS/FEKO benchmark tables, and 28 canonical references."
+    },
+    {
+      "title": "Student Lab Manual & Printable Worksheets",
+      "badge": "16 pp · PDF",
+      "path": "materials/manuals/SC-02_Student_Lab_Manual_and_Worksheets.pdf",
+      "description": "Duplex-aligned printable laboratory manual covering Labs 0–6 with Pre-Lab derivations, guided Colab protocols, fill-in benchmark tables, and a unified 100-point PEC/OBE grading rubric."
+    },
+    {
+      "title": "2-Page Quick-Reference Formula & Bounds Cheat Sheet",
+      "badge": "2 pp · PDF",
+      "path": "materials/manuals/SC-02_2Page_Formula_and_Bounds_Cheat_Sheet.pdf",
+      "description": "Front: governing equations across Modules M0–M6 and all 4 virtual-waveguide modal bases. Back: complete F01–N10 laws & bounds registry plus the 60-second SCT convergence debugging protocol."
+    },
+    {
+      "title": "Verified Python SCT Solver Kernel (sct_core.py)",
+      "badge": "Python · Open Library",
+      "path": "materials/notebooks/sct_core.py",
+      "description": "Clean, modular NumPy/SciPy reference implementation of modal bases, analytical sinc overlaps, hybrid SCNs, inversion-free Schur cascades, Kurokawa power waves, and spectral [Z_g] quadrature."
+    }
+  ],
+  "modules": [
+    {
+      "code": "M0",
+      "num": 0,
+      "kind": "primer",
+      "kindLabel": "Prerequisite Primer",
+      "title": "Mathematical Physics & Guided-Wave Machinery for CEM",
+      "duration": "Pre-Course Primer · 3h (2h Theory + 1h Lab 0)",
+      "abstract": "Establishes the exact mathematical grammar used throughout SC-02: Hilbert/Sobolev tangential field spaces, Baudrand & Aubert's Dirac bra–ket operator notation, IEEE e^(+jωt) branch cuts, Poynting passivity and Lorentz reciprocity, the four canonical virtual waveguides (memm, meme, mmmm, pppp), Kurokawa power waves, and Schur-complement multiport reduction.",
+      "sections": [
+        "0.1 Hilbert/Sobolev Spaces & Dirac Bra–Ket Operator Algebra (C01)",
+        "0.2 Time-Harmonic Maxwell Equations, IEEE e^(+jωt) Convention & Branch Cuts (C02)",
+        "0.3 Complex Poynting Theorem, Passivity & Lorentz Reciprocity (C03)",
+        "0.4 Transverse–Longitudinal TE/TM Waveguide Decomposition (C04)",
+        "0.5 Four Canonical Virtual Waveguides & Grounded-Substrate Admittances (C05)",
+        "0.6 Kurokawa Generalized Power Waves & Schur-Complement Reduction (C06, C07)"
+      ],
+      "limits": [
+        { "id": "F01", "label": "Passivity & Energy Conservation (Z + Zᴴ ⪰ 0, ‖S‖₂ ≤ 1)" },
+        { "id": "F02", "label": "Lorentz Reciprocity (Z = Zᵀ, S = Sᵀ)" },
+        { "id": "F03", "label": "Rumsey Variational Stationarity (Galerkin Quadratic Accuracy)" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_00_Math_Physics_and_Waveguide_Modal_Bases.pdf",
+        "slidesPptx": "materials/slides/Module_00_Math_Physics_and_Waveguide_Modal_Bases_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_00_EM_Waveguide_Modal_Bases_and_Orthonormality.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_00_EM_Waveguide_Modal_Bases_and_Orthonormality.ipynb"
+      },
+      "lab": {
+        "code": "Lab 0",
+        "badge": "Diagnostic Lab · 60 min · 10 pts",
+        "graded": false,
+        "title": "Virtual-Waveguide Modal Bases, Orthonormality & Power Waves",
+        "steps": [
+          "Construct discrete orthonormal TE/TM/TEM eigenfunctions for all four canonical virtual waveguides (memm, meme, mmmm, pppp) on a 12×12 mm cross-section and verify Gram-matrix accuracy ‖G − I‖_F < 10⁻¹⁴.",
+          "Sweep frequency 5–25 GHz to audit IEEE e^(+jωt) evanescent decay rates (confirming 23.6 dB for n=2 and 52.8 dB for n=4 across d_sep = 6 mm at 12.5 GHz) and reactive TE (inductive) vs. TM (capacitive) admittance signs.",
+          "Compare voltage-wave S_V vs. Kurokawa power-wave S_pow at oblique incidence θ = 45° on a lossless coupled load, witnessing S_V norm blow-up (1.246 > 1) vs. exact Kurokawa unitarity (1.000000) and reciprocity."
+        ]
+      }
+    },
+    {
+      "code": "M1",
+      "num": 1,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "CEM Foundations, Integral Equations & the Multi-Scale Barrier",
+      "duration": "Hours 1–3 · 2h Theory + 1h Lab 1",
+      "abstract": "Develops Love's Surface Equivalence Principle, spatial and 2D spectral dyadic Green's functions, EFIE/MFIE/CFIE integral operators, and Galerkin Method of Moments—before proving quantitatively why monolithic MoM, FEM, FDTD, and MLFMA hit an insurmountable O((L/δ)³) mesh, conditioning, and CFL time-step barrier on multi-scale antennas and metasurfaces (Law N01).",
+      "sections": [
+        "1.1 Love's Surface Equivalence Principle for Thin Sheets & Apertures (C08)",
+        "1.2 Spatial & Spectral Dyadic Green's Functions (C09)",
+        "1.3 Surface Integral Equations (EFIE, MFIE, CFIE) & Spectral-Domain Approach (C10, C11)",
+        "1.4 Method of Weighted Residuals, Galerkin MoM & Rumsey Stationarity (C12, F03)",
+        "1.5 Classical CEM Complexity (FEM, FDTD, MoM, MLFMA) & The Multi-Scale Barrier (C13–C15, N01)"
+      ],
+      "limits": [
+        { "id": "F03", "label": "Rumsey Variational Stationarity" },
+        { "id": "N01", "label": "Multi-Scale Mesh, Conditioning & CFL Time-Step Bottleneck" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_01_CEM_Foundations_Integral_Equations_and_MultiScale_Barrier.pdf",
+        "slidesPptx": "materials/slides/Module_01_CEM_Foundations_Integral_Equations_and_MultiScale_Barrier_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_01_Classical_MoM_Iris_and_MultiScale_Breakdown.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_01_Classical_MoM_Iris_and_MultiScale_Breakdown.ipynb"
+      },
+      "lab": {
+        "code": "Lab 1",
+        "badge": "Graded Lab · 60 min · 15 pts",
+        "graded": true,
+        "title": "Classical MoM 1D Iris, Edge Singularities & Multi-Scale Breakdown",
+        "steps": [
+          "Solve the Galerkin EFIE for a 1D thin metallic inductive iris (a = 10 mm, w = 2 mm, 10 GHz) and validate converged inductance against Marcuvitz's analytical waveguide benchmark within < 0.3%.",
+          "Reconstruct transverse near-fields |E_y(x, z)| across z/a ∈ [0, 0.5] to observe the Meixner 1/√r edge singularity and confirm > 30 dB spatial decay by z = 0.35a—physically motivating scale isolation.",
+          "Sweep geometric aspect ratio a/w from 2:1 to 100:1 under a fixed macro discretization budget to measure Law N01 condition-number explosion κ(Z) and inductance degradation."
+        ]
+      }
+    },
+    {
+      "code": "M2",
+      "num": 2,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "MoM-GEC, Virtual Sources, Inner Products & Relative Convergence",
+      "duration": "Hours 4–6 · 2h Theory + 1h Lab 2",
+      "abstract": "Introduces Baudrand & Aubert's Method of Moments combined with Generalized Equivalent Circuits (MoM-GEC)—translating boundary-value integral equations into Kirchhoff circuit diagrams with Real and Virtual Sources, proving Complementary Domain Orthogonality (N03), replacing legacy 0/0 inner-product hacks with exact analytical sinc expressions, and mapping the Lee–Jones–Campbell Relative Convergence Law (N04).",
+      "sections": [
+        "2.1 Generalized Equivalent Circuits (GEC) & Real vs. Virtual Sources (C16–C18)",
+        "2.2 Complementary Domain Orthogonality & Galerkin System Assembly (C19, N03)",
+        "2.3 Whole-Domain vs. Subsectional Bases & Singularity-Free Analytical Sinc Overlaps (C20, C21)",
+        "2.4 Relative Convergence Phenomenon & Lee–Jones–Campbell Law (C22, C23, N04)"
+      ],
+      "limits": [
+        { "id": "N02", "label": "Basis Completeness & Edge-Singularity Convergence" },
+        { "id": "N03", "label": "Complementary Domain Orthogonality (⟨E_v | J_dual⟩ = 0)" },
+        { "id": "N04", "label": "Lee–Jones–Campbell Relative Convergence (Q_v/M_v ≥ 1.5 a/w)" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_02_MoM_GEC_Virtual_Sources_and_Relative_Convergence.pdf",
+        "slidesPptx": "materials/slides/Module_02_MoM_GEC_Virtual_Sources_and_Relative_Convergence_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_02_MoM_GEC_Inner_Products_and_Relative_Convergence.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_02_MoM_GEC_Inner_Products_and_Relative_Convergence.ipynb"
+      },
+      "lab": {
+        "code": "Lab 2",
+        "badge": "Graded Lab · 60 min · 15 pts",
+        "graded": true,
+        "title": "MoM-GEC Analytical Sinc Inner Products & Relative Convergence",
+        "steps": [
+          "Verify exact analytical np.sinc() overlap integrals at α = 0 against adaptive numerical quadrature (< 10⁻¹⁵ error), eliminating legacy 15.00000001e-3 division-by-zero perturbation hacks.",
+          "Sweep the full 2D (M_v, Q_v) parameter plane on an a/w = 5 iris to visualize false-convergence plateaus below Q_v/M_v = 7.5 and exact Marcuvitz lock-in inside the Lee–Jones–Campbell safe wedge.",
+          "Run both aperture (E_v) and metallic-strip (J_v) dual GEC formulations to observe monotonic upper- and lower-bound variational bracketing (F03)."
+        ]
+      }
+    },
+    {
+      "code": "M3",
+      "num": 3,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Core Theory of the Scale-Changing Technique (SCT) & SCNs",
+      "duration": "Hours 7–9 · 2h Theory + 1h Lab 3",
+      "abstract": "Derives the complete Scale-Changing Technique from first principles: hierarchical nested domain partitioning, Active vs. Passive spectral splitting (N05), the universal hybrid Scale-Changing Network [M_{s,s−1}] with exact skew-Hermitian power balance, standard vs. inversion-free Schur cascading (N06), Phase 2 Insight #1 (exact 2-SCN local-edit invariance), and O(E) recursive modeling of Stage-7 Cantor pre-fractals.",
+      "sections": [
+        "3.1 Hierarchical Nested Multi-Scale Domain Partitioning (C24)",
+        "3.2 Active vs. Passive Modal Spectrum & Weak Cross-Scale Coupling (C25, C26, N05)",
+        "3.3 Derivation of Scale-Changing Sources & Hybrid SCN Matrix [M_{s,s−1}] (C27, C28)",
+        "3.4 Network Cascading, Inversion-Free Schur & 2-SCN Local-Edit Invariance (C29, C30, N06)",
+        "3.5 Recursive Self-Similar Cascading: 1D Pre-Fractal Cantor Iris (C31)"
+      ],
+      "limits": [
+        { "id": "N05", "label": "Active-Mode Truncation Criterion (α_{N_a} d_sep ≳ 3–4)" },
+        { "id": "N06", "label": "Inversion-Free Schur Conditioning Stability" },
+        { "id": "N08", "label": "Moderate Scale-Step Aspect Ratio Discipline (2–4×)" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_03_Core_SCT_Active_Passive_Modes_and_SCNs.pdf",
+        "slidesPptx": "materials/slides/Module_03_Core_SCT_Active_Passive_Modes_and_SCNs_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_03_1D_Cantor_Iris_Recursive_SCN_Cascade.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_03_1D_Cantor_Iris_Recursive_SCN_Cascade.ipynb"
+      },
+      "lab": {
+        "code": "Lab 3",
+        "badge": "Graded Lab · 60 min · 15 pts",
+        "graded": true,
+        "title": "1D Cantor Pre-Fractal Recursive SCN Cascade & 2-SCN Invariance",
+        "steps": [
+          "Assemble the 1-to-2 symmetric Cantor SCN [M] (r = 1/3) and verify M₁₁ = 0 and lossless skew-Hermitian symmetry ‖M₂₁ + M₁₂ᴴ‖_F = 0 identically.",
+          "Execute recursive O(E) cascading from Stage E = 1 to Stage E = 7 (128 strips, 2187:1 aspect ratio) in < 2 ms using constant 8×8 active-mode matrices, and audit N_a convergence via Law N05.",
+          "Verify Phase 2 Analytical Insight #1 (Exact 2-SCN Local-Edit Invariance): alter bottom-scale load Y_0 without recomputing upper SCNs and confirm direct composition matches to < 10⁻¹⁴."
+        ]
+      }
+    },
+    {
+      "code": "M4",
+      "num": 4,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "SCT for Infinite Periodic & Active MEMS Reconfigurable Unit Cells",
+      "duration": "Hours 10–12 · 2h Theory + 1h Lab 4",
+      "abstract": "Applies 3-scale SCT to industrial 12.5 GHz slotted-patch reflectarray unit cells under arbitrary oblique incidence (θ, φ) on thin multilayer dielectric/air-gap stacks—validating all 9 Thesis & Ansys HFSS oblique benchmarks, proving Phase 2 Insight #2 (exact ±90° TE/TM oblique cross-polarization phase decoupling), and embedding K lumped RF-MEMS switches for sub-second 2^K combinatorial state sweeping.",
+      "sections": [
+        "4.1 Infinite-Array Floquet Equivalence & Oblique Power-Wave S-Parameters (C32, C36)",
+        "4.2 3-Scale Slotted-Patch Decomposition & Invariant Multipole [Z_ant] (C33, C34)",
+        "4.3 Verified 9-Case Normal & Oblique Reflectarray Benchmarks (C35, C36, C39)",
+        "4.4 Lumped RF-MEMS Embedding & Fast 2^K Combinatorial State Sweeping (C37, C38)"
+      ],
+      "limits": [
+        { "id": "F01", "label": "Oblique Kurokawa Power-Wave Unitarity (‖S_pow‖₂ = 1)" },
+        { "id": "F02", "label": "Cross-Polarization Symmetry & Exact ±90° Phase Lock (Insight #2)" },
+        { "id": "N05", "label": "2D Floquet Active-Mode Convergence (N_a = 15–25)" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_04_Periodic_Slotted_Patch_and_Active_MEMS_Unit_Cells.pdf",
+        "slidesPptx": "materials/slides/Module_04_Periodic_Slotted_Patch_and_Active_MEMS_Unit_Cells_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_04_Slotted_Patch_and_Active_MEMS_Reflectarray_Cell.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_04_Slotted_Patch_and_Active_MEMS_Reflectarray_Cell.ipynb"
+      },
+      "lab": {
+        "code": "Lab 4",
+        "badge": "Graded Lab · 60 min · 15 pts",
+        "graded": true,
+        "title": "3-Scale Slotted-Patch Unit Cell, Oblique Cross-Pol & 2^K RF-MEMS",
+        "steps": [
+          "Model the 12.5 GHz grounded slotted-patch cell (0.1 mm ε_r=3.38 over 4.0 mm air gap) analytically and sweep slot length L_s to reproduce the 335° reflectarray phase S-curve.",
+          "Run oblique diagonal incidence (θ = 30°, φ = 45°), verify Kurokawa power-wave unitarity |‖S_pow‖₂ − 1| < 10⁻¹⁴, and confirm Phase 2 Insight #2 (exact ±90.00° cross-pol phase split).",
+          "Embed K = 10 lumped RF-MEMS switches (C_up = 40 fF, R_on = 1.5 Ω) via invariant [Z_ant], sweep all 1024 binary states in < 25 ms, and select optimal low-loss 2-bit phase states."
+        ]
+      }
+    },
+    {
+      "code": "M5",
+      "num": 5,
+      "kind": "core",
+      "kindLabel": "Core Module",
+      "title": "Inter-Cellular Mutual Coupling, Bifurcation SCNs & Finite 1D Arrays",
+      "duration": "Hours 13–15 · 2h Theory + 1h Lab 5",
+      "abstract": "Breaks free from the Local Periodic Approximation (LPA) by deriving the 1-to-2 Bifurcation SCN and O(log₂ N) binary-tree cascade for completely non-uniform finite 1D arrays (Law N07). Features Phase 2 Numerical Insight #3: slashing high-N_a condition numbers by 15 orders of magnitude (5.78×10¹⁸ → 2.36×10³) via inversion-free Schur cascading plus exact top-scale 2Y_TE mode termination—matching Ansys HFSS across 1–32 cells at >5,000× speedup.",
+      "sections": [
+        "5.1 Breakdown of the Local Periodic Approximation (LPA) & Surrounded-Element Models (C40)",
+        "5.2 The 1-to-2 Bifurcation SCN & Inter-Cellular Mutual Coupling Block M₂₂^{LR} (C41–C43)",
+        "5.3 Binary-Tree Cascading (S = log₂ N) & Non-Uniform 1D Strip Benchmarks (C44–C46, N07)",
+        "5.4 High-N_a Ill-Conditioning Rescue, Top-Scale 2Y_TE Termination & Padé/CG (C47, N06)"
+      ],
+      "limits": [
+        { "id": "N06", "label": "Inversion-Free Schur Cascade (15-Order κ Stabilization)" },
+        { "id": "N07", "label": "Logarithmic Binary-Tree Depth (S = log₂ N Unique SCNs)" },
+        { "id": "N08", "label": "2:1 Binary Pairing Scale-Ratio Moderation" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_05_InterCellular_Coupling_Bifurcation_SCNs_and_1D_Arrays.pdf",
+        "slidesPptx": "materials/slides/Module_05_InterCellular_Coupling_Bifurcation_SCNs_and_1D_Arrays_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_05_1D_Bifurcation_SCT_Mutual_Coupling_and_NonUniform_Arrays.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_05_1D_Bifurcation_SCT_Mutual_Coupling_and_NonUniform_Arrays.ipynb"
+      },
+      "lab": {
+        "code": "Lab 5",
+        "badge": "Graded Lab · 60 min · 15 pts",
+        "graded": true,
+        "title": "1D Binary-Tree Bifurcation SCT, Coupling & Conditioning Rescue",
+        "steps": [
+          "Audit naive inv(Y_sn) vs. inversion-free Schur cascading across N_a = 2 → 20 on thin 1 mm strips, reproducing the 15-order condition-number drop (5.78×10¹⁸ → 2.36×10³).",
+          "Cascade N = 1, 2, 4, 8, 16, and 32 cells with exact top-scale 2Y_TE higher-order mode termination to match Thesis Table II.2 HFSS inductances (0.29 nH at 16 cells, 0.15 nH at 32 cells in 10.2 ms vs. 53 s HFSS).",
+          "Randomize all 16 strip widths and quantify the severe LPA phase/inductance error incurred when setting the coupling block M₂₂^{LR} = 0."
+        ]
+      }
+    },
+    {
+      "code": "M6",
+      "num": 6,
+      "kind": "core",
+      "kindLabel": "Capstone Module",
+      "title": "2D Quadtree Arrays, Spectral Scattering, Horn Feeds & 6G Frontiers",
+      "duration": "Hours 16–18 · 2h Theory + 1h Capstone Lab 6",
+      "abstract": "Generalizes SCT to finite non-uniform 2D arrays via 1-to-4 quadtree SCNs and couples the finite aperture to open 3D free space through the spectral Parseval impedance matrix [Z_g] (Law N09). Models realistic offset inclined pyramidal horn illumination (d = 660 mm, α = 6.5°) matching Altair FEKO bistatic scattering patterns, and charts active frontiers in thick metallic-grid FSS radomes, parallel HPC SCT, and 6G Physics-Informed Neural-SCT (Law N10).",
+      "sections": [
+        "6.1 2D Quadtree (1-to-4) SCN & Geometric Redundancy Compression (C48, C49)",
+        "6.2 Global Free-Space Scattering ([Z_s] + [Z_g])I = V_inc & Spectral [Z_g] via Parseval (C50–C52, N09)",
+        "6.3 Offset Inclined Pyramidal Horn Illumination & Far-Field Pattern Synthesis (C53, C54)",
+        "6.4 Thick Finite Metallic-Grid FSS, Parallel HPC SCT & 6G Neural-SCT Frontiers (C55, C56, N10)"
+      ],
+      "limits": [
+        { "id": "F02", "label": "Spectral [Z_g] Machine-Precision Reciprocity (6×10⁻¹⁶)" },
+        { "id": "N09", "label": "Polar Spectral Branch-Cut & Singularity Substitution" },
+        { "id": "N10", "label": "Matrix-Reuse Invariance Across Feeds & 6G RIS States" }
+      ],
+      "materials": {
+        "notesPdf": "materials/notes/Module_06_2D_Quadtree_Arrays_Spectral_Scattering_and_Horn_Feeds.pdf",
+        "slidesPptx": "materials/slides/Module_06_2D_Quadtree_Arrays_Spectral_Scattering_and_Horn_Feeds_Slides.pptx",
+        "notebookPath": "materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb",
+        "colabUrl": "https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb"
+      },
+      "lab": {
+        "code": "Lab 6",
+        "badge": "Capstone Lab · 60 min · 15 pts",
+        "graded": true,
+        "title": "2D Quadtree Array, Spectral [Z_g] & Offset Horn Scattering",
+        "steps": [
+          "Evaluate spectral [Z_g] in polar (k_ρ, φ) coordinates via sin α / cosh u branch-point substitutions; compare buggy endpoint=True (4.5% asymmetry) vs. fixed endpoint=False (6×10⁻¹⁶ reciprocity error).",
+          "Assemble the 2-level 2D quadtree for a 12.5 GHz finite 4×4 uniform & non-uniform reflectarray and illuminate with the offset inclined pyramidal horn (d = 660 mm, offset 67.2 mm, α = 6.5°).",
+          "Solve ([Z_s] + [Z_g])I = V_inc, synthesize bistatic patterns (verifying 0.00° symmetric H-plane and −5.50° E-plane specular shift matching FEKO), and benchmark Law N10 10-feed reuse in < 5 ms."
+        ]
+      }
+    }
+  ],
+  "limitsNote": "Foundational Laws F01–F03 govern every electromagnetic solver under the IEEE e^(+jωt) convention, while Numerical & Multi-Scale Bounds N01–N10 encode the exact stability, convergence, conditioning, and reuse criteria verified across Dr. Rashid's PhD dissertation and SC-02 Labs 0–6.",
+  "limitsRegistry": [
+    {
+      "id": "F01",
+      "name": "Passivity & Complex Poynting Balance",
+      "module": "M0, M4",
+      "formula": "Z + Zᴴ ⪰ 0,   I − SᴴS ⪰ 0   (‖S_pow‖₂ ≤ 1; γ = +α > 0 below cutoff)",
+      "benchmark": "Flipping evanescent γ or skipping Kurokawa power waves immediately triggers unphysical gain (‖S‖₂ > 1)."
+    },
+    {
+      "id": "F02",
+      "name": "Lorentz Reciprocity & Complex Symmetry",
+      "module": "M0, M4, M6",
+      "formula": "Z = Zᵀ,   S_pow = S_powᵀ   (NOT Hermitian!);   ‖Z_g − Z_gᵀ‖_F / ‖Z_g‖_F < 10⁻¹²",
+      "benchmark": "Automated unit test that caught Lab 6's 4.5% azimuthal endpoint=True bug and drops it to 6×10⁻¹⁶."
+    },
+    {
+      "id": "F03",
+      "name": "Rumsey Variational Stationarity",
+      "module": "M0, M1, M2",
+      "formula": "Galerkin testing (w_m = b_m)  ⇒  δZ_in = O(‖δJ‖²)   (quadratic accuracy)",
+      "benchmark": "Dual E_v and J_v GEC formulations bracket exact lossless iris inductance monotonically from above and below."
+    },
+    {
+      "id": "N01",
+      "name": "Multi-Scale Mesh & CFL Bottleneck",
+      "module": "M1",
+      "formula": "N_2D ∝ (L/δ_min)²,   T_MoM ∝ O(N³),   Δt_FDTD ≤ δ_min / (c₀√3)",
+      "benchmark": "One 25 μm MEMS gap inside a 12 mm cell causes a 96× FDTD CFL slowdown and > 6 TB uniform MoM matrix."
+    },
+    {
+      "id": "N02",
+      "name": "Basis Completeness & Edge Singularity",
+      "module": "M2",
+      "formula": "E_t, J_s ∼ r^(−1/2) near knife edges;  analytic sinc() eliminates 0/0 NaNs",
+      "benchmark": "Edge-aware whole-domain trial bases converge in M_v = 5–15 functions vs. hundreds of pulse cells."
+    },
+    {
+      "id": "N03",
+      "name": "Complementary Domain Orthogonality",
+      "module": "M2",
+      "formula": "⟨E_v | J_dual⟩ = ∬_{S ∩ M} E_v* · J_dual dS = 0 identically (S ∩ M = ∅)",
+      "benchmark": "Eliminates unknown reaction currents without computing them, yielding compact M_v × M_v Galerkin systems."
+    },
+    {
+      "id": "N04",
+      "name": "Lee–Jones–Campbell Relative Convergence",
+      "module": "M2, M3",
+      "formula": "Q_v / M_v ≥ 1.5 (a / w)   [2D: Q_x/M_x ≥ 1.5 a/w_x, Q_y/M_y ≥ 1.5 b/w_y]",
+      "benchmark": "On an a/w = 5 iris, (M_v=20, Q_v=30) yields a 34% false plateau; (10, 100) snaps to < 0.25% error."
+    },
+    {
+      "id": "N05",
+      "name": "Active-Mode Truncation Criterion",
+      "module": "M3, M4",
+      "formula": "α_{N_a, s} · d_sep ≳ 3–4 Np  (> 26–35 dB cross-scale evanescent decay)",
+      "benchmark": "Mode n=4 decays 52.8 dB across 6 mm at 12.5 GHz; N_a = 8 (1D) or 15–25 (2D) gives < 1% error."
+    },
+    {
+      "id": "N06",
+      "name": "Inversion-Free Schur Cascade Stability",
+      "module": "M3, M5",
+      "formula": "Y_s = M₁₂ Y_{sn} (I + M₂₂ Y_{sn})⁻¹ M₁₂ᴴ   (never invert singular Y_{sn}!)",
+      "benchmark": "Lab 5 Insight #3: cuts thin-strip κ at N_a=20 from 5.78×10¹⁸ to 2.36×10³ (15-order rescue, zero approx.)."
+    },
+    {
+      "id": "N07",
+      "name": "Logarithmic Tree Depth Scaling",
+      "module": "M5, M6",
+      "formula": "1D Binary: S = log₂ N unique SCNs;   2D Quadtree: S = log₄(N²) = log₂ N",
+      "benchmark": "32-cell 1D array needs 5 SCNs (10.2 ms Python vs. 53 s HFSS = 5,200× speedup); 4096-cell RIS needs 6 SCNs."
+    },
+    {
+      "id": "N08",
+      "name": "Moderate Scale-Step Aspect Ratio",
+      "module": "M3, M4, M5",
+      "formula": "Keep adjacent step ratio a_s / a_{s−1} ≈ 2–4  (multilayer slabs analytic)",
+      "benchmark": "Prevents local LJC modal blow-up and handles 0.1 mm ε_r=3.38 skins over 4 mm air gaps analytically."
+    },
+    {
+      "id": "N09",
+      "name": "Spectral [Z_g] Branch-Cut & Polar Quadrature",
+      "module": "M6",
+      "formula": "k_ρ = k₀ sin α (Re[Z_g] ≻ 0);  k_ρ = k₀ cosh u (Im[Z_g]);  φ endpoint=False",
+      "benchmark": "Cancels the 1/k_z pole analytically at k_ρ = k₀ and enforces machine-precision 6×10⁻¹⁶ reciprocity."
+    },
+    {
+      "id": "N10",
+      "name": "Matrix-Reuse Invariance (MEMS & 6G RIS)",
+      "module": "M4, M6",
+      "formula": "Cache [Z_ant] library, SCNs [M_{s,s−1}], and [Z_g]; update only V_inc or Y_MEMS",
+      "benchmark": "Sweeps 1,024 RF-MEMS states in < 25 ms and 10 offset horn feed positions in < 5 ms (>120× RAM savings vs. FEKO)."
+    }
+  ],
+  "facultyPolicy": {
+    "heading": "Public Open Courseware & Faculty Examination Policy",
+    "body": "All student-facing learning materials for SC-02—including the 57-page Master Compiled Course Book, Module 0–6 Lecture Notes (PDF), 400-DPI KaTeX Slide Decks (PPTX), 16-page Student Lab Manual & Printable Worksheets, 2-Page Quick-Reference Formula & Bounds Cheat Sheet, verified Python solver library (sct_core.py), and 7 self-contained Google Colab notebooks—are openly shared here for graduate students, researchers, and RF/CEM engineers.",
+    "restrictedNote": "To preserve academic integrity for university and PEC/OBE certification courses, worked model solutions to the 28 module problems, verified lab answer keys, editable authoring source files, and the formal 100-mark certification examination pack are intentionally withheld from public release. Verified faculty wishing to adopt SC-02 may inquire via institutional email.",
+    "contactEmail": "aamir.rashid@uettaxila.edu.pk"
+  }
+}

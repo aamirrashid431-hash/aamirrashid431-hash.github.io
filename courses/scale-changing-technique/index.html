@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SC-02: Computational Electromagnetics &amp; the Scale-Changing Technique (SCT) — Dr. Aamir Rashid</title>
+  <meta name="description" content="A mathematically rigorous computational electromagnetics short course progressing from Hilbert/Sobolev spaces, dyadic Green&#39;s functions, and MoM-GEC to the Scale-Changing Technique (SCT)—covering 1D pre-fractals, oblique slotted-patch &amp; 2^K RF-MEMS reflectarrays, O(log₂ N) 1D bifurcation mutual coupling, 2D quadtree horn-fed finite arrays, and 6G Neural-SCT." />
+  <link rel="canonical" href="https://aamirrashid431-hash.github.io/courses/scale-changing-technique/" />
+  <meta property="og:title" content="SC-02: Computational Electromagnetics &amp; the Scale-Changing Technique (SCT)" />
+  <meta property="og:description" content="A mathematically rigorous computational electromagnetics short course progressing from Hilbert/Sobolev spaces, dyadic Green&#39;s functions, and MoM-GEC to the Scale-Changing Technique (SCT)—covering 1D pre-fractals, oblique slotted-patch &amp; 2^K RF-MEMS reflectarrays, O(log₂ N) 1D bifurcation mutual coupling, 2D quadtree horn-fed finite arrays, and 6G Neural-SCT." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aamirrashid431-hash.github.io/courses/scale-changing-technique/" />
+  <meta property="og:image" content="https://aamirrashid431-hash.github.io/courses/assets/og-sc-02-scale-changing-technique.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../courses.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "courseCode": "SC-02",
+  "name": "Computational Electromagnetics & the Scale-Changing Technique (SCT)",
+  "description": "A mathematically rigorous computational electromagnetics short course progressing from Hilbert/Sobolev spaces, dyadic Green's functions, and MoM-GEC to the Scale-Changing Technique (SCT)—covering 1D pre-fractals, oblique slotted-patch & 2^K RF-MEMS reflectarrays, O(log₂ N) 1D bifurcation mutual coupling, 2D quadtree horn-fed finite arrays, and 6G Neural-SCT.",
+  "url": "https://aamirrashid431-hash.github.io/courses/scale-changing-technique/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "Organization",
+    "name": "University of Engineering and Technology (UET) Taxila",
+    "sameAs": "https://web.uettaxila.edu.pk/"
+  },
+  "instructor": {
+    "@type": "Person",
+    "name": "Dr. Aamir Rashid",
+    "url": "https://aamirrashid431-hash.github.io"
+  },
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "PT21H"
+  }
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html#overview" class="brand" aria-label="Dr. Aamir Rashid Home">
+        <span class="brand-name">Dr. Aamir Rashid</span>
+        <span class="brand-sub">UET Taxila · Faculty of Electronics and Electrical Engineering</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../../index.html#overview">Overview</a></li>
+          <li><a href="../../index.html#research">Research</a></li>
+          <li><a href="../../index.html#publications">Publications</a></li>
+          <li><a href="../../index.html#teaching">Teaching</a></li>
+          <li><a href="../../index.html#experience">Experience</a></li>
+          <li><a href="../../courses/" class="active">Courses</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="../../metalab/">MetaLab</a></li>
+          <li><a href="../../metapedia/">MetaPedia</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="../../index.html#overview">Overview</a>
+      <a href="../../index.html#research">Research</a>
+      <a href="../../index.html#publications">Publications</a>
+      <a href="../../index.html#teaching">Teaching</a>
+      <a href="../../index.html#experience">Experience</a>
+      <a href="../../courses/">Courses</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../metalab/">MetaLab</a>
+      <a href="../../metapedia/">MetaPedia</a>
+      <a href="../../index.html#contact">Contact</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb-bar">
+    <div class="container breadcrumb-inner">
+      <a href="../../index.html#overview">Home</a>
+      <span>/</span>
+      <a href="../">Courses</a>
+      <span>/</span>
+      <span>SC-02 · Short Course</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Course Hero -->
+    <section class="course-detail-hero">
+      <div class="container">
+        <div class="course-card-badges">
+          <span class="course-code-badge">SC-02</span>
+          <span class="course-series-pill">Short Course</span>
+          <span class="course-status-pill">Available · Open Student Kit</span>
+        </div>
+        <h1>Computational Electromagnetics &amp; the Scale-Changing Technique (SCT)</h1>
+        <p class="course-detail-subtitle">18-Hour Intensive Short Course (Modules M1–M6) + Mathematical Physics Primer (Module M0)</p>
+        <p class="course-detail-summary">A mathematically rigorous computational electromagnetics short course progressing from Hilbert/Sobolev spaces, dyadic Green&#39;s functions, and MoM-GEC to the Scale-Changing Technique (SCT)—covering 1D pre-fractals, oblique slotted-patch &amp; 2<sup>K</sup> RF-MEMS reflectarrays, O(log₂ N) 1D bifurcation mutual coupling, 2D quadtree horn-fed finite arrays, and 6G Neural-SCT.</p>
+
+        <div class="course-detail-stats" aria-label="Course key figures">
+          <div class="course-stat-box">
+            <span class="val">7 Modules</span>
+            <span class="lbl">M0 Primer + M1–M6 Core</span>
+          </div>
+          <div class="course-stat-box">
+            <span class="val">7 Labs</span>
+            <span class="lbl">Lab 0 + Labs 1–6</span>
+          </div>
+          <div class="course-stat-box">
+            <span class="val">13 Bounds</span>
+            <span class="lbl">F01–F03 &amp; N01–N10</span>
+          </div>
+          <div class="course-stat-box">
+            <span class="val">25 Files</span>
+            <span class="lbl">PDF · PPTX · Colab</span>
+          </div>
+        </div>
+
+        <div class="course-hero-actions">
+          <a class="btn btn-primary" href="materials/book/SC-02_Master_Course_Book.pdf" download>Download Master Book (4.8 MB) ↓</a>
+          <a class="btn btn-outline" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb" target="_blank" rel="noopener noreferrer">Launch Capstone Lab 6 in Colab →</a>
+          <a class="btn btn-outline" href="#course-pack">All Course Pack PDFs</a>
+          <a class="btn btn-outline" href="#modules">Jump to Modules (M0–M6)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Section Sub-Nav -->
+    <nav class="course-subnav" aria-label="Course sections">
+      <div class="container course-subnav-inner">
+        <a href="#overview-clos" class="active">01 Overview &amp; CLOs</a>
+        <a href="#course-pack">02 Course Pack</a>
+        <a href="#modules">03 Modules (M0–M6)</a>
+        <a href="#labs">04 Labs (Lab 0–6)</a>
+        <a href="#limits">05 Laws &amp; Bounds</a>
+        <a href="#policy">06 Faculty Policy</a>
+      </div>
+    </nav>
+
+    <!-- 01 Overview & CLOs -->
+    <section id="overview-clos" class="course-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">01 · Curriculum Overview &amp; OBE Alignment</p>
+            <h2 class="section-title">Course Details &amp; Learning Outcomes</h2>
+          </div>
+        </div>
+        <div class="course-overview-grid">
+          <aside class="course-meta-card">
+            <ul class="course-meta-list">
+              <li><strong>Course Identifier</strong>SC-02 · Short Course (2026)</li>
+              <li><strong>Instructor</strong>Dr. Aamir Rashid, PhD (INP Toulouse / LAAS-CNRS)</li>
+              <li><strong>Affiliation</strong>Faculty of Electronics and Electrical Engineering, UET Taxila</li>
+              <li><strong>Duration &amp; Structure</strong>18 Hours Core (6 × 3 h) + 3 h M0 Primer</li>
+              <li><strong>Target Audience</strong>Graduate (MSc / PhD), Senior Undergraduate &amp; CEM / Antenna Engineers</li>
+              <li><strong>Delivery Format</strong>Self-paced open courseware · Modular 6 × 3 h intensive delivery (2 h theory &amp; derivations + 1 h Python/Colab lab)</li>
+            </ul>
+          </aside>
+          <div class="clo-list" aria-label="Course Learning Outcomes">
+          <div class="clo-item">
+            <div class="clo-code-col">
+              <span class="clo-code">CLO-0</span>
+              <span class="clo-mod">M0</span>
+            </div>
+            <div class="clo-body">
+              <span class="clo-bloom">Apply (C3)</span>
+              Manipulate tangential EM fields in Hilbert/Sobolev bra–ket notation, enforce IEEE e<sup>+jωt</sup> passivity and reciprocity (F01–F02), construct all four canonical virtual-waveguide bases (memm, meme, mmmm, pppp), and apply Kurokawa power waves and Schur-complement reductions.
+            </div>
+          </div>
+          <div class="clo-item">
+            <div class="clo-code-col">
+              <span class="clo-code">CLO-1</span>
+              <span class="clo-mod">M1</span>
+            </div>
+            <div class="clo-body">
+              <span class="clo-bloom">Analyze (C4)</span>
+              Formulate spatial and spectral EFIE/MFIE/CFIE operators via surface equivalence and dyadic Green&#39;s functions, apply Rumsey&#39;s variational stationarity (F03), and prove the multi-scale mesh &amp; CFL breakdown of classical CEM solvers (N01).
+            </div>
+          </div>
+          <div class="clo-item">
+            <div class="clo-code-col">
+              <span class="clo-code">CLO-2</span>
+              <span class="clo-mod">M2</span>
+            </div>
+            <div class="clo-body">
+              <span class="clo-bloom">Apply / Analyze (C4)</span>
+              Construct MoM-GEC virtual-source circuits with Complementary Domain Orthogonality (N03), derive singularity-free analytical sinc overlap integrals, and eliminate Relative Convergence via the Lee–Jones–Campbell law (N04).
+            </div>
+          </div>
+          <div class="clo-item">
+            <div class="clo-code-col">
+              <span class="clo-code">CLO-3</span>
+              <span class="clo-mod">M3–M4</span>
+            </div>
+            <div class="clo-body">
+              <span class="clo-bloom">Derive / Evaluate (C5)</span>
+              Derive the universal hybrid Scale-Changing Network [M<sub>s,s−1</sub>], prove 2-SCN local-edit invariance and oblique Kurokawa cross-pol phase decoupling (N05, N08), and execute millisecond 2<sup>K</sup> RF-MEMS combinatorial sweeps.
+            </div>
+          </div>
+          <div class="clo-item">
+            <div class="clo-code-col">
+              <span class="clo-code">CLO-4</span>
+              <span class="clo-mod">M5–M6</span>
+            </div>
+            <div class="clo-body">
+              <span class="clo-bloom">Design / Create (C6)</span>
+              Synthesize O(log₂ N) 1D binary-tree and 2D quadtree finite non-uniform arrays with inversion-free Schur stabilization (N06–N07), compute reciprocal spectral [Z<sub>g</sub>] integrals (N09), model offset pyramidal horn scattering, and architect 6G Neural-SCT workflows (N10).
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Course Pack Downloads -->
+    <section id="course-pack" class="course-section alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">02 · Compiled Student Package</p>
+            <h2 class="section-title">Complete Course Pack Downloads</h2>
+            <p class="section-intro">Download the unified course reader, printable student lab worksheets, and the 2-page quick-reference equation and bounds card.</p>
+          </div>
+        </div>
+        <div class="download-grid">
+          <article class="dl-card">
+            <div class="dl-card-meta">
+              <span class="dl-badge">57 pp · PDF</span>
+              <span class="dl-size">4.8 MB</span>
+            </div>
+            <h3>Master Compiled Course Book</h3>
+            <p>Complete compiled monograph covering Chapters 0–6, 13 high-resolution 300-DPI schematics &amp; solver plots, worked derivations, Thesis/HFSS/FEKO benchmark tables, and 28 canonical references.</p>
+            <a class="action-pill pdf" href="materials/book/SC-02_Master_Course_Book.pdf" download>Download PDF ↓ <span class="sz">4.8 MB</span></a>
+          </article>
+          <article class="dl-card">
+            <div class="dl-card-meta">
+              <span class="dl-badge">16 pp · PDF</span>
+              <span class="dl-size">300 KB</span>
+            </div>
+            <h3>Student Lab Manual &amp; Printable Worksheets</h3>
+            <p>Duplex-aligned printable laboratory manual covering Labs 0–6 with Pre-Lab derivations, guided Colab protocols, fill-in benchmark tables, and a unified 100-point PEC/OBE grading rubric.</p>
+            <a class="action-pill pdf" href="materials/manuals/SC-02_Student_Lab_Manual_and_Worksheets.pdf" download>Download PDF ↓ <span class="sz">300 KB</span></a>
+          </article>
+          <article class="dl-card">
+            <div class="dl-card-meta">
+              <span class="dl-badge">2 pp · PDF</span>
+              <span class="dl-size">143 KB</span>
+            </div>
+            <h3>2-Page Quick-Reference Formula &amp; Bounds Cheat Sheet</h3>
+            <p>Front: governing equations across Modules M0–M6 and all 4 virtual-waveguide modal bases. Back: complete F01–N10 laws &amp; bounds registry plus the 60-second SCT convergence debugging protocol.</p>
+            <a class="action-pill pdf" href="materials/manuals/SC-02_2Page_Formula_and_Bounds_Cheat_Sheet.pdf" download>Download PDF ↓ <span class="sz">143 KB</span></a>
+          </article>
+          <article class="dl-card">
+            <div class="dl-card-meta">
+              <span class="dl-badge">Python · Open Library</span>
+              <span class="dl-size">20 KB</span>
+            </div>
+            <h3>Verified Python SCT Solver Kernel (sct_core.py)</h3>
+            <p>Clean, modular NumPy/SciPy reference implementation of modal bases, analytical sinc overlaps, hybrid SCNs, inversion-free Schur cascades, Kurokawa power waves, and spectral [Z<sub>g</sub>] quadrature.</p>
+            <a class="action-pill colab" href="materials/notebooks/sct_core.py" download>Download Python ↓ <span class="sz">20 KB</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Module-by-Module Curriculum -->
+    <section id="modules" class="course-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">03 · Modular Syllabus (M0–M6)</p>
+            <h2 class="section-title">Lecture Notes, Slide Decks &amp; Notebooks</h2>
+            <p class="section-intro">Begin with <strong>Module M0</strong> for Hilbert-space bra–ket algebra, IEEE e<sup>+jωt</sup> branch cuts, and the four virtual waveguides, then progress through core Modules <strong>M1–M6</strong>. Every module includes vector-math PDF lecture notes, 400-DPI KaTeX PPTX slide decks, and 1-click self-contained Google Colab notebooks.</p>
+          </div>
+        </div>
+        <div class="modules-stack">
+          <article class="module-card primer" id="module-0">
+            <div class="module-card-top">
+              <span class="course-code-badge gold">M0</span>
+              <span class="course-series-pill">Prerequisite Primer</span>
+              <span class="module-duration">Pre-Course Primer · 3h (2h Theory + 1h Lab 0)</span>
+            </div>
+            <h3 class="module-title">Mathematical Physics &amp; Guided-Wave Machinery for CEM</h3>
+            <p class="module-abstract">Establishes the exact mathematical grammar used throughout SC-02: Hilbert/Sobolev tangential field spaces, Baudrand &amp; Aubert&#39;s Dirac bra–ket operator notation, IEEE e<sup>+jωt</sup> branch cuts, Poynting passivity and Lorentz reciprocity, the four canonical virtual waveguides (memm, meme, mmmm, pppp), Kurokawa power waves, and Schur-complement multiport reduction.</p>
+            <ul class="module-sections-list" aria-label="Module 0 sections">
+              <li>0.1 Hilbert/Sobolev Spaces &amp; Dirac Bra–Ket Operator Algebra (C01)</li>
+              <li>0.2 Time-Harmonic Maxwell Equations, IEEE e<sup>+jωt</sup> Convention &amp; Branch Cuts (C02)</li>
+              <li>0.3 Complex Poynting Theorem, Passivity &amp; Lorentz Reciprocity (C03)</li>
+              <li>0.4 Transverse–Longitudinal TE/TM Waveguide Decomposition (C04)</li>
+              <li>0.5 Four Canonical Virtual Waveguides &amp; Grounded-Substrate Admittances (C05)</li>
+              <li>0.6 Kurokawa Generalized Power Waves &amp; Schur-Complement Reduction (C06, C07)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 0">
+              <span class="limit-pill foundation">F01 · Passivity &amp; Energy Conservation (Z + Zᴴ ⪰ 0, ‖S‖₂ ≤ 1)</span>
+              <span class="limit-pill foundation">F02 · Lorentz Reciprocity (Z = Zᵀ, S = Sᵀ)</span>
+              <span class="limit-pill foundation">F03 · Rumsey Variational Stationarity (Galerkin Quadratic Accuracy)</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_00_Math_Physics_and_Waveguide_Modal_Bases.pdf" download>Lecture Notes PDF ↓ <span class="sz">795 KB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_00_Math_Physics_and_Waveguide_Modal_Bases_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">1000 KB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_00_EM_Waveguide_Modal_Bases_and_Orthonormality.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_00_EM_Waveguide_Modal_Bases_and_Orthonormality.ipynb" download>.ipynb ↓ <span class="sz">257 KB</span></a>
+            </div>
+          </article>
+          <article class="module-card" id="module-1">
+            <div class="module-card-top">
+              <span class="course-code-badge">M1</span>
+              <span class="course-series-pill">Core Module</span>
+              <span class="module-duration">Hours 1–3 · 2h Theory + 1h Lab 1</span>
+            </div>
+            <h3 class="module-title">CEM Foundations, Integral Equations &amp; the Multi-Scale Barrier</h3>
+            <p class="module-abstract">Develops Love&#39;s Surface Equivalence Principle, spatial and 2D spectral dyadic Green&#39;s functions, EFIE/MFIE/CFIE integral operators, and Galerkin Method of Moments—before proving quantitatively why monolithic MoM, FEM, FDTD, and MLFMA hit an insurmountable O((L/δ)³) mesh, conditioning, and CFL time-step barrier on multi-scale antennas and metasurfaces (Law N01).</p>
+            <ul class="module-sections-list" aria-label="Module 1 sections">
+              <li>1.1 Love&#39;s Surface Equivalence Principle for Thin Sheets &amp; Apertures (C08)</li>
+              <li>1.2 Spatial &amp; Spectral Dyadic Green&#39;s Functions (C09)</li>
+              <li>1.3 Surface Integral Equations (EFIE, MFIE, CFIE) &amp; Spectral-Domain Approach (C10, C11)</li>
+              <li>1.4 Method of Weighted Residuals, Galerkin MoM &amp; Rumsey Stationarity (C12, F03)</li>
+              <li>1.5 Classical CEM Complexity (FEM, FDTD, MoM, MLFMA) &amp; The Multi-Scale Barrier (C13–C15, N01)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 1">
+              <span class="limit-pill foundation">F03 · Rumsey Variational Stationarity</span>
+              <span class="limit-pill">N01 · Multi-Scale Mesh, Conditioning &amp; CFL Time-Step Bottleneck</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_01_CEM_Foundations_Integral_Equations_and_MultiScale_Barrier.pdf" download>Lecture Notes PDF ↓ <span class="sz">875 KB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_01_CEM_Foundations_Integral_Equations_and_MultiScale_Barrier_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">959 KB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_01_Classical_MoM_Iris_and_MultiScale_Breakdown.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_01_Classical_MoM_Iris_and_MultiScale_Breakdown.ipynb" download>.ipynb ↓ <span class="sz">419 KB</span></a>
+            </div>
+          </article>
+          <article class="module-card" id="module-2">
+            <div class="module-card-top">
+              <span class="course-code-badge">M2</span>
+              <span class="course-series-pill">Core Module</span>
+              <span class="module-duration">Hours 4–6 · 2h Theory + 1h Lab 2</span>
+            </div>
+            <h3 class="module-title">MoM-GEC, Virtual Sources, Inner Products &amp; Relative Convergence</h3>
+            <p class="module-abstract">Introduces Baudrand &amp; Aubert&#39;s Method of Moments combined with Generalized Equivalent Circuits (MoM-GEC)—translating boundary-value integral equations into Kirchhoff circuit diagrams with Real and Virtual Sources, proving Complementary Domain Orthogonality (N03), replacing legacy 0/0 inner-product hacks with exact analytical sinc expressions, and mapping the Lee–Jones–Campbell Relative Convergence Law (N04).</p>
+            <ul class="module-sections-list" aria-label="Module 2 sections">
+              <li>2.1 Generalized Equivalent Circuits (GEC) &amp; Real vs. Virtual Sources (C16–C18)</li>
+              <li>2.2 Complementary Domain Orthogonality &amp; Galerkin System Assembly (C19, N03)</li>
+              <li>2.3 Whole-Domain vs. Subsectional Bases &amp; Singularity-Free Analytical Sinc Overlaps (C20, C21)</li>
+              <li>2.4 Relative Convergence Phenomenon &amp; Lee–Jones–Campbell Law (C22, C23, N04)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 2">
+              <span class="limit-pill">N02 · Basis Completeness &amp; Edge-Singularity Convergence</span>
+              <span class="limit-pill">N03 · Complementary Domain Orthogonality (⟨E<sub>v</sub> | J<sub>dual</sub>⟩ = 0)</span>
+              <span class="limit-pill">N04 · Lee–Jones–Campbell Relative Convergence (Q<sub>v</sub>/M<sub>v</sub> ≥ 1.5 a/w)</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_02_MoM_GEC_Virtual_Sources_and_Relative_Convergence.pdf" download>Lecture Notes PDF ↓ <span class="sz">727 KB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_02_MoM_GEC_Virtual_Sources_and_Relative_Convergence_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">887 KB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_02_MoM_GEC_Inner_Products_and_Relative_Convergence.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_02_MoM_GEC_Inner_Products_and_Relative_Convergence.ipynb" download>.ipynb ↓ <span class="sz">196 KB</span></a>
+            </div>
+          </article>
+          <article class="module-card" id="module-3">
+            <div class="module-card-top">
+              <span class="course-code-badge">M3</span>
+              <span class="course-series-pill">Core Module</span>
+              <span class="module-duration">Hours 7–9 · 2h Theory + 1h Lab 3</span>
+            </div>
+            <h3 class="module-title">Core Theory of the Scale-Changing Technique (SCT) &amp; SCNs</h3>
+            <p class="module-abstract">Derives the complete Scale-Changing Technique from first principles: hierarchical nested domain partitioning, Active vs. Passive spectral splitting (N05), the universal hybrid Scale-Changing Network [M<sub>s,s−1</sub>] with exact skew-Hermitian power balance, standard vs. inversion-free Schur cascading (N06), Phase 2 Insight #1 (exact 2-SCN local-edit invariance), and O(E) recursive modeling of Stage-7 Cantor pre-fractals.</p>
+            <ul class="module-sections-list" aria-label="Module 3 sections">
+              <li>3.1 Hierarchical Nested Multi-Scale Domain Partitioning (C24)</li>
+              <li>3.2 Active vs. Passive Modal Spectrum &amp; Weak Cross-Scale Coupling (C25, C26, N05)</li>
+              <li>3.3 Derivation of Scale-Changing Sources &amp; Hybrid SCN Matrix [M<sub>s,s−1</sub>] (C27, C28)</li>
+              <li>3.4 Network Cascading, Inversion-Free Schur &amp; 2-SCN Local-Edit Invariance (C29, C30, N06)</li>
+              <li>3.5 Recursive Self-Similar Cascading: 1D Pre-Fractal Cantor Iris (C31)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 3">
+              <span class="limit-pill">N05 · Active-Mode Truncation Criterion (α<sub>N<sub>a</sub></sub> d<sub>sep</sub> ≳ 3–4)</span>
+              <span class="limit-pill">N06 · Inversion-Free Schur Conditioning Stability</span>
+              <span class="limit-pill">N08 · Moderate Scale-Step Aspect Ratio Discipline (2–4×)</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_03_Core_SCT_Active_Passive_Modes_and_SCNs.pdf" download>Lecture Notes PDF ↓ <span class="sz">721 KB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_03_Core_SCT_Active_Passive_Modes_and_SCNs_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">871 KB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_03_1D_Cantor_Iris_Recursive_SCN_Cascade.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_03_1D_Cantor_Iris_Recursive_SCN_Cascade.ipynb" download>.ipynb ↓ <span class="sz">207 KB</span></a>
+            </div>
+          </article>
+          <article class="module-card" id="module-4">
+            <div class="module-card-top">
+              <span class="course-code-badge">M4</span>
+              <span class="course-series-pill">Core Module</span>
+              <span class="module-duration">Hours 10–12 · 2h Theory + 1h Lab 4</span>
+            </div>
+            <h3 class="module-title">SCT for Infinite Periodic &amp; Active MEMS Reconfigurable Unit Cells</h3>
+            <p class="module-abstract">Applies 3-scale SCT to industrial 12.5 GHz slotted-patch reflectarray unit cells under arbitrary oblique incidence (θ, φ) on thin multilayer dielectric/air-gap stacks—validating all 9 Thesis &amp; Ansys HFSS oblique benchmarks, proving Phase 2 Insight #2 (exact ±90° TE/TM oblique cross-polarization phase decoupling), and embedding K lumped RF-MEMS switches for sub-second 2<sup>K</sup> combinatorial state sweeping.</p>
+            <ul class="module-sections-list" aria-label="Module 4 sections">
+              <li>4.1 Infinite-Array Floquet Equivalence &amp; Oblique Power-Wave S-Parameters (C32, C36)</li>
+              <li>4.2 3-Scale Slotted-Patch Decomposition &amp; Invariant Multipole [Z<sub>ant</sub>] (C33, C34)</li>
+              <li>4.3 Verified 9-Case Normal &amp; Oblique Reflectarray Benchmarks (C35, C36, C39)</li>
+              <li>4.4 Lumped RF-MEMS Embedding &amp; Fast 2<sup>K</sup> Combinatorial State Sweeping (C37, C38)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 4">
+              <span class="limit-pill foundation">F01 · Oblique Kurokawa Power-Wave Unitarity (‖S<sub>pow</sub>‖₂ = 1)</span>
+              <span class="limit-pill foundation">F02 · Cross-Polarization Symmetry &amp; Exact ±90° Phase Lock (Insight #2)</span>
+              <span class="limit-pill">N05 · 2D Floquet Active-Mode Convergence (N<sub>a</sub> = 15–25)</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_04_Periodic_Slotted_Patch_and_Active_MEMS_Unit_Cells.pdf" download>Lecture Notes PDF ↓ <span class="sz">808 KB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_04_Periodic_Slotted_Patch_and_Active_MEMS_Unit_Cells_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">933 KB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_04_Slotted_Patch_and_Active_MEMS_Reflectarray_Cell.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_04_Slotted_Patch_and_Active_MEMS_Reflectarray_Cell.ipynb" download>.ipynb ↓ <span class="sz">264 KB</span></a>
+            </div>
+          </article>
+          <article class="module-card" id="module-5">
+            <div class="module-card-top">
+              <span class="course-code-badge">M5</span>
+              <span class="course-series-pill">Core Module</span>
+              <span class="module-duration">Hours 13–15 · 2h Theory + 1h Lab 5</span>
+            </div>
+            <h3 class="module-title">Inter-Cellular Mutual Coupling, Bifurcation SCNs &amp; Finite 1D Arrays</h3>
+            <p class="module-abstract">Breaks free from the Local Periodic Approximation (LPA) by deriving the 1-to-2 Bifurcation SCN and O(log₂ N) binary-tree cascade for completely non-uniform finite 1D arrays (Law N07). Features Phase 2 Numerical Insight #3: slashing high-N<sub>a</sub> condition numbers by 15 orders of magnitude (5.78×10¹⁸ → 2.36×10³) via inversion-free Schur cascading plus exact top-scale 2Y<sub>TE</sub> mode termination—matching Ansys HFSS across 1–32 cells at &gt;5,000× speedup.</p>
+            <ul class="module-sections-list" aria-label="Module 5 sections">
+              <li>5.1 Breakdown of the Local Periodic Approximation (LPA) &amp; Surrounded-Element Models (C40)</li>
+              <li>5.2 The 1-to-2 Bifurcation SCN &amp; Inter-Cellular Mutual Coupling Block M₂₂<sup>LR</sup> (C41–C43)</li>
+              <li>5.3 Binary-Tree Cascading (S = log₂ N) &amp; Non-Uniform 1D Strip Benchmarks (C44–C46, N07)</li>
+              <li>5.4 High-N<sub>a</sub> Ill-Conditioning Rescue, Top-Scale 2Y<sub>TE</sub> Termination &amp; Padé/CG (C47, N06)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 5">
+              <span class="limit-pill">N06 · Inversion-Free Schur Cascade (15-Order κ Stabilization)</span>
+              <span class="limit-pill">N07 · Logarithmic Binary-Tree Depth (S = log₂ N Unique SCNs)</span>
+              <span class="limit-pill">N08 · 2:1 Binary Pairing Scale-Ratio Moderation</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_05_InterCellular_Coupling_Bifurcation_SCNs_and_1D_Arrays.pdf" download>Lecture Notes PDF ↓ <span class="sz">501 KB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_05_InterCellular_Coupling_Bifurcation_SCNs_and_1D_Arrays_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">533 KB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_05_1D_Bifurcation_SCT_Mutual_Coupling_and_NonUniform_Arrays.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_05_1D_Bifurcation_SCT_Mutual_Coupling_and_NonUniform_Arrays.ipynb" download>.ipynb ↓ <span class="sz">225 KB</span></a>
+            </div>
+          </article>
+          <article class="module-card" id="module-6">
+            <div class="module-card-top">
+              <span class="course-code-badge">M6</span>
+              <span class="course-series-pill">Capstone Module</span>
+              <span class="module-duration">Hours 16–18 · 2h Theory + 1h Capstone Lab 6</span>
+            </div>
+            <h3 class="module-title">2D Quadtree Arrays, Spectral Scattering, Horn Feeds &amp; 6G Frontiers</h3>
+            <p class="module-abstract">Generalizes SCT to finite non-uniform 2D arrays via 1-to-4 quadtree SCNs and couples the finite aperture to open 3D free space through the spectral Parseval impedance matrix [Z<sub>g</sub>] (Law N09). Models realistic offset inclined pyramidal horn illumination (d = 660 mm, α = 6.5°) matching Altair FEKO bistatic scattering patterns, and charts active frontiers in thick metallic-grid FSS radomes, parallel HPC SCT, and 6G Physics-Informed Neural-SCT (Law N10).</p>
+            <ul class="module-sections-list" aria-label="Module 6 sections">
+              <li>6.1 2D Quadtree (1-to-4) SCN &amp; Geometric Redundancy Compression (C48, C49)</li>
+              <li>6.2 Global Free-Space Scattering ([Z<sub>s</sub>] + [Z<sub>g</sub>])I = V<sub>inc</sub> &amp; Spectral [Z<sub>g</sub>] via Parseval (C50–C52, N09)</li>
+              <li>6.3 Offset Inclined Pyramidal Horn Illumination &amp; Far-Field Pattern Synthesis (C53, C54)</li>
+              <li>6.4 Thick Finite Metallic-Grid FSS, Parallel HPC SCT &amp; 6G Neural-SCT Frontiers (C55, C56, N10)</li>
+            </ul>
+            <div class="module-limits-row" aria-label="Laws and bounds in Module 6">
+              <span class="limit-pill foundation">F02 · Spectral [Z<sub>g</sub>] Machine-Precision Reciprocity (6×10⁻¹⁶)</span>
+              <span class="limit-pill">N09 · Polar Spectral Branch-Cut &amp; Singularity Substitution</span>
+              <span class="limit-pill">N10 · Matrix-Reuse Invariance Across Feeds &amp; 6G RIS States</span>
+            </div>
+            <div class="module-actions">
+              <a class="action-pill pdf" href="materials/notes/Module_06_2D_Quadtree_Arrays_Spectral_Scattering_and_Horn_Feeds.pdf" download>Lecture Notes PDF ↓ <span class="sz">1.1 MB</span></a>
+              <a class="action-pill pptx" href="materials/slides/Module_06_2D_Quadtree_Arrays_Spectral_Scattering_and_Horn_Feeds_Slides.pptx" download>Slide Deck PPTX ↓ <span class="sz">1.3 MB</span></a>
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb" download>.ipynb ↓ <span class="sz">384 KB</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Hands-On Labs Matrix -->
+    <section id="labs" class="course-section alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">04 · Interactive Laboratory Track</p>
+            <h2 class="section-title">Hands-On Labs (Lab 0 – Lab 6)</h2>
+            <p class="section-intro">All seven 60-minute labs pair pre-lab analytical derivations with self-contained <strong>Python / Google Colab</strong> notebooks verified against analytical Marcuvitz formulas, Ansys HFSS, Altair FEKO, and Dr. Rashid's INP Toulouse PhD dissertation. Printable worksheets and the unified 100-point PEC/OBE rubric are included in the Student Lab Manual.</p>
+          </div>
+        </div>
+        <div class="labs-grid">
+          <article class="lab-card ungraded" id="lab-0">
+            <div class="lab-card-top">
+              <span class="course-code-badge gold">Lab 0</span>
+              <span class="lab-grade-badge ungraded">Diagnostic Lab · 60 min · 10 pts</span>
+              <span class="course-series-pill">Paired w/ M0</span>
+            </div>
+            <h3 class="lab-title">Virtual-Waveguide Modal Bases, Orthonormality &amp; Power Waves</h3>
+            <ol class="lab-steps">
+                <li>Construct discrete orthonormal TE/TM/TEM eigenfunctions for all four canonical virtual waveguides (memm, meme, mmmm, pppp) on a 12×12 mm cross-section and verify Gram-matrix accuracy ‖G − I‖<sub>F</sub> &lt; 10⁻¹⁴.</li>
+                <li>Sweep frequency 5–25 GHz to audit IEEE e<sup>+jωt</sup> evanescent decay rates (confirming 23.6 dB for n=2 and 52.8 dB for n=4 across d<sub>sep</sub> = 6 mm at 12.5 GHz) and reactive TE (inductive) vs. TM (capacitive) admittance signs.</li>
+                <li>Compare voltage-wave S<sub>V</sub> vs. Kurokawa power-wave S<sub>pow</sub> at oblique incidence θ = 45° on a lossless coupled load, witnessing S<sub>V</sub> norm blow-up (1.246 &gt; 1) vs. exact Kurokawa unitarity (1.000000) and reciprocity.</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_00_EM_Waveguide_Modal_Bases_and_Orthonormality.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_00_EM_Waveguide_Modal_Bases_and_Orthonormality.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+          <article class="lab-card" id="lab-1">
+            <div class="lab-card-top">
+              <span class="course-code-badge">Lab 1</span>
+              <span class="lab-grade-badge">Graded Lab · 60 min · 15 pts</span>
+              <span class="course-series-pill">Paired w/ M1</span>
+            </div>
+            <h3 class="lab-title">Classical MoM 1D Iris, Edge Singularities &amp; Multi-Scale Breakdown</h3>
+            <ol class="lab-steps">
+                <li>Solve the Galerkin EFIE for a 1D thin metallic inductive iris (a = 10 mm, w = 2 mm, 10 GHz) and validate converged inductance against Marcuvitz&#39;s analytical waveguide benchmark within &lt; 0.3%.</li>
+                <li>Reconstruct transverse near-fields |E<sub>y</sub>(x, z)| across z/a ∈ [0, 0.5] to observe the Meixner 1/√r edge singularity and confirm &gt; 30 dB spatial decay by z = 0.35a—physically motivating scale isolation.</li>
+                <li>Sweep geometric aspect ratio a/w from 2:1 to 100:1 under a fixed macro discretization budget to measure Law N01 condition-number explosion κ(Z) and inductance degradation.</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_01_Classical_MoM_Iris_and_MultiScale_Breakdown.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_01_Classical_MoM_Iris_and_MultiScale_Breakdown.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+          <article class="lab-card" id="lab-2">
+            <div class="lab-card-top">
+              <span class="course-code-badge">Lab 2</span>
+              <span class="lab-grade-badge">Graded Lab · 60 min · 15 pts</span>
+              <span class="course-series-pill">Paired w/ M2</span>
+            </div>
+            <h3 class="lab-title">MoM-GEC Analytical Sinc Inner Products &amp; Relative Convergence</h3>
+            <ol class="lab-steps">
+                <li>Verify exact analytical np.sinc() overlap integrals at α = 0 against adaptive numerical quadrature (&lt; 10⁻¹⁵ error), eliminating legacy 15.00000001e-3 division-by-zero perturbation hacks.</li>
+                <li>Sweep the full 2D (M<sub>v</sub>, Q<sub>v</sub>) parameter plane on an a/w = 5 iris to visualize false-convergence plateaus below Q<sub>v</sub>/M<sub>v</sub> = 7.5 and exact Marcuvitz lock-in inside the Lee–Jones–Campbell safe wedge.</li>
+                <li>Run both aperture (E<sub>v</sub>) and metallic-strip (J<sub>v</sub>) dual GEC formulations to observe monotonic upper- and lower-bound variational bracketing (F03).</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_02_MoM_GEC_Inner_Products_and_Relative_Convergence.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_02_MoM_GEC_Inner_Products_and_Relative_Convergence.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+          <article class="lab-card" id="lab-3">
+            <div class="lab-card-top">
+              <span class="course-code-badge">Lab 3</span>
+              <span class="lab-grade-badge">Graded Lab · 60 min · 15 pts</span>
+              <span class="course-series-pill">Paired w/ M3</span>
+            </div>
+            <h3 class="lab-title">1D Cantor Pre-Fractal Recursive SCN Cascade &amp; 2-SCN Invariance</h3>
+            <ol class="lab-steps">
+                <li>Assemble the 1-to-2 symmetric Cantor SCN [M] (r = 1/3) and verify M₁₁ = 0 and lossless skew-Hermitian symmetry ‖M₂₁ + M₁₂ᴴ‖<sub>F</sub> = 0 identically.</li>
+                <li>Execute recursive O(E) cascading from Stage E = 1 to Stage E = 7 (128 strips, 2187:1 aspect ratio) in &lt; 2 ms using constant 8×8 active-mode matrices, and audit N<sub>a</sub> convergence via Law N05.</li>
+                <li>Verify Phase 2 Analytical Insight #1 (Exact 2-SCN Local-Edit Invariance): alter bottom-scale load Y<sub>0</sub> without recomputing upper SCNs and confirm direct composition matches to &lt; 10⁻¹⁴.</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_03_1D_Cantor_Iris_Recursive_SCN_Cascade.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_03_1D_Cantor_Iris_Recursive_SCN_Cascade.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+          <article class="lab-card" id="lab-4">
+            <div class="lab-card-top">
+              <span class="course-code-badge">Lab 4</span>
+              <span class="lab-grade-badge">Graded Lab · 60 min · 15 pts</span>
+              <span class="course-series-pill">Paired w/ M4</span>
+            </div>
+            <h3 class="lab-title">3-Scale Slotted-Patch Unit Cell, Oblique Cross-Pol &amp; 2<sup>K</sup> RF-MEMS</h3>
+            <ol class="lab-steps">
+                <li>Model the 12.5 GHz grounded slotted-patch cell (0.1 mm ε<sub>r</sub>=3.38 over 4.0 mm air gap) analytically and sweep slot length L<sub>s</sub> to reproduce the 335° reflectarray phase S-curve.</li>
+                <li>Run oblique diagonal incidence (θ = 30°, φ = 45°), verify Kurokawa power-wave unitarity |‖S<sub>pow</sub>‖₂ − 1| &lt; 10⁻¹⁴, and confirm Phase 2 Insight #2 (exact ±90.00° cross-pol phase split).</li>
+                <li>Embed K = 10 lumped RF-MEMS switches (C<sub>up</sub> = 40 fF, R<sub>on</sub> = 1.5 Ω) via invariant [Z<sub>ant</sub>], sweep all 1024 binary states in &lt; 25 ms, and select optimal low-loss 2-bit phase states.</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_04_Slotted_Patch_and_Active_MEMS_Reflectarray_Cell.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_04_Slotted_Patch_and_Active_MEMS_Reflectarray_Cell.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+          <article class="lab-card" id="lab-5">
+            <div class="lab-card-top">
+              <span class="course-code-badge">Lab 5</span>
+              <span class="lab-grade-badge">Graded Lab · 60 min · 15 pts</span>
+              <span class="course-series-pill">Paired w/ M5</span>
+            </div>
+            <h3 class="lab-title">1D Binary-Tree Bifurcation SCT, Coupling &amp; Conditioning Rescue</h3>
+            <ol class="lab-steps">
+                <li>Audit naive inv(Y<sub>sn</sub>) vs. inversion-free Schur cascading across N<sub>a</sub> = 2 → 20 on thin 1 mm strips, reproducing the 15-order condition-number drop (5.78×10¹⁸ → 2.36×10³).</li>
+                <li>Cascade N = 1, 2, 4, 8, 16, and 32 cells with exact top-scale 2Y<sub>TE</sub> higher-order mode termination to match Thesis Table II.2 HFSS inductances (0.29 nH at 16 cells, 0.15 nH at 32 cells in 10.2 ms vs. 53 s HFSS).</li>
+                <li>Randomize all 16 strip widths and quantify the severe LPA phase/inductance error incurred when setting the coupling block M₂₂<sup>LR</sup> = 0.</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_05_1D_Bifurcation_SCT_Mutual_Coupling_and_NonUniform_Arrays.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_05_1D_Bifurcation_SCT_Mutual_Coupling_and_NonUniform_Arrays.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+          <article class="lab-card" id="lab-6">
+            <div class="lab-card-top">
+              <span class="course-code-badge">Lab 6</span>
+              <span class="lab-grade-badge">Capstone Lab · 60 min · 15 pts</span>
+              <span class="course-series-pill">Paired w/ M6</span>
+            </div>
+            <h3 class="lab-title">2D Quadtree Array, Spectral [Z<sub>g</sub>] &amp; Offset Horn Scattering</h3>
+            <ol class="lab-steps">
+                <li>Evaluate spectral [Z<sub>g</sub>] in polar (k_ρ, φ) coordinates via sin α / cosh u branch-point substitutions; compare buggy endpoint=True (4.5% asymmetry) vs. fixed endpoint=False (6×10⁻¹⁶ reciprocity error).</li>
+                <li>Assemble the 2-level 2D quadtree for a 12.5 GHz finite 4×4 uniform &amp; non-uniform reflectarray and illuminate with the offset inclined pyramidal horn (d = 660 mm, offset 67.2 mm, α = 6.5°).</li>
+                <li>Solve ([Z<sub>s</sub>] + [Z<sub>g</sub>])I = V<sub>inc</sub>, synthesize bistatic patterns (verifying 0.00° symmetric H-plane and −5.50° E-plane specular shift matching FEKO), and benchmark Law N10 10-feed reuse in &lt; 5 ms.</li>
+            </ol>
+            <div class="lab-actions">
+              
+              <a class="action-pill colab" href="https://colab.research.google.com/github/aamirrashid431-hash/aamirrashid431-hash.github.io/blob/main/courses/scale-changing-technique/materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
+              <a class="action-pill" href="materials/notebooks/Lab_06_2D_Quadtree_SCT_Spectral_Scattering_and_Horn_Feed.ipynb" download>.ipynb ↓</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Physical Limits / Numerical Bounds Registry -->
+    <section id="limits" class="course-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">05 · Reference Audit Table</p>
+            <h2 class="section-title">Foundational EM Laws &amp; Numerical Bounds Registry</h2>
+          </div>
+        </div>
+        <p class="limits-note">Foundational Laws F01–F03 govern every electromagnetic solver under the IEEE e<sup>+jωt</sup> convention, while Numerical &amp; Multi-Scale Bounds N01–N10 encode the exact stability, convergence, conditioning, and reuse criteria verified across Dr. Rashid&#39;s PhD dissertation and SC-02 Labs 0–6.</p>
+        <div class="limits-table-wrap">
+          <table class="limits-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Law / Bound</th>
+                <th>Module</th>
+                <th>Analytical Relation</th>
+                <th>Benchmark &amp; Audit Note</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="lim-id foundation">F01</td>
+              <td class="lim-name">Passivity &amp; Complex Poynting Balance</td>
+              <td class="lim-mod">M0, M4</td>
+              <td class="lim-formula">Z + Zᴴ ⪰ 0,   I − SᴴS ⪰ 0   (‖S<sub>pow</sub>‖₂ ≤ 1; γ = +α &gt; 0 below cutoff)</td>
+              <td>Flipping evanescent γ or skipping Kurokawa power waves immediately triggers unphysical gain (‖S‖₂ &gt; 1).</td>
+            </tr>
+            <tr>
+              <td class="lim-id foundation">F02</td>
+              <td class="lim-name">Lorentz Reciprocity &amp; Complex Symmetry</td>
+              <td class="lim-mod">M0, M4, M6</td>
+              <td class="lim-formula">Z = Zᵀ,   S<sub>pow</sub> = S<sub>pow</sub>ᵀ   (NOT Hermitian!);   ‖Z<sub>g</sub> − Z<sub>g</sub>ᵀ‖<sub>F</sub> / ‖Z<sub>g</sub>‖<sub>F</sub> &lt; 10⁻¹²</td>
+              <td>Automated unit test that caught Lab 6&#39;s 4.5% azimuthal endpoint=True bug and drops it to 6×10⁻¹⁶.</td>
+            </tr>
+            <tr>
+              <td class="lim-id foundation">F03</td>
+              <td class="lim-name">Rumsey Variational Stationarity</td>
+              <td class="lim-mod">M0, M1, M2</td>
+              <td class="lim-formula">Galerkin testing (w<sub>m</sub> = b<sub>m</sub>)  ⇒  δZ<sub>in</sub> = O(‖δJ‖²)   (quadratic accuracy)</td>
+              <td>Dual E<sub>v</sub> and J<sub>v</sub> GEC formulations bracket exact lossless iris inductance monotonically from above and below.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N01</td>
+              <td class="lim-name">Multi-Scale Mesh &amp; CFL Bottleneck</td>
+              <td class="lim-mod">M1</td>
+              <td class="lim-formula">N<sub>2D</sub> ∝ (L/δ<sub>min</sub>)²,   T<sub>MoM</sub> ∝ O(N³),   Δt<sub>FDTD</sub> ≤ δ<sub>min</sub> / (c₀√3)</td>
+              <td>One 25 μm MEMS gap inside a 12 mm cell causes a 96× FDTD CFL slowdown and &gt; 6 TB uniform MoM matrix.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N02</td>
+              <td class="lim-name">Basis Completeness &amp; Edge Singularity</td>
+              <td class="lim-mod">M2</td>
+              <td class="lim-formula">E<sub>t</sub>, J<sub>s</sub> ∼ r<sup>−1/2</sup> near knife edges;  analytic sinc() eliminates 0/0 NaNs</td>
+              <td>Edge-aware whole-domain trial bases converge in M<sub>v</sub> = 5–15 functions vs. hundreds of pulse cells.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N03</td>
+              <td class="lim-name">Complementary Domain Orthogonality</td>
+              <td class="lim-mod">M2</td>
+              <td class="lim-formula">⟨E<sub>v</sub> | J<sub>dual</sub>⟩ = ∬<sub>S ∩ M</sub> E<sub>v</sub>* · J<sub>dual</sub> dS = 0 identically (S ∩ M = ∅)</td>
+              <td>Eliminates unknown reaction currents without computing them, yielding compact M<sub>v</sub> × M<sub>v</sub> Galerkin systems.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N04</td>
+              <td class="lim-name">Lee–Jones–Campbell Relative Convergence</td>
+              <td class="lim-mod">M2, M3</td>
+              <td class="lim-formula">Q<sub>v</sub> / M<sub>v</sub> ≥ 1.5 (a / w)   [2D: Q<sub>x</sub>/M<sub>x</sub> ≥ 1.5 a/w<sub>x</sub>, Q<sub>y</sub>/M<sub>y</sub> ≥ 1.5 b/w<sub>y</sub>]</td>
+              <td>On an a/w = 5 iris, (M<sub>v</sub>=20, Q<sub>v</sub>=30) yields a 34% false plateau; (10, 100) snaps to &lt; 0.25% error.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N05</td>
+              <td class="lim-name">Active-Mode Truncation Criterion</td>
+              <td class="lim-mod">M3, M4</td>
+              <td class="lim-formula">α<sub>N<sub>a</sub>, s</sub> · d<sub>sep</sub> ≳ 3–4 Np  (&gt; 26–35 dB cross-scale evanescent decay)</td>
+              <td>Mode n=4 decays 52.8 dB across 6 mm at 12.5 GHz; N<sub>a</sub> = 8 (1D) or 15–25 (2D) gives &lt; 1% error.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N06</td>
+              <td class="lim-name">Inversion-Free Schur Cascade Stability</td>
+              <td class="lim-mod">M3, M5</td>
+              <td class="lim-formula">Y<sub>s</sub> = M₁₂ Y<sub>sn</sub> (I + M₂₂ Y<sub>sn</sub>)⁻¹ M₁₂ᴴ   (never invert singular Y<sub>sn</sub>!)</td>
+              <td>Lab 5 Insight #3: cuts thin-strip κ at N<sub>a</sub>=20 from 5.78×10¹⁸ to 2.36×10³ (15-order rescue, zero approx.).</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N07</td>
+              <td class="lim-name">Logarithmic Tree Depth Scaling</td>
+              <td class="lim-mod">M5, M6</td>
+              <td class="lim-formula">1D Binary: S = log₂ N unique SCNs;   2D Quadtree: S = log₄(N²) = log₂ N</td>
+              <td>32-cell 1D array needs 5 SCNs (10.2 ms Python vs. 53 s HFSS = 5,200× speedup); 4096-cell RIS needs 6 SCNs.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N08</td>
+              <td class="lim-name">Moderate Scale-Step Aspect Ratio</td>
+              <td class="lim-mod">M3, M4, M5</td>
+              <td class="lim-formula">Keep adjacent step ratio a<sub>s</sub> / a<sub>s−1</sub> ≈ 2–4  (multilayer slabs analytic)</td>
+              <td>Prevents local LJC modal blow-up and handles 0.1 mm ε<sub>r</sub>=3.38 skins over 4 mm air gaps analytically.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N09</td>
+              <td class="lim-name">Spectral [Z<sub>g</sub>] Branch-Cut &amp; Polar Quadrature</td>
+              <td class="lim-mod">M6</td>
+              <td class="lim-formula">k_ρ = k₀ sin α (Re[Z<sub>g</sub>] ≻ 0);  k_ρ = k₀ cosh u (Im[Z<sub>g</sub>]);  φ endpoint=False</td>
+              <td>Cancels the 1/k<sub>z</sub> pole analytically at k_ρ = k₀ and enforces machine-precision 6×10⁻¹⁶ reciprocity.</td>
+            </tr>
+            <tr>
+              <td class="lim-id">N10</td>
+              <td class="lim-name">Matrix-Reuse Invariance (MEMS &amp; 6G RIS)</td>
+              <td class="lim-mod">M4, M6</td>
+              <td class="lim-formula">Cache [Z<sub>ant</sub>] library, SCNs [M<sub>s,s−1</sub>], and [Z<sub>g</sub>]; update only V<sub>inc</sub> or Y<sub>MEMS</sub></td>
+              <td>Sweeps 1,024 RF-MEMS states in &lt; 25 ms and 10 offset horn feed positions in &lt; 5 ms (&gt;120× RAM savings vs. FEKO).</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Open Courseware & Faculty Policy -->
+    <section id="policy" class="course-section alt">
+      <div class="container">
+        <div class="faculty-callout">
+          <h3>Public Open Courseware &amp; Faculty Examination Policy</h3>
+          <p>All student-facing learning materials for SC-02—including the 57-page Master Compiled Course Book, Module 0–6 Lecture Notes (PDF), 400-DPI KaTeX Slide Decks (PPTX), 16-page Student Lab Manual &amp; Printable Worksheets, 2-Page Quick-Reference Formula &amp; Bounds Cheat Sheet, verified Python solver library (sct_core.py), and 7 self-contained Google Colab notebooks—are openly shared here for graduate students, researchers, and RF/CEM engineers.</p>
+          <p>To preserve academic integrity for university and PEC/OBE certification courses, worked model solutions to the 28 module problems, verified lab answer keys, editable authoring source files, and the formal 100-mark certification examination pack are intentionally withheld from public release. Verified faculty wishing to adopt SC-02 may inquire via institutional email.</p>
+          <div class="course-cta-group">
+            <a class="btn btn-primary" href="mailto:aamir.rashid@uettaxila.edu.pk?subject=Faculty%20Inquiry%3A%20SC-02%20Computational%20Electromagnetics%20%26%20the%20Scale-Changing%20Technique%20(SCT)">Faculty Inquiry via Email →</a>
+            <a class="btn btn-outline" href="../">← Back to All Courses</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Dr. Aamir Rashid · Faculty of Electronics and Electrical Engineering, UET Taxila</span>
+      <span>Open Courseware &amp; Research Notes · <a href="https://aamirrashid431-hash.github.io/blog/feed.xml">RSS Feed</a></span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var nav = document.getElementById("mobile-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll(".course-subnav a"));
+      var targets = links
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+      if (!("IntersectionObserver" in window) || targets.length === 0) return;
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = "#" + entry.target.id;
+              links.forEach(function (a) {
+                a.classList.toggle("active", a.getAttribute("href") === id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+      );
+      targets.forEach(function (t) { observer.observe(t); });
+    })();
+  </script>
+</body>
+</html>

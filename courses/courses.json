@@ -17,7 +17,7 @@
       "description": "Outcome-Based Education (OBE) lecture kits, problem sets, and simulation laboratories supporting BSc Electrical & Electronics Engineering courses."
     }
   ],
-  "numberingStandard": "Every course uses a consistent identifier (<Series>-<Number>), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/limits (Fxx foundations, Lxx physical bounds).",
+  "numberingStandard": "Every course uses a consistent identifier (<Series>-<Number>), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/bounds (Fxx foundations, Lxx physical limits, Nxx numerical bounds).",
   "courses": [
     {
       "code": "SC-01",
@@ -43,6 +43,32 @@
         "labCount": 6,
         "limitCount": 14,
         "fileCount": 21
+      }
+    },
+    {
+      "code": "SC-02",
+      "slug": "scale-changing-technique",
+      "series": "Short Course",
+      "seriesCode": "SC",
+      "status": "Available",
+      "year": "2026",
+      "title": "Computational Electromagnetics & the Scale-Changing Technique (SCT)",
+      "subtitle": "18-Hour Intensive Short Course (Modules M1–M6) + Mathematical Physics Primer (Module M0)",
+      "summary": "A mathematically rigorous computational electromagnetics short course progressing from Hilbert/Sobolev spaces, dyadic Green's functions, and MoM-GEC to the Scale-Changing Technique (SCT)—covering 1D pre-fractals, oblique slotted-patch & 2^K RF-MEMS reflectarrays, O(log₂ N) 1D bifurcation mutual coupling, 2D quadtree horn-fed finite arrays, and 6G Neural-SCT.",
+      "url": "https://aamirrashid431-hash.github.io/courses/scale-changing-technique/",
+      "tags": [
+        "Scale-Changing Technique",
+        "Computational EM",
+        "MoM-GEC",
+        "Reflectarrays",
+        "RF-MEMS",
+        "6G Neural-SCT"
+      ],
+      "stats": {
+        "moduleCount": 7,
+        "labCount": 7,
+        "limitCount": 13,
+        "fileCount": 25
       }
     }
   ]

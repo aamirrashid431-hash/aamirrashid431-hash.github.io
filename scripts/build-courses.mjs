@@ -35,7 +35,10 @@ const FORBIDDEN_PATTERNS = [
   /instructor[_ -]?solutions/i,
   /exam[_ -]?pack/i,
   /obe[_ -]?exam/i,
+  /confidential.*instructor/i,
   new RegExp(["1WK8s0VCWsJ2", "Og-UpUfdVe25", "g8MXCnwRb"].join("")),
+  new RegExp(["1-f3hdsJFs9M", "W5iK7hx34aE1", "KpihRTAY0"].join("")),
+  new RegExp(["1IpMk6B3zXnL", "xYFMwAb63o-2", "QgNho131eN4n", "O94_CgBs"].join("")),
 ];
 
 function escapeHtml(str) {
@@ -45,6 +48,31 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function formatMathHtml(str) {
+  let s = escapeHtml(str);
+  // Protect code/filenames with underscores from math subscript conversion
+  const saved = [];
+  s = s.replace(
+    /\b(?:Lab_0\d[A-Za-z0-9_]*\.ipynb|sct_core\.py|[A-Za-z0-9]+_[A-Za-z0-9_]+\.(?:py|m|pdf|pptx|ipynb)|endpoint=[A-Za-z]+|np\.[a-z_]+)\b/g,
+    (m) => {
+      saved.push(m);
+      return `@@CODE${saved.length - 1}@@`;
+    }
+  );
+  // Convert e^(+jωt) and braced/simple superscripts & subscripts into crisp HTML <sup>/<sub>
+  s = s.replace(/e\^\(\+jωt\)/g, "e<sup>+jωt</sup>");
+  s = s.replace(/r\^\(−1\/2\)/g, "r<sup>−1/2</sup>");
+  s = s.replace(/([A-Za-z0-9α-ωΑ-Ω₀-₉\)\]])\^\{([^{}]+)\}/g, "$1<sup>$2</sup>");
+  s = s.replace(/([A-Za-z0-9α-ωΑ-Ω₀-₉\)\]∬∫∑∏‖])_\{([^{}]+)\}/g, (_, base, sub) => {
+    const cleanSub = sub.replace(/([A-Za-z])_([A-Za-z0-9])/g, "$1<sub>$2</sub>");
+    return `${base}<sub>${cleanSub}</sub>`;
+  });
+  s = s.replace(/\b([234]|10)\^([A-Za-z0-9\-–]+)/g, "$1<sup>$2</sup>");
+  s = s.replace(/([A-Za-zα-ωΑ-Ω‖])_([A-Za-z0-9α-ωΑ-Ω,]+)\b/g, "$1<sub>$2</sub>");
+  s = s.replace(/@@CODE(\d+)@@/g, (_, idx) => saved[Number(idx)]);
+  return s;
 }
 
 function formatBytes(bytes) {
@@ -135,6 +163,7 @@ function sharedHeader(depthPrefix) {
           <li><a href="${depthPrefix}courses/" class="active">Courses</a></li>
           <li><a href="${depthPrefix}blog/">Blog</a></li>
           <li><a href="${depthPrefix}metalab/">MetaLab</a></li>
+          <li><a href="${depthPrefix}metapedia/">MetaPedia</a></li>
           <li><a href="${depthPrefix}index.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -153,6 +182,7 @@ function sharedHeader(depthPrefix) {
       <a href="${depthPrefix}courses/">Courses</a>
       <a href="${depthPrefix}blog/">Blog</a>
       <a href="${depthPrefix}metalab/">MetaLab</a>
+      <a href="${depthPrefix}metapedia/">MetaPedia</a>
       <a href="${depthPrefix}index.html#contact">Contact</a>
     </div>
   </header>`;
@@ -197,6 +227,11 @@ function renderCatalogCard(course, hrefPrefix) {
   ]
     .join(" ")
     .toLowerCase();
+  const secLabel = course.hubSecondaryCta ? course.hubSecondaryCta.label : "Launch MetaLab →";
+  const secHref = course.hubSecondaryCta
+    ? `${hrefPrefix}${course.hubSecondaryCta.href}`
+    : `${hrefPrefix}../metalab/`;
+  const secAttr = course.hubSecondaryCta && course.hubSecondaryCta.download ? " download" : "";
 
   return `<article class="course-catalog-card" data-series="${escapeHtml(
     course.seriesCode
@@ -208,10 +243,10 @@ function renderCatalogCard(course, hrefPrefix) {
             <span class="course-card-year">${escapeHtml(course.year)}</span>
           </div>
           <h2 class="course-catalog-title">
-            <a href="${hrefPrefix}${course.slug}/">${escapeHtml(course.title)}</a>
+            <a href="${hrefPrefix}${course.slug}/">${formatMathHtml(course.title)}</a>
           </h2>
-          <p class="course-catalog-subtitle">${escapeHtml(course.subtitle)}</p>
-          <p class="course-catalog-summary">${escapeHtml(course.summary)}</p>
+          <p class="course-catalog-subtitle">${formatMathHtml(course.subtitle)}</p>
+          <p class="course-catalog-summary">${formatMathHtml(course.summary)}</p>
           <div class="course-mini-stats" aria-label="Course contents summary">
             <div class="course-mini-stat">
               <span class="course-mini-stat-val">${course.stats.moduleCount}</span>
@@ -223,7 +258,7 @@ function renderCatalogCard(course, hrefPrefix) {
             </div>
             <div class="course-mini-stat">
               <span class="course-mini-stat-val">${course.stats.limitCount}</span>
-              <span class="course-mini-stat-lbl">Laws &amp; Limits</span>
+              <span class="course-mini-stat-lbl">Laws &amp; Bounds</span>
             </div>
             <div class="course-mini-stat">
               <span class="course-mini-stat-val">${course.stats.fileCount}</span>
@@ -234,7 +269,7 @@ function renderCatalogCard(course, hrefPrefix) {
             <div class="tag-row">${tagsHtml}</div>
             <div class="course-cta-group">
               <a class="btn btn-primary" href="${hrefPrefix}${course.slug}/">Open Course Page →</a>
-              <a class="btn btn-outline" href="${hrefPrefix}../metalab/">Launch MetaLab →</a>
+              <a class="btn btn-outline" href="${escapeHtml(secHref)}"${secAttr}>${escapeHtml(secLabel)}</a>
             </div>
           </div>
         </article>`;
@@ -425,24 +460,27 @@ function renderCoursePage(course) {
             </div>
             <div class="clo-body">
               <span class="clo-bloom">${escapeHtml(clo.bloom)}</span>
-              ${escapeHtml(clo.statement)}
+              ${formatMathHtml(clo.statement)}
             </div>
           </div>`
     )
     .join("\n          ");
 
   const downloadsHtml = course.downloads
-    .map(
-      (dl) => `<article class="dl-card">
+    .map((dl) => {
+      const isPy = dl.path.endsWith(".py");
+      const dlBtnLabel = isPy ? "Download Python ↓" : "Download PDF ↓";
+      const dlCls = isPy ? "action-pill colab" : "action-pill pdf";
+      return `<article class="dl-card">
             <div class="dl-card-meta">
               <span class="dl-badge">${escapeHtml(dl.badge)}</span>
               <span class="dl-size">${escapeHtml(dl.sizeLabel)}</span>
             </div>
-            <h3>${escapeHtml(dl.title)}</h3>
-            <p>${escapeHtml(dl.description)}</p>
-            <a class="action-pill pdf" href="${escapeHtml(dl.path)}" download>Download PDF ↓ <span class="sz">${escapeHtml(dl.sizeLabel)}</span></a>
-          </article>`
-    )
+            <h3>${formatMathHtml(dl.title)}</h3>
+            <p>${formatMathHtml(dl.description)}</p>
+            <a class="${dlCls}" href="${escapeHtml(dl.path)}" download>${dlBtnLabel} <span class="sz">${escapeHtml(dl.sizeLabel)}</span></a>
+          </article>`;
+    })
     .join("\n          ");
 
   const modulesHtml = course.modules
@@ -451,14 +489,14 @@ function renderCoursePage(course) {
       const codeCls = isPrimer ? "course-code-badge gold" : "course-code-badge";
       const cardCls = isPrimer ? "module-card primer" : "module-card";
       const sectionsLi = m.sections
-        .map((s) => `<li>${escapeHtml(s)}</li>`)
+        .map((s) => `<li>${formatMathHtml(s)}</li>`)
         .join("\n              ");
       const limitPills = m.limits
         .map((lim) => {
           const isF = lim.id.startsWith("F");
           return `<span class="limit-pill${isF ? " foundation" : ""}">${escapeHtml(
             lim.id
-          )} · ${escapeHtml(lim.label)}</span>`;
+          )} · ${formatMathHtml(lim.label)}</span>`;
         })
         .join("\n              ");
       const metalabBtns = (m.lab.metalabLinks || [])
@@ -474,12 +512,12 @@ function renderCoursePage(course) {
               <span class="course-series-pill">${escapeHtml(m.kindLabel)}</span>
               <span class="module-duration">${escapeHtml(m.duration)}</span>
             </div>
-            <h3 class="module-title">${escapeHtml(m.title)}</h3>
-            <p class="module-abstract">${escapeHtml(m.abstract)}</p>
+            <h3 class="module-title">${formatMathHtml(m.title)}</h3>
+            <p class="module-abstract">${formatMathHtml(m.abstract)}</p>
             <ul class="module-sections-list" aria-label="Module ${m.num} sections">
               ${sectionsLi}
             </ul>
-            <div class="module-limits-row" aria-label="Physical laws and limits in Module ${m.num}">
+            <div class="module-limits-row" aria-label="Laws and bounds in Module ${m.num}">
               ${limitPills}
             </div>
             <div class="module-actions">
@@ -498,7 +536,7 @@ function renderCoursePage(course) {
       const lab = m.lab;
       const ungradedCls = lab.graded ? "" : " ungraded";
       const stepsLi = lab.steps
-        .map((st) => `<li>${escapeHtml(st)}</li>`)
+        .map((st) => `<li>${formatMathHtml(st)}</li>`)
         .join("\n                ");
       const metalabBtns = (lab.metalabLinks || [])
         .map(
@@ -513,7 +551,7 @@ function renderCoursePage(course) {
               <span class="lab-grade-badge${ungradedCls}">${escapeHtml(lab.badge)}</span>
               <span class="course-series-pill">Paired w/ ${escapeHtml(m.code)}</span>
             </div>
-            <h3 class="lab-title">${escapeHtml(lab.title)}</h3>
+            <h3 class="lab-title">${formatMathHtml(lab.title)}</h3>
             <ol class="lab-steps">
                 ${stepsLi}
             </ol>
@@ -531,10 +569,10 @@ function renderCoursePage(course) {
       const isF = l.id.startsWith("F");
       return `<tr>
               <td class="lim-id${isF ? " foundation" : ""}">${escapeHtml(l.id)}</td>
-              <td class="lim-name">${escapeHtml(l.name)}</td>
+              <td class="lim-name">${formatMathHtml(l.name)}</td>
               <td class="lim-mod">${escapeHtml(l.module)}</td>
-              <td class="lim-formula">${escapeHtml(l.formula)}</td>
-              <td>${escapeHtml(l.benchmark)}</td>
+              <td class="lim-formula">${formatMathHtml(l.formula)}</td>
+              <td>${formatMathHtml(l.benchmark)}</td>
             </tr>`;
     })
     .join("\n            ");
@@ -562,7 +600,7 @@ function renderCoursePage(course) {
       hasCourseInstance: {
         "@type": "CourseInstance",
         courseMode: "online",
-        courseWorkload: "PT18H",
+        courseWorkload: course.workloadIso || "PT18H",
       },
     },
     null,
@@ -570,6 +608,18 @@ function renderCoursePage(course) {
   );
 
   const bookDl = course.downloads[0];
+  const lastMod = course.stats.moduleCount - 1;
+  const lastLab = course.stats.labCount - 1;
+  const boundsRangeLabel = course.boundsRangeLabel || "F01–F02 & L01–L15";
+  const limitsNavLabel = course.limitsNavLabel || "05 Physical Limits";
+  const limitsHeading = course.limitsHeading || "Fundamental Laws & Physical Limits";
+  const modulesIntro =
+    course.modulesIntro ||
+    `Start with <strong>Module M0</strong> for a rigorous prerequisite refresher, then advance through core Modules <strong>M1–M${lastMod}</strong>. Each card links directly to downloadable PDFs, PPTX slide decks, live MetaLab sandboxes, and 1-click Google Colab notebooks.`;
+  const labsIntro =
+    course.labsIntro ||
+    `Every module pairs theory with browser-based electromagnetic experimentation in <strong>MetaLab</strong> and executable <strong>Python / Google Colab</strong> notebooks. Lab 0 is an ungraded diagnostic warm-up; Labs 1–${lastLab} are documented as graded worksheets in the Student Lab Manual.`;
+  const wbTarget = course.primaryWorkbench.external ? ' target="_blank" rel="noopener noreferrer"' : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -619,20 +669,20 @@ ${sharedHeader("../../")}
         </div>
         <h1>${escapeHtml(course.title)}</h1>
         <p class="course-detail-subtitle">${escapeHtml(course.subtitle)}</p>
-        <p class="course-detail-summary">${escapeHtml(course.summary)}</p>
+        <p class="course-detail-summary">${formatMathHtml(course.summary)}</p>
 
         <div class="course-detail-stats" aria-label="Course key figures">
           <div class="course-stat-box">
             <span class="val">${course.stats.moduleCount} Modules</span>
-            <span class="lbl">M0 Primer + M1–M${course.stats.moduleCount - 1} Core</span>
+            <span class="lbl">M0 Primer + M1–M${lastMod} Core</span>
           </div>
           <div class="course-stat-box">
             <span class="val">${course.stats.labCount} Labs</span>
-            <span class="lbl">Lab 0 + Labs 1–${course.stats.labCount - 1}</span>
+            <span class="lbl">Lab 0 + Labs 1–${lastLab}</span>
           </div>
           <div class="course-stat-box">
             <span class="val">${course.stats.limitCount} Bounds</span>
-            <span class="lbl">F01–F02 &amp; L01–L15</span>
+            <span class="lbl">${escapeHtml(boundsRangeLabel)}</span>
           </div>
           <div class="course-stat-box">
             <span class="val">${course.stats.fileCount} Files</span>
@@ -642,9 +692,9 @@ ${sharedHeader("../../")}
 
         <div class="course-hero-actions">
           <a class="btn btn-primary" href="${escapeHtml(bookDl.path)}" download>Download Master Book (${escapeHtml(bookDl.sizeLabel)}) ↓</a>
-          <a class="btn btn-outline" href="${escapeHtml(course.primaryWorkbench.href)}">${escapeHtml(course.primaryWorkbench.label)} →</a>
+          <a class="btn btn-outline" href="${escapeHtml(course.primaryWorkbench.href)}"${wbTarget}>${escapeHtml(course.primaryWorkbench.label)} →</a>
           <a class="btn btn-outline" href="#course-pack">All Course Pack PDFs</a>
-          <a class="btn btn-outline" href="#modules">Jump to Modules (M0–M5)</a>
+          <a class="btn btn-outline" href="#modules">Jump to Modules (M0–M${lastMod})</a>
         </div>
       </div>
     </section>
@@ -654,9 +704,9 @@ ${sharedHeader("../../")}
       <div class="container course-subnav-inner">
         <a href="#overview-clos" class="active">01 Overview &amp; CLOs</a>
         <a href="#course-pack">02 Course Pack</a>
-        <a href="#modules">03 Modules (M0–M5)</a>
-        <a href="#labs">04 Labs (Lab 0–5)</a>
-        <a href="#limits">05 Physical Limits</a>
+        <a href="#modules">03 Modules (M0–M${lastMod})</a>
+        <a href="#labs">04 Labs (Lab 0–${lastLab})</a>
+        <a href="#limits">${escapeHtml(limitsNavLabel)}</a>
         <a href="#policy">06 Faculty Policy</a>
       </div>
     </nav>
@@ -695,7 +745,7 @@ ${sharedHeader("../../")}
           <div>
             <p class="section-eyebrow">02 · Compiled Student Package</p>
             <h2 class="section-title">Complete Course Pack Downloads</h2>
-            <p class="section-intro">Download the unified course reader, printable student lab worksheets, and the 2-page quick-reference equation and physical limits card.</p>
+            <p class="section-intro">Download the unified course reader, printable student lab worksheets, and the 2-page quick-reference equation and bounds card.</p>
           </div>
         </div>
         <div class="download-grid">
@@ -709,9 +759,9 @@ ${sharedHeader("../../")}
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">03 · Modular Syllabus (M0–M5)</p>
+            <p class="section-eyebrow">03 · Modular Syllabus (M0–M${lastMod})</p>
             <h2 class="section-title">Lecture Notes, Slide Decks &amp; Notebooks</h2>
-            <p class="section-intro">Start with <strong>Module M0</strong> for a rigorous prerequisite refresher, then advance through core Modules <strong>M1–M5</strong>. Each card links directly to downloadable PDFs, PPTX slide decks, live MetaLab sandboxes, and 1-click Google Colab notebooks.</p>
+            <p class="section-intro">${modulesIntro}</p>
           </div>
         </div>
         <div class="modules-stack">
@@ -726,8 +776,8 @@ ${sharedHeader("../../")}
         <div class="section-header">
           <div>
             <p class="section-eyebrow">04 · Interactive Laboratory Track</p>
-            <h2 class="section-title">Hands-On Labs (Lab 0 – Lab 5)</h2>
-            <p class="section-intro">Every module pairs theory with browser-based electromagnetic experimentation in <strong>MetaLab</strong> and executable <strong>Python / Google Colab</strong> notebooks. Lab 0 is an ungraded diagnostic warm-up; Labs 1–5 are documented as graded 20-point worksheets in the Student Lab Manual.</p>
+            <h2 class="section-title">Hands-On Labs (Lab 0 – Lab ${lastLab})</h2>
+            <p class="section-intro">${labsIntro}</p>
           </div>
         </div>
         <div class="labs-grid">
@@ -736,24 +786,24 @@ ${sharedHeader("../../")}
       </div>
     </section>
 
-    <!-- 05 Physical Limits Registry -->
+    <!-- 05 Physical Limits / Numerical Bounds Registry -->
     <section id="limits" class="course-section">
       <div class="container">
         <div class="section-header">
           <div>
             <p class="section-eyebrow">05 · Reference Audit Table</p>
-            <h2 class="section-title">Fundamental Laws &amp; Physical Limits</h2>
+            <h2 class="section-title">${escapeHtml(limitsHeading)}</h2>
           </div>
         </div>
-        <p class="limits-note">${escapeHtml(course.limitsNote)}</p>
+        <p class="limits-note">${formatMathHtml(course.limitsNote)}</p>
         <div class="limits-table-wrap">
           <table class="limits-table">
             <thead>
               <tr>
                 <th>ID</th>
-                <th>Law / Limit</th>
+                <th>Law / Bound</th>
                 <th>Module</th>
-                <th>Analytical Bound</th>
+                <th>Analytical Relation</th>
                 <th>Benchmark &amp; Audit Note</th>
               </tr>
             </thead>
@@ -826,24 +876,25 @@ function updateHomepageFeaturedCourses(courses) {
     courses.length >= 2 ? "featured-courses-grid multi-course" : "featured-courses-grid";
   const cards = courses
     .slice(0, 4)
-    .map(
-      (c) => `<article class="featured-course-card">
+    .map((c) => {
+      const homeSec = c.homeSecondaryCta || { label: "MetaLab →", href: "metalab/" };
+      return `<article class="featured-course-card">
               <div class="featured-course-card-top">
                 <span class="course-code-badge">${escapeHtml(c.code)}</span>
                 <span class="course-series-pill">${escapeHtml(c.series)}</span>
                 <span class="course-status-pill">${escapeHtml(c.status)}</span>
               </div>
               <h4><a href="courses/${c.slug}/">${escapeHtml(c.title)}</a></h4>
-              <p>${escapeHtml(c.summary)}</p>
+              <p>${formatMathHtml(c.summary)}</p>
               <div class="featured-course-meta">
-                <span>${c.stats.moduleCount} Modules (M0–M${c.stats.moduleCount - 1}) · ${c.stats.labCount} Labs · ${c.stats.limitCount} Laws &amp; Limits · ${c.stats.fileCount} Open Files</span>
+                <span>${c.stats.moduleCount} Modules (M0–M${c.stats.moduleCount - 1}) · ${c.stats.labCount} Labs · ${c.stats.limitCount} Laws &amp; Bounds · ${c.stats.fileCount} Open Files</span>
                 <div class="course-cta-group">
                   <a class="read-more-link" href="courses/${c.slug}/">Open Course →</a>
-                  <a class="read-more-link" href="metalab/">MetaLab →</a>
+                  <a class="read-more-link" href="${escapeHtml(homeSec.href)}">${escapeHtml(homeSec.label)}</a>
                 </div>
               </div>
-            </article>`
-    )
+            </article>`;
+    })
     .join("\n            ");
 
   const block = `${startMarker}

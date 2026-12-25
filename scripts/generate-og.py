@@ -157,10 +157,12 @@ def generate_card(title, pillar, subtitle, url_text, out_path, tags=None):
     )
 
     # URL on bottom right
-    f_url = load_font(MONO_BOLD, 18)
+    url_sz = 18 if len(url_text) <= 46 else (15 if len(url_text) <= 58 else 14)
+    f_url = load_font(MONO_BOLD, url_sz)
     url_bbox = draw.textbbox((0, 0), url_text, font=f_url)
     url_w = url_bbox[2] - url_bbox[0]
-    draw.text((WIDTH - 76 - url_w, 540), url_text, font=f_url, fill=GOLD)
+    url_y = 540 if url_sz == 18 else 524
+    draw.text((WIDTH - 76 - url_w, url_y), url_text, font=f_url, fill=GOLD)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     img.save(out_path, format="PNG", optimize=True)

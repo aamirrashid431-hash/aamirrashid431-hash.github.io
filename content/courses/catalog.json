@@ -18,8 +18,9 @@
       "description": "Outcome-Based Education (OBE) lecture kits, problem sets, and simulation laboratories supporting BSc Electrical & Electronics Engineering courses."
     }
   ],
-  "numberingStandard": "Every course uses a consistent identifier (<Series>-<Number>), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/limits (Fxx foundations, Lxx physical bounds).",
+  "numberingStandard": "Every course uses a consistent identifier (<Series>-<Number>), modules M0 (optional prerequisite primer) through Mn, aligned labs Lab 0–Lab n, numbered sections (m.s), and tagged fundamental laws/bounds (Fxx foundations, Lxx physical limits, Nxx numerical bounds).",
   "courses": [
-    "sc-01-metasurfaces-theory.json"
+    "sc-01-metasurfaces-theory.json",
+    "sc-02-scale-changing-technique.json"
   ]
 }
